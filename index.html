@@ -3,257 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#103b3b">
-<title>Study Buddy — University of Ljubljana Prototype v1</title>
+<meta name="theme-color" content="#0F6FB8">
+<title>Study Buddy - UL FDV</title>
 <style>
 :root {
-  --paper: #f6f5ef; --surface: #ffffff; --subtle: #edf2ec;
-  --ink: #132d31; --muted: #3f5557;
-  --teal: #00695d; --teal-dark: #004d44; --teal-tint: #d8eee5;
-  --lime: #d9f382; --lime-tint: #e8f4d1; --navy: #103b3b;
-  --sand: #f7e0c4; --sand-border: #b4590e; --sand-ink: #592e0e;
-  --danger: #9b2226; --danger-tint: #fde8e8; --line: #cbd5cb;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --subtle: #EDF1F5;
+  --ink: #1A232E;
+  --muted: #526071;
+  --fdv-blue: #0F6FB8;
+  --fdv-blue-dark: #0B5894;
+  --fdv-blue-tint: #EBF4FC;
+  --ul-red: #C8102E;
+  --ok: #18794E;
+  --ok-tint: #E8F5EE;
+  --warn-ink: #7A4100;
+  --warn-bg: #FEF4E6;
+  --warn-border: #D9822B;
+  --danger: #B42318;
+  --danger-bg: #FEF3F2;
+  --line: #DCE2E8;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
-  margin: 0; padding: 0; background: #dce3dc; color: var(--ink);
-  font-family: var(--font); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+  margin: 0; padding: 0; background: #E4E8EE; color: var(--ink);
+  font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--sand-border); outline-offset: 2px;
+  outline: 2px solid var(--fdv-blue); outline-offset: 2px;
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
+[hidden] { display: none !important; }
+
 .stage {
   min-height: 100dvh; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; padding: 16px 12px; gap: 10px;
+  align-items: center; justify-content: center; padding: 18px 12px; gap: 10px;
 }
-.tester-hud {
-  width: 390px; max-width: 100%; background: var(--navy); color: #fff;
-  border-radius: 14px; padding: 10px 13px; font-size: 13px; line-height: 1.35;
-  box-shadow: 0 8px 24px rgba(16,59,59,.16);
-}
-.hud-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-.hud-kicker { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.hud-reset {
-  border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.1);
-  color: #fff; border-radius: 7px; padding: 3px 8px; font-size: 11px; font-weight: 700; min-height: 28px;
-}
-.hud-reset:hover { background: rgba(255,255,255,.2); }
-.hud-steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-.hud-step { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.12); color: #d7e5e0; }
-.hud-step.done { background: var(--lime); color: var(--ink); }
 .phone-frame {
-  width: 390px; height: 844px; max-width: 100%; background: var(--paper);
-  border-radius: 44px; border: 10px solid #172426;
-  box-shadow: 0 24px 60px rgba(16,45,49,.28), 0 0 0 2px #36494c;
+  width: 390px; height: 844px; max-width: 100%; background: var(--bg);
+  border-radius: 42px; border: 10px solid #1C242C;
+  box-shadow: 0 20px 50px rgba(20, 32, 46, 0.22), 0 0 0 1px #3A4652;
   position: relative; overflow: hidden; display: flex; flex-direction: column;
 }
-@media (max-width: 440px) {
-  html, body { background: var(--paper); }
-  .stage { padding: 0; gap: 0; }
-  .tester-hud { width: 100%; border-radius: 0; }
-  .phone-frame { width: 100%; height: calc(100dvh - 86px); border: 0; border-radius: 0; box-shadow: none; }
+.stage-footer {
+  width: 390px; max-width: 100%; display: flex; align-items: center;
+  justify-content: space-between; font-size: 12px; color: #4A5568; padding: 0 6px;
 }
+.text-link {
+  border: 0; background: transparent; color: var(--fdv-blue-dark);
+  font-size: 12px; font-weight: 600; padding: 4px 6px; text-decoration: underline;
+}
+@media (max-width: 440px) {
+  html, body { background: var(--bg); }
+  .stage { padding: 0; gap: 0; }
+  .phone-frame { width: 100%; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  .stage-footer { display: none; }
+}
+
+/* iOS Status Bar & Top FDV Header */
 .ios-status {
-  height: 42px; padding: 10px 24px 4px; background: var(--surface);
+  height: 40px; padding: 10px 24px 4px; background: var(--surface);
   display: flex; align-items: center; justify-content: space-between;
-  font-size: 14px; font-weight: 700; letter-spacing: -.02em; flex-shrink: 0; position: relative;
+  font-size: 13px; font-weight: 600; flex-shrink: 0; position: relative;
 }
 .dynamic-island {
-  width: 104px; height: 25px; background: #11191a; border-radius: 20px;
+  width: 100px; height: 24px; background: #12161A; border-radius: 18px;
   position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
 }
 .status-icons { display: flex; align-items: center; gap: 6px; }
+
 .ios-navbar {
-  min-height: 48px; padding: 4px 12px 6px; background: var(--surface);
-  border-bottom: 1px solid var(--line); display: flex; align-items: center;
-  justify-content: space-between; gap: 6px; flex-shrink: 0;
+  min-height: 48px; padding: 4px 14px 6px; background: var(--surface);
+  border-bottom: 1px solid var(--line); border-top: 2px solid var(--fdv-blue);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
 }
-.nav-side { min-width: 92px; display: flex; align-items: center; }
+.nav-side { min-width: 84px; display: flex; align-items: center; }
 .nav-side.right { justify-content: flex-end; }
-.nav-title { font-size: 17px; font-weight: 700; letter-spacing: -.02em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand { font-size: 19px; font-weight: 800; letter-spacing: -.05em; }
-.brand span { color: var(--teal); }
-.verified-btn {
-  min-height: 44px; padding: 0 10px; border: 1px solid #b5d9cc; border-radius: 999px;
-  background: var(--teal-tint); color: var(--teal-dark); font-size: 12px; font-weight: 750;
+.nav-title {
+  font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fdv-brand { display: flex; align-items: center; gap: 8px; }
+.fdv-mark {
+  background: var(--fdv-blue); color: #FFFFFF; font-size: 11px; font-weight: 800;
+  letter-spacing: 0.03em; padding: 3px 6px; border-radius: 4px; line-height: 1.1;
+}
+.fdv-appname { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.account-chip {
+  min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 600;
   display: inline-flex; align-items: center; gap: 5px;
 }
+.verified-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fdv-blue); display: inline-block; }
+
 .ios-back, .ios-nav-btn {
-  min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--teal);
-  font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px; border-radius: 8px;
+  min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--fdv-blue);
+  font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px;
 }
-.ios-nav-btn.danger { color: var(--danger); font-size: 14px; font-weight: 700; }
-.viewport { flex: 1; overflow-y: auto; padding: 14px 15px 22px; display: flex; flex-direction: column; gap: 13px; }
-.screen-head h1 { margin: 0; font-size: 25px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; }
-.screen-head p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
-.sec-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+.ios-nav-btn.danger { color: var(--danger); font-size: 13px; }
+
+/* Main Viewport */
+.viewport {
+  flex: 1; overflow-y: auto; padding: 12px 14px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px;
+}
+.subhead {
+  font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 6px; display: block;
+}
+
+/* iOS Segmented Control */
 .segmented {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
-  background: var(--subtle); padding: 4px; border-radius: 12px; border: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: var(--subtle); padding: 3px; border-radius: 8px;
 }
-.seg-btn { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-size: 13px; font-weight: 650; padding: 6px 4px; line-height: 1.15; }
-.seg-btn[aria-pressed="true"] { background: var(--surface); color: var(--teal-dark); font-weight: 800; box-shadow: 0 2px 6px rgba(19,45,49,.12); }
-.helper-copy { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-.filter-toggle {
-  width: 100%; min-height: 44px; border: 0; background: transparent; padding: 0;
-  display: flex; align-items: center; justify-content: space-between; font-weight: 750; font-size: 15px;
+.seg-btn {
+  min-height: 38px; border: 0; border-radius: 6px; background: transparent;
+  font-size: 12.5px; font-weight: 500; color: var(--muted); padding: 4px;
 }
-.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
-.field { display: flex; flex-direction: column; gap: 4px; }
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface); color: var(--fdv-blue-dark); font-weight: 700;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+}
+.mode-hint { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* Compact Search & Filter Controls */
+.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 3px; }
 .field.full { grid-column: 1 / -1; }
-.field label, .form-label { font-size: 13px; font-weight: 700; }
+.field label, .form-label { font-size: 12px; font-weight: 600; color: var(--muted); }
 select, input[type="text"], input[type="date"], input[type="time"], textarea {
-  width: 100%; min-height: 46px; padding: 9px 11px; border: 1px solid #84968d;
-  border-radius: 10px; background: var(--surface); font-size: 15px;
+  width: 100%; min-height: 44px; padding: 7px 10px; border: 1px solid #C5CED8;
+  border-radius: 7px; background: var(--surface); font-size: 14px; color: var(--ink);
 }
-textarea { min-height: 78px; resize: vertical; }
-.check-row {
-  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
-  background: var(--subtle); border-radius: 11px; font-size: 14px; cursor: pointer; min-height: 46px;
+textarea { min-height: 74px; resize: vertical; }
+.more-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--subtle);
 }
-.check-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; }
-.preset-row { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--subtle); }
-.chip-btn {
-  min-height: 44px; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 750;
-  border: 1px solid var(--sand-border); background: var(--sand); color: var(--sand-ink); flex: 1;
+.more-toggle {
+  min-height: 36px; border: 0; background: transparent; padding: 2px 0;
+  color: var(--fdv-blue-dark); font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px;
 }
-.chip-btn.neutral { flex: 0 0 auto; border-color: var(--line); background: var(--subtle); color: var(--ink); }
+.reset-inline {
+  min-height: 36px; border: 0; background: transparent; padding: 2px 6px;
+  color: var(--muted); font-size: 12.5px; font-weight: 600; text-decoration: underline;
+}
+
+/* Buttons */
 .btn {
-  width: 100%; min-height: 48px; padding: 11px 15px; border-radius: 12px; font-size: 16px; font-weight: 750;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; border: 0;
+  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 8px; font-size: 15px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; border: 0;
 }
-.btn-primary { background: var(--teal); color: #fff; }
-.btn-primary:hover { background: var(--teal-dark); }
-.btn-secondary { background: var(--surface); color: var(--teal-dark); border: 1.5px solid var(--teal); }
-.btn-warning { background: var(--sand); color: var(--sand-ink); border: 1.5px solid var(--sand-border); }
-.btn-danger { background: var(--danger-tint); color: var(--danger); border: 1.5px solid var(--danger); }
-.btn-stack { display: flex; flex-direction: column; gap: 9px; }
-.list-head { display: flex; align-items: baseline; justify-content: space-between; }
-.list-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
-.list-count { font-size: 14px; font-weight: 650; color: var(--muted); }
-.peer-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.peer-top { display: flex; align-items: center; gap: 11px; }
+.btn-compact { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+.btn-primary { background: var(--fdv-blue); color: #FFFFFF; }
+.btn-primary:hover { background: var(--fdv-blue-dark); }
+.btn-secondary { background: var(--surface); color: var(--fdv-blue-dark); border: 1px solid #B6CCE0; }
+.btn-warning { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #F0B4AE; }
+.btn-stack { display: flex; flex-direction: column; gap: 8px; }
+
+/* Student List & Cards */
+.list-head { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 2px 0; }
+.list-head h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.list-count { font-size: 12.5px; color: var(--muted); }
+
+.peer-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; display: flex; flex-direction: column; gap: 9px;
+}
+.peer-top { display: flex; align-items: flex-start; gap: 10px; }
 .avatar {
-  width: 48px; height: 48px; border-radius: 50%; background: var(--teal-tint); color: var(--teal-dark);
-  font-weight: 800; font-size: 16px; display: grid; place-items: center; flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--fdv-blue-tint);
+  color: var(--fdv-blue-dark); font-weight: 700; font-size: 13.5px;
+  display: grid; place-items: center; flex-shrink: 0; border: 1px solid #CBE0F5;
 }
-.avatar.warm { background: var(--sand); color: var(--sand-ink); }
-.peer-name { margin: 0; font-size: 17px; font-weight: 800; }
-.peer-sub { font-size: 14px; color: var(--muted); }
-.badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.pill { font-size: 12px; font-weight: 750; padding: 3px 9px; border-radius: 999px; display: inline-block; }
-.pill-goal { background: var(--lime-tint); color: var(--ink); border: 1px solid #bed396; }
-.pill-urgent { background: var(--sand); color: var(--sand-ink); }
-.pill-teal { background: var(--teal-tint); color: var(--teal-dark); }
-.pill-neutral { background: var(--subtle); color: var(--ink); }
-.pill-confirmed { background: var(--lime); color: var(--ink); }
-.topic-title { margin: 0; font-size: 16px; font-weight: 750; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { background: var(--subtle); padding: 4px 8px; border-radius: 7px; font-size: 13px; font-weight: 600; }
-.empty-box { background: var(--surface); border: 1.5px dashed #7b9186; border-radius: 16px; padding: 18px 15px; display: flex; flex-direction: column; gap: 10px; }
-.empty-box h3, .banner h3 { margin: 0; font-size: 17px; font-weight: 800; }
-.empty-box p, .banner p { margin: 0; font-size: 14.5px; color: var(--muted); }
-.error-box { background: var(--danger-tint); border: 1.5px solid var(--danger); color: #691416; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 650; }
-.banner { border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
-.banner-warn { background: var(--sand); border: 1.5px solid var(--sand-border); color: var(--sand-ink); }
-.banner-warn p { color: var(--sand-ink); }
-.banner-ok { background: var(--lime-tint); border: 1.5px solid var(--teal); color: var(--ink); }
-.banner-ok h3 { color: var(--teal-dark); }
+.peer-head-main { flex: 1; min-width: 0; }
+.peer-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.peer-name { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.peer-prog { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+
+.course-tag {
+  display: inline-block; font-size: 12px; font-weight: 600; color: var(--fdv-blue-dark);
+  background: var(--fdv-blue-tint); padding: 3px 8px; border-radius: 5px; align-self: flex-start;
+}
+.peer-focus { margin: 0; font-size: 14px; color: var(--ink); font-weight: 500; }
+.meta-table {
+  display: grid; gap: 4px; font-size: 12.5px; color: var(--muted);
+  border-top: 1px solid var(--subtle); padding-top: 8px;
+}
+.meta-row { display: flex; justify-content: space-between; gap: 8px; }
+.meta-row strong { color: var(--ink); font-weight: 600; }
+
+/* Status Badges */
+.status-badge { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.st-blue { background: var(--fdv-blue-tint); color: var(--fdv-blue-dark); }
+.st-neutral { background: var(--subtle); color: var(--muted); }
+.st-ok { background: var(--ok-tint); color: var(--ok); }
+.st-warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+/* Empty, Error, Notice States */
+.empty-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.empty-box h3, .banner h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+.empty-box p, .banner p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.error-box {
+  background: var(--danger-bg); border: 1px solid #EDA69E; color: var(--danger);
+  border-radius: 8px; padding: 10px 12px; font-size: 13.5px; font-weight: 600;
+}
+.banner { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.banner-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+.banner-warn p { color: var(--warn-ink); }
+.banner-ok { background: var(--ok-tint); border: 1px solid #A6D9BE; color: var(--ink); }
+.banner-ok h3 { color: var(--ok); }
 .banner-ok p { color: var(--ink); }
-.toast-bar { background: var(--navy); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.toast-undo { min-height: 36px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--lime); background: transparent; color: var(--lime); font-weight: 750; font-size: 13px; flex-shrink: 0; }
-.slots { display: flex; flex-direction: column; gap: 8px; }
+
+.toast-bar {
+  background: #1F2937; color: #FFFFFF; border-radius: 8px; padding: 9px 12px;
+  font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.toast-undo {
+  min-height: 32px; padding: 3px 9px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.35);
+  background: transparent; color: #FFFFFF; font-weight: 600; font-size: 12px;
+}
+
+/* Request Form & Slots */
+.slots { display: flex; flex-direction: column; gap: 7px; }
 .slot-btn {
-  min-height: 48px; padding: 10px 13px; border-radius: 11px; border: 1.5px solid var(--line);
-  background: var(--surface); text-align: left; font-size: 14.5px; font-weight: 650;
+  min-height: 46px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); text-align: left; font-size: 13.5px; font-weight: 500;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.slot-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-dark); font-weight: 800; }
-.rule-callout { background: var(--subtle); border-left: 3.5px solid var(--teal); padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 14px; }
-.sim-strip { background: #eff2f5; border: 1px dashed #829395; border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 7px; }
-.sim-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.sim-btn { min-height: 44px; padding: 7px 9px; border-radius: 9px; background: var(--surface); font-size: 13px; font-weight: 750; border: 1.5px solid #8e9e97; }
-.sim-btn.yes { border-color: var(--teal); color: var(--teal-dark); }
-.sim-btn.no { border-color: var(--sand-border); color: var(--sand-ink); }
-.chat-list { display: flex; flex-direction: column; gap: 9px; }
-.bubble { max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 15px; line-height: 1.4; }
+.slot-btn[aria-pressed="true"] {
+  border-color: var(--fdv-blue); background: var(--fdv-blue-tint);
+  color: var(--fdv-blue-dark); font-weight: 700;
+}
+.check-row {
+  display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px;
+  background: var(--bg); border-radius: 8px; font-size: 13px; color: var(--muted); cursor: pointer;
+}
+.check-row input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--fdv-blue); flex-shrink: 0; }
+.info-note {
+  background: var(--fdv-blue-tint); border-left: 3px solid var(--fdv-blue);
+  padding: 9px 11px; border-radius: 0 7px 7px 0; font-size: 12.5px; color: var(--ink);
+}
+
+/* Quiet Prototype Simulation Bar (for single-user walkthrough) */
+.demo-row {
+  border-top: 1px solid var(--subtle); padding-top: 8px; margin-top: 2px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+}
+.demo-caption { font-size: 11.5px; color: var(--muted); }
+.demo-actions { display: flex; gap: 6px; }
+.demo-pill {
+  min-height: 36px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.demo-pill.primary { border-color: #B6CCE0; color: var(--fdv-blue-dark); background: var(--fdv-blue-tint); }
+
+/* Chat */
+.chat-list { display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 85%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
 .bubble.theirs { background: var(--surface); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
-.bubble.mine { background: var(--teal); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-.bubble-who { display: block; font-size: 11.5px; font-weight: 700; opacity: .85; margin-bottom: 2px; }
-.quick-list { display: flex; flex-direction: column; gap: 7px; }
-.quick-btn { min-height: 44px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--teal); background: var(--teal-tint); color: var(--teal-dark); font-size: 13.5px; font-weight: 650; text-align: left; }
+.bubble.mine { background: var(--fdv-blue); color: #FFFFFF; align-self: flex-end; border-bottom-right-radius: 4px; }
+.bubble-who { display: block; font-size: 11px; font-weight: 600; opacity: 0.82; margin-bottom: 2px; }
+.quick-list { display: flex; flex-direction: column; gap: 6px; }
+.quick-btn {
+  min-height: 44px; padding: 8px 11px; border-radius: 8px; border: 1px solid #C5DAEE;
+  background: var(--fdv-blue-tint); color: var(--fdv-blue-dark); font-size: 13px; text-align: left;
+}
 .composer { display: flex; gap: 7px; align-items: center; }
 .composer input { flex: 1; }
-.send-btn { min-height: 46px; min-width: 72px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 750; font-size: 15px; }
-.kv-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
-.kv-list li { padding-bottom: 9px; border-bottom: 1px solid var(--subtle); font-size: 15px; }
+.send-btn {
+  min-height: 44px; min-width: 68px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: var(--fdv-blue); color: #FFFFFF; font-weight: 600; font-size: 14px;
+}
+
+/* Profile Details */
+.kv-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.kv-list li { padding-bottom: 8px; border-bottom: 1px solid var(--subtle); font-size: 14px; }
 .kv-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-.kv-key { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+.kv-key { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+
+/* Bottom iOS Tab Bar (3 Tabs) */
 .ios-tabs {
-  height: 74px; padding: 6px 10px 12px; background: var(--surface);
+  height: 72px; padding: 6px 10px 12px; background: var(--surface);
   border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0;
 }
 .tab-btn {
-  min-height: 48px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 650;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 10px; position: relative;
+  min-height: 48px; border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 8px; position: relative;
 }
-.tab-btn[aria-current="page"] { color: var(--teal); font-weight: 800; }
+.tab-btn[aria-current="page"] { color: var(--fdv-blue); font-weight: 700; }
 .tab-badge {
-  position: absolute; top: 2px; right: calc(50% - 22px); min-width: 18px; height: 18px;
-  padding: 0 5px; border-radius: 999px; background: var(--sand-border); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center;
+  position: absolute; top: 2px; right: calc(50% - 21px); min-width: 17px; height: 17px;
+  padding: 0 5px; border-radius: 999px; background: var(--ul-red); color: #FFFFFF;
+  font-size: 10.5px; font-weight: 700; display: grid; place-items: center;
 }
-.sheet-mask { position: absolute; inset: 0; background: rgba(19,45,49,.5); display: flex; align-items: flex-end; padding: 12px; z-index: 30; }
-.sheet-mask[hidden], [hidden] { display: none !important; }
-.ios-sheet { width: 100%; background: var(--surface); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
-.ios-sheet h3 { margin: 0; font-size: 17px; font-weight: 800; }
-.ios-sheet p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* iOS Action Sheet */
+.sheet-mask { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: flex-end; padding: 12px; z-index: 30; }
+.ios-sheet { width: 100%; background: var(--surface); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 -8px 25px rgba(0,0,0,0.16); }
+.ios-sheet h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.ios-sheet p { margin: 0; font-size: 13.5px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="stage">
-  <aside class="tester-hud" aria-label="Scenario guide">
-    <div class="hud-top">
-      <span class="hud-kicker">Persona Scenario · Žan (UL FDV Master's)</span>
-      <button type="button" class="hud-reset" id="hud-reset-btn">Reset scenario</button>
-    </div>
-    <div>Research Methods exam is tomorrow and the class WhatsApp group is silent. Find a compatible partner, test a "No" branch, and confirm a library or rescheduled online session.</div>
-    <div class="hud-steps" id="hud-steps"></div>
-  </aside>
-
-  <div class="phone-frame" role="application" aria-label="Study Buddy iOS app">
+  <div class="phone-frame" role="application" aria-label="UL FDV Study Buddy mobile prototype">
     <div class="ios-status" aria-hidden="true">
       <span>9:41</span>
       <div class="dynamic-island"></div>
       <div class="status-icons">
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="1" y="8" width="2.2" height="3" rx="0.6" fill="#132d31"/><rect x="4.6" y="6" width="2.2" height="5" rx="0.6" fill="#132d31"/><rect x="8.2" y="3.5" width="2.2" height="7.5" rx="0.6" fill="#132d31"/><rect x="11.8" y="1" width="2.2" height="10" rx="0.6" fill="#132d31"/></svg>
-        <svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="1" y="1.5" width="18" height="9" rx="2.2" stroke="#132d31" stroke-width="1.3"/><rect x="3" y="3.3" width="14" height="5.4" rx="1" fill="#132d31"/><rect x="19.8" y="4.2" width="1.5" height="3.6" rx="0.7" fill="#132d31"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="1" y="8" width="2.2" height="3" rx="0.6" fill="#1A232E"/><rect x="4.6" y="6" width="2.2" height="5" rx="0.6" fill="#1A232E"/><rect x="8.2" y="3.5" width="2.2" height="7.5" rx="0.6" fill="#1A232E"/><rect x="11.8" y="1" width="2.2" height="10" rx="0.6" fill="#1A232E"/></svg>
+        <svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="1" y="1.5" width="18" height="9" rx="2.2" stroke="#1A232E" stroke-width="1.3"/><rect x="3" y="3.3" width="14" height="5.4" rx="1" fill="#1A232E"/><rect x="19.8" y="4.2" width="1.5" height="3.6" rx="0.7" fill="#1A232E"/></svg>
       </div>
     </div>
 
     <header class="ios-navbar" id="navbar"></header>
     <main class="viewport" id="viewport" tabindex="-1"></main>
 
-    <nav class="ios-tabs" aria-label="Main navigation">
+    <nav class="ios-tabs" aria-label="Primary tabs">
       <button type="button" class="tab-btn" data-tab="explore" aria-current="page">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
         <span>Explore</span>
       </button>
       <button type="button" class="tab-btn" data-tab="requests">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Requests</span>
         <span class="tab-badge" id="badge-requests" hidden>0</span>
       </button>
       <button type="button" class="tab-btn" data-tab="messages">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Messages</span>
         <span class="tab-badge" id="badge-messages" hidden>0</span>
       </button>
@@ -262,127 +356,286 @@ textarea { min-height: 78px; resize: vertical; }
     <div class="sheet-mask" id="safety-sheet" hidden>
       <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="safety-title">
         <h3 id="safety-title">Cancel session or block student</h3>
-        <p>If study expectations do not match or you feel uncomfortable, you can cancel this session or block and report the student to return to Explore.</p>
+        <p>You can cancel this study session or block and report this student. Blocked students will no longer appear in your FDV search results.</p>
         <button type="button" class="btn btn-warning" id="act-cancel-req">Cancel session and return to Explore</button>
         <button type="button" class="btn btn-danger" id="act-block-peer">Block and report student</button>
-        <button type="button" class="btn btn-secondary" id="act-close-safety">Keep chatting</button>
+        <button type="button" class="btn btn-secondary" id="act-close-safety">Close</button>
       </div>
     </div>
 
     <div class="sheet-mask" id="verify-sheet" hidden>
       <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="verify-title">
-        <h3 id="verify-title">Signed in as Žan · UL FDV</h3>
-        <p>Verified via University of Ljubljana digital identity (uni-lj.si). Your phone number and home address are never shown, and shared study PDFs are never used for AI training.</p>
-        <button type="button" class="btn btn-primary" id="act-close-verify">Done</button>
+        <h3 id="verify-title">Žan · Master of Social Informatics</h3>
+        <p>Signed in with University of Ljubljana digital identity (uni-lj.si). Phone numbers and private addresses are not shared, and uploaded study checklists remain private between matched peers.</p>
+        <button type="button" class="btn btn-primary" id="act-close-verify">Close</button>
       </div>
     </div>
+  </div>
+
+  <div class="stage-footer">
+    <span>UL FDV · Study Buddy prototype (Žan scenario)</span>
+    <button type="button" class="text-link" id="hud-reset-btn">Reset session</button>
   </div>
 </div>
 
 <script>
+const pad2 = (n) => String(n).padStart(2, "0");
+const toISO = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDate = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const toMins = (hhmm) => {
+  if (!hhmm || !hhmm.includes(":")) return null;
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+
+const BASE_NOW = new Date();
+const D_TODAY = new Date(BASE_NOW.getFullYear(), BASE_NOW.getMonth(), BASE_NOW.getDate());
+const D_TOMORROW = new Date(BASE_NOW.getFullYear(), BASE_NOW.getMonth(), BASE_NOW.getDate() + 1);
+const D_DAY2 = new Date(BASE_NOW.getFullYear(), BASE_NOW.getMonth(), BASE_NOW.getDate() + 2);
+
+const TODAY_ISO = toISO(D_TODAY);
+const TOMORROW_ISO = toISO(D_TOMORROW);
+const DAY2_ISO = toISO(D_DAY2);
+
+const TODAY_LBL = `Today (${shortDate(D_TODAY)})`;
+const TOMORROW_LBL = `Tomorrow (${shortDate(D_TOMORROW)})`;
+const DAY2_LBL = shortDate(D_DAY2);
+
+const makeSlot = (dateISO, dayLbl, start, end, place) => ({
+  date: dateISO, start, end,
+  startMins: toMins(start), endMins: toMins(end),
+  label: `${dayLbl}, ${start}–${end} · ${place}`
+});
+
+const FDV_COURSES = [
+  "Social Sciences Research Methods",
+  "Foundations of Data Analytics",
+  "Statistical Programming",
+  "Interactive Technology Design",
+  "Contemporary Issues of the EU Integrations",
+  "European Union as a Global Actor",
+  "Analysis of Contemporary Conflicts",
+  "Racism and Sexism",
+  "Alternative Media"
+];
+
+const FDV_PROGRAMMES = [
+  "Master of Social Informatics",
+  "Master of European Studies",
+  "Master of International Relations",
+  "Political Science – Political Theory, Global and Strategic Studies",
+  "Media and Communication Studies",
+  "Marketing Communication and Public Relations",
+  "Defence and Security Studies",
+  "Sociology – Management of Human Resources, Knowledge and Organizations",
+  "Joint Master's Degree Programme in Digital Linguistics",
+  "European Master's Degree in Human Rights and Democratisation (E.MA)"
+];
+
 const PEERS = [
   {
-    id: 1, name: "Maja K.", initials: "MK", warm: false,
-    programme: "MSc Social Informatics · Year 2 (UL FDV)", goal: "together", urgency: "Exam tomorrow",
-    subject: "Social Informatics — Research Methods", topic: "Sampling, linear regression & lecture PDFs",
-    availability: "Tomorrow afternoon",
-    slots: ["Tomorrow, 14:00–15:30 · FDV Library (ODKJG)", "Tomorrow, 17:30–19:00 · Online study room"],
-    language: "Slovenian", style: "Quizzing & logical associations", level: "Same level (2 heads together)",
-    format: "In-person (campus library / cafe)", spot: "FDV Library (ODKJG) quiet group room or campus cafe",
-    attitude: "No ego about knowledge — let us go through lecture PDFs, quiz each other on missing parts, and connect concepts logically rather than memorizing.",
-    prep: "Summarized Weeks 1–8 lecture slides; wants to compare gaps before the exam."
+    id: 1, name: "Maja K.", initials: "MK",
+    programme: "Master of Social Informatics", year: "Year 2",
+    goal: "together", examNote: "Exam tomorrow",
+    subject: "Social Sciences Research Methods",
+    topic: "Sampling designs, regression outputs & lecture PDFs",
+    availability: `${TOMORROW_LBL}, 14:00–15:30`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "ODKJG Library (ground floor)"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "17:30", "19:00", "Online (Teams / Zoom)"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "10:00", "11:30", "ODKJG Library")
+    ],
+    language: "Slovenian", style: "Quizzing & logical associations",
+    level: "Same level", format: "In-person (FDV campus)",
+    spot: "ODKJG Library group study room or FDV cafe",
+    attitude: "No ego about who knows more — I prefer going through lecture PDFs together, quizzing each other on gaps, and connecting concepts logically.",
+    prep: "Summarized Weeks 1–8 slides; wants to test recall on sampling and regression."
   },
   {
-    id: 2, name: "Tilen R.", initials: "TR", warm: true,
-    programme: "MSc Social Informatics · Year 2 (UL FDV)", goal: "together", urgency: "Exam today (1h check)",
-    subject: "Social Informatics — Research Methods", topic: "1-hour pre-exam gap check on core formulas",
-    availability: "1h before exam (Today)",
-    slots: ["Today, 16:00–17:00 · FDV Campus Cafe", "Tomorrow, 11:00–12:00 · FDV Library (ODKJG)"],
-    language: "Slovenian", style: "1-hour pre-exam gap check", level: "Same level (2 heads together)",
-    format: "In-person (campus library / cafe)", spot: "FDV Campus Cafe public tables",
-    attitude: "Best sessions are an hour before the exam to check what others learned that you missed, without wasting time on off-topic talk.",
-    prep: "Completed practice exercises; ready for a focused rapid review."
+    id: 2, name: "Tilen R.", initials: "TR",
+    programme: "Sociology – Management of Human Resources, Knowledge and Organizations", year: "Year 1",
+    goal: "together", examNote: "1h check today",
+    subject: "Social Sciences Research Methods",
+    topic: "1-hour pre-exam check on key formulas & definitions",
+    availability: `${TODAY_LBL}, 16:00–17:00`,
+    slotData: [
+      makeSlot(TODAY_ISO, TODAY_LBL, "16:00", "17:00", "FDV Cafe (Kardeljeva ploščad)"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "11:00", "12:00", "ODKJG Library")
+    ],
+    language: "Slovenian", style: "1-hour pre-exam gap check",
+    level: "Same level", format: "In-person (FDV campus)",
+    spot: "FDV Cafe tables",
+    attitude: "An hour before the exam is ideal to check what someone else noticed in the slides that I missed, without getting sidetracked.",
+    prep: "Finished past exam questions; looking for a quick, focused comparison."
   },
   {
-    id: 3, name: "Sara M.", initials: "SM", warm: false,
-    programme: "MA European Studies · Erasmus (UL FDV)", goal: "together", urgency: "Exam this week",
-    subject: "Social Informatics — Research Methods", topic: "Factor analysis & quantitative design focus block",
-    availability: "Weekday evening",
-    slots: ["Today, 19:00–20:30 · Online study room", "Tomorrow, 18:00–19:30 · Online study room"],
-    language: "English", style: "Silent body doubling", level: "Same level (2 heads together)",
-    format: "Online study room", spot: "Distraction-free online room from home desks",
-    attitude: "New in Ljubljana; prefers online sessions from our own rooms so we stay focused and accountable without coffee-shop noise.",
-    prep: "Working through assigned methodology articles and own notes."
+    id: 3, name: "Sara M.", initials: "SM",
+    programme: "Joint Master's Degree Programme in Digital Linguistics", year: "Year 1 (Exchange)",
+    goal: "together", examNote: "Exam this week",
+    subject: "Social Sciences Research Methods",
+    topic: "Factor analysis & quantitative research design block",
+    availability: `${TODAY_LBL}, 19:00–20:30`,
+    slotData: [
+      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:30", "Online study room"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online study room")
+    ],
+    language: "English", style: "Silent body doubling",
+    level: "Same level", format: "Online",
+    spot: "Online study room from home desks",
+    attitude: "New to Ljubljana; working quietly on call from our own desks keeps me accountable without cafe noise.",
+    prep: "Working through methodology readings and R exercises."
   },
   {
-    id: 4, name: "Nina V.", initials: "NV", warm: true,
-    programme: "MSc Data Science · Year 2 (UL FRI / FDV)", goal: "offer", urgency: "Available tomorrow",
-    subject: "Social Informatics — Research Methods", topic: "Explaining regression outputs & hypothesis tests",
-    availability: "Tomorrow afternoon",
-    slots: ["Tomorrow, 15:00–16:15 · FDV Library (ODKJG)", "Tomorrow, 18:30–19:30 · Online study room"],
-    language: "Slovenian", style: "Quizzing & logical associations", level: "Higher level (passed exam)",
-    format: "In-person (campus library / cafe)", spot: "FDV Library (ODKJG) reading room",
-    attitude: "Passed this exam last year. Explaining concepts reinforces my own recall, and I genuinely hope my notes help you pass.",
-    prep: "Send the PDFs or questions you find difficult beforehand so I can prepare examples."
+    id: 4, name: "Anže P.", initials: "AP",
+    programme: "Master of Social Informatics", year: "Year 1",
+    goal: "together", examNote: "Practicum deadline",
+    subject: "Foundations of Data Analytics",
+    topic: "Exploratory data cleaning & tidyverse scripts",
+    availability: `${TOMORROW_LBL}, 13:00–14:30`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:00", "14:30", "FDV Computer Classroom"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "16:00", "17:30", "Online study room")
+    ],
+    language: "Slovenian", style: "Quizzing & logical associations",
+    level: "Same level", format: "In-person (FDV campus)",
+    spot: "FDV computer classroom or ODKJG reading room",
+    attitude: "Easier to debug R workflows when two people compare how they structured the dataset.",
+    prep: "Completed first three lab notebooks."
   },
   {
-    id: 5, name: "Luka P.", initials: "LP", warm: false,
-    programme: "MSc Social Informatics · Year 2 (UL FDV)", goal: "offer", urgency: "Available this evening",
-    subject: "EU Governance & Policies", topic: "Walking through EU treaties & institutional cases",
-    availability: "Weekday evening", slots: ["Today, 18:30–19:45 · Online study room"],
-    language: "English", style: "1-hour pre-exam gap check", level: "Higher level (passed exam)",
-    format: "Online study room", spot: "Online study room",
-    attitude: "Happy to explain EU topics step by step without lecturing like a professor.",
-    prep: "Has clean summary diagrams from last semester."
+    id: 5, name: "Elena V.", initials: "EV",
+    programme: "Master of European Studies", year: "Year 1",
+    goal: "together", examNote: "Colloquium in 2 days",
+    subject: "Contemporary Issues of the EU Integrations",
+    topic: "Enlargement policy, EU institutional reform & treaties",
+    availability: `${TOMORROW_LBL}, 15:00–16:30`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:30", "ODKJG Library"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "17:00", "18:30", "Online study room")
+    ],
+    language: "English", style: "Quizzing & logical associations",
+    level: "Same level", format: "In-person (FDV campus)",
+    spot: "ODKJG Library quiet room",
+    attitude: "Talking through EU treaty case studies out loud makes arguments much clearer than re-reading alone.",
+    prep: "Outlined seminar readings for Weeks 1–7."
   },
   {
-    id: 6, name: "Marco B.", initials: "MB", warm: true,
-    programme: "MA Political Theory · International (UL FDV)", goal: "ask", urgency: "Exam in 2 days",
-    subject: "EU Governance & Policies", topic: "Need help understanding EU decision procedures",
-    availability: "Tomorrow afternoon", slots: ["Tomorrow, 14:30–16:00 · FDV Library (ODKJG)"],
-    language: "English", style: "Quizzing & logical associations", level: "Same level (2 heads together)",
-    format: "In-person (campus library / cafe)", spot: "FDV Library (ODKJG) or campus courtyard",
-    attitude: "New in Ljubljana and a bit anxious studying alone; looking for a kind classmate to talk through difficult readings.",
-    prep: "Prepared short slide notes; stuck on comitology questions."
+    id: 6, name: "Nina V.", initials: "NV",
+    programme: "Master of Social Informatics", year: "Year 2 (Data Analytics)",
+    goal: "offer", examNote: "Passed last year",
+    subject: "Social Sciences Research Methods",
+    topic: "Walking through linear regression & hypothesis testing",
+    availability: `${TOMORROW_LBL}, 15:00–16:15`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "ODKJG Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:30", "19:30", "Online study room")
+    ],
+    language: "Slovenian", style: "Quizzing & logical associations",
+    level: "Higher level (passed exam)", format: "In-person (FDV campus)",
+    spot: "ODKJG Library reading room",
+    attitude: "Passed Hlebec's exam last winter. Explaining methodology reinforces my own stats thesis work.",
+    prep: "Send the topics you are stuck on beforehand so I can bring clear examples."
+  },
+  {
+    id: 7, name: "Luka K.", initials: "LK",
+    programme: "Master of International Relations", year: "Year 2",
+    goal: "offer", examNote: "Passed last year",
+    subject: "European Union as a Global Actor",
+    topic: "EU foreign policy instruments & external trade cases",
+    availability: `${TODAY_LBL}, 18:00–19:15`,
+    slotData: [
+      makeSlot(TODAY_ISO, TODAY_LBL, "18:00", "19:15", "Online study room")
+    ],
+    language: "English", style: "1-hour pre-exam gap check",
+    level: "Higher level (passed exam)", format: "Online",
+    spot: "Online study room",
+    attitude: "Happy to walk through past exam essay structures without lecturing.",
+    prep: "Has clean summary tables from last year."
+  },
+  {
+    id: 8, name: "Marco B.", initials: "MB",
+    programme: "Political Science – Political Theory, Global and Strategic Studies", year: "Year 1",
+    goal: "ask", examNote: "Exam in 2 days",
+    subject: "Analysis of Contemporary Conflicts",
+    topic: "Conflict escalation models & regional security cases",
+    availability: `${TOMORROW_LBL}, 14:30–16:00`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:30", "16:00", "ODKJG Library"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "15:00", "16:30", "ODKJG Library")
+    ],
+    language: "English", style: "Quizzing & logical associations",
+    level: "Same level", format: "In-person (FDV campus)",
+    spot: "ODKJG Library or FDV lobby",
+    attitude: "Studying alone in a new city gets stressful; looking for someone who passed or knows the conflict frameworks well.",
+    prep: "Prepared short reading notes; stuck on comparative case questions."
+  },
+  {
+    id: 9, name: "Klara Z.", initials: "KZ",
+    programme: "Marketing Communication and Public Relations", year: "Year 1",
+    goal: "ask", examNote: "Exam tomorrow",
+    subject: "Social Sciences Research Methods",
+    topic: "Need help interpreting ANOVA & survey scale reliability",
+    availability: `${TOMORROW_LBL}, 12:30–14:00`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:30", "14:00", "ODKJG Library")
+    ],
+    language: "Slovenian", style: "Quizzing & logical associations",
+    level: "Same level", format: "In-person (FDV campus)",
+    spot: "ODKJG Library",
+    attitude: "Looking for someone patient to explain survey reliability outputs step by step.",
+    prep: "Worked through SPSS/R lab sheets; stuck on Cronbach alpha interpretation."
   }
-];
+].map((p) => ({ ...p, slots: p.slotData.map((s) => s.label) }));
 
 const GOALS = {
   together: {
-    label: "Study together", target: "together", badge: "Wants to study together",
-    caption: "Equal co-learning: put two heads together, quiz each other, or use silent body doubling. Offering tutoring is never obligatory."
+    label: "Study together", target: "together",
+    hint: "Co-study with peers preparing for the same exam."
   },
   ask: {
-    label: "Ask for help", target: "offer", badge: "Offers help (passed exam)",
-    caption: "Match with a classmate at a higher level who opted in to explain difficult topics without ego."
+    label: "Ask for help", target: "offer",
+    hint: "Peers who already passed and opted in to explain."
   },
   offer: {
-    label: "Offer help", target: "ask", badge: "Looking for explanations",
-    caption: "Optional mode: share what you know in a subject you feel confident in to reinforce your own memory."
+    label: "Offer help", target: "ask",
+    hint: "Optional: help a classmate who is stuck on a course."
   }
 };
 
 const defaultFilters = () => ({
-  subject: "Social Informatics — Research Methods",
-  freeDate: "", freeTime: "", language: "", style: "", level: "", format: ""
+  subject: "Social Sciences Research Methods",
+  programme: "", freeDate: "", freeTime: "",
+  language: "", style: "", level: "", format: ""
 });
 
 const state = {
-  tab: "explore", subview: null, goal: "together", filtersOpen: true,
+  tab: "explore", subview: null, goal: "together", moreFiltersOpen: false,
   filters: defaultFilters(), peerId: null, reqId: null,
   slot: "", topic: "", note: "", sharePdf: true, errorMsg: "", toast: null,
-  requests: [], blocked: new Set(), savedPeers: new Set(),
-  milestones: { unhappy: false, sent: false, confirmed: false, completed: false }
+  requests: [], blocked: new Set(), savedPeers: new Set()
 };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function slotMatchesDateTime(peer, freeDate, freeTime) {
+  if (!freeDate && !freeTime) return true;
+  const pickedMins = toMins(freeTime);
+  return peer.slotData.some((s) => {
+    if (freeDate && s.date !== freeDate) return false;
+    if (pickedMins !== null && (pickedMins < s.startMins - 60 || pickedMins > s.endMins)) return false;
+    return true;
+  });
+}
 
 function matchingPeers() {
   const target = GOALS[state.goal].target, f = state.filters;
   return PEERS.filter((p) =>
     !state.blocked.has(p.id) && p.goal === target &&
     (!f.subject || p.subject === f.subject) &&
+    (!f.programme || p.programme === f.programme) &&
+    slotMatchesDateTime(p, f.freeDate, f.freeTime) &&
     (!f.language || p.language === f.language) &&
     (!f.style || p.style === f.style) &&
     (!f.level || p.level === f.level) &&
@@ -390,15 +643,14 @@ function matchingPeers() {
   );
 }
 
-function renderHud() {
-  const steps = [
-    ["1. Explore", true],
-    ["2. 'No' / Error branch", state.milestones.unhappy],
-    ["3. Request (24h rule)", state.milestones.sent],
-    ["4. Chat & Confirm", state.milestones.confirmed],
-    ["5. Solved", state.milestones.completed]
-  ];
-  $("hud-steps").innerHTML = steps.map(([lbl, ok]) => `<span class="hud-step ${ok ? "done" : ""}">${esc(lbl)}</span>`).join("");
+function extraFilterCount() {
+  const f = state.filters;
+  return [f.programme, f.language, f.style, f.level, f.format].filter(Boolean).length;
+}
+
+function hasNonDefaultFilters() {
+  const f = state.filters;
+  return f.subject !== "Social Sciences Research Methods" || f.freeDate || f.freeTime || extraFilterCount() > 0;
 }
 
 function updateTabs() {
@@ -416,10 +668,13 @@ function updateTabs() {
 function renderNavbar() {
   const nav = $("navbar");
   if (!state.subview && state.tab === "explore") {
-    nav.innerHTML = `<div class="brand">study<span>buddy.</span></div>
-      <button type="button" class="verified-btn" id="open-verify-btn" aria-label="Verified student status">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Žan · UL FDV</span>
+    nav.innerHTML = `<div class="fdv-brand">
+        <span class="fdv-mark">UL FDV</span>
+        <span class="fdv-appname">Study Buddy</span>
+      </div>
+      <button type="button" class="account-chip" id="open-verify-btn" aria-label="Verified FDV student account">
+        <span class="verified-dot" aria-hidden="true"></span>
+        <span>Žan · MSc SI</span>
       </button>`;
     $("open-verify-btn").onclick = () => { $("verify-sheet").hidden = false; };
     return;
@@ -428,17 +683,17 @@ function renderNavbar() {
     nav.innerHTML = `<div class="nav-side"></div><div class="nav-title">${state.tab === "requests" ? "Requests" : "Messages"}</div><div class="nav-side right"></div>`;
     return;
   }
-  let back = "Explore", title = "Partner Profile", right = "";
-  if (state.subview === "compose") { back = "Profile"; title = "Study Request"; }
-  else if (state.subview === "reschedule") { back = "Requests"; title = "Propose New Time"; }
+  let back = "Explore", title = "Student Profile", right = "";
+  if (state.subview === "compose") { back = "Profile"; title = "New Request"; }
+  else if (state.subview === "reschedule") { back = "Requests"; title = "Reschedule"; }
   else if (state.subview === "chat") {
     const req = state.requests.find((r) => r.id === state.reqId);
-    back = "Messages"; title = req ? req.peer.name : "Conversation";
-    right = `<button type="button" class="ios-nav-btn danger" id="open-safety-btn">Block / Cancel</button>`;
-  } else if (state.subview === "completed") { back = "Chat"; title = "Session Summary"; }
+    back = "Messages"; title = req ? req.peer.name : "Chat";
+    right = `<button type="button" class="ios-nav-btn danger" id="open-safety-btn">Options</button>`;
+  } else if (state.subview === "completed") { back = "Chat"; title = "Summary"; }
 
   nav.innerHTML = `<div class="nav-side"><button type="button" class="ios-back" id="back-btn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
     <span>${esc(back)}</span></button></div><div class="nav-title">${esc(title)}</div><div class="nav-side right">${right}</div>`;
   $("back-btn").onclick = () => {
     state.errorMsg = "";
@@ -456,8 +711,7 @@ const toastHTML = () => !state.toast ? "" : `<div class="toast-bar" role="status
 
 function render() {
   const matches = matchingPeers();
-  if (state.tab === "explore" && !state.subview && matches.length === 0) state.milestones.unhappy = true;
-  renderHud(); updateTabs(); renderNavbar();
+  updateTabs(); renderNavbar();
   const vp = $("viewport");
   if (state.subview === "profile") renderProfile(vp);
   else if (state.subview === "compose") renderCompose(vp, false);
@@ -476,113 +730,137 @@ function render() {
 }
 
 function renderExplore(vp, matches) {
-  const fCount = Object.values(state.filters).filter(Boolean).length;
+  const extraCount = extraFilterCount();
   vp.innerHTML = `${toastHTML()}
-    <div class="screen-head">
-      <h1>Find a study partner</h1>
-      <p>Verified UL classmates who match your subject, schedule, and way of learning.</p>
-    </div>
-    <section class="card" aria-label="Study goal">
-      <span class="sec-label">1. Session goal</span>
-      <div class="segmented" role="group" aria-label="Choose session goal">
+    <section class="card" aria-label="Study mode">
+      <div class="segmented" role="group" aria-label="Study goal">
         ${Object.entries(GOALS).map(([k, g]) => `<button type="button" class="seg-btn" data-goal="${k}" aria-pressed="${state.goal === k}">${esc(g.label)}</button>`).join("")}
       </div>
-      <p class="helper-copy">${esc(GOALS[state.goal].caption)}</p>
+      <p class="mode-hint">${esc(GOALS[state.goal].hint)}</p>
     </section>
-    <section class="card" aria-label="Search filters">
-      <button type="button" class="filter-toggle" id="toggle-filters" aria-expanded="${state.filtersOpen}">
-        <span>2. Academic &amp; schedule filters (${fCount} active)</span>
-        <span style="color:var(--teal);font-size:14px;">${state.filtersOpen ? "Hide" : "Show"}</span>
-      </button>
-      ${state.filtersOpen ? `<div class="filter-grid">
-        <div class="field full"><label for="f-subject">Subject</label><select id="f-subject">
-          <option value="">All subjects</option>
-          <option value="Social Informatics — Research Methods">Social Informatics — Research Methods</option>
-          <option value="EU Governance &amp; Policies">EU Governance &amp; Policies</option>
-          <option value="Analytical Ideologies">Analytical Ideologies</option>
-        </select></div>
-        <div class="field"><label for="f-freeDate">When free (date)</label><input type="date" id="f-freeDate"></div>
-        <div class="field"><label for="f-freeTime">Time</label><input type="time" id="f-freeTime"></div>
-        <div class="field"><label for="f-language">Language</label><select id="f-language">
-          <option value="">Any language</option><option value="Slovenian">Slovenian</option><option value="English">English</option>
-        </select></div>
-        <div class="field"><label for="f-style">Study style</label><select id="f-style">
-          <option value="">Any style</option>
-          <option value="Quizzing &amp; logical associations">Quizzing &amp; associations</option>
-          <option value="1-hour pre-exam gap check">1h pre-exam gap check</option>
-          <option value="Silent body doubling">Silent body doubling</option>
-        </select></div>
-        <div class="field"><label for="f-level">Knowledge level</label><select id="f-level">
-          <option value="">Any level</option>
-          <option value="Same level (2 heads together)">Same level</option>
-          <option value="Higher level (passed exam)">Higher level</option>
-        </select></div>
-        <div class="field full"><label for="f-format">Meeting format</label><select id="f-format">
-          <option value="">Any format (Campus or Online)</option>
-          <option value="In-person (campus library / cafe)">In-person (campus library / cafe)</option>
-          <option value="Online study room">Online study room</option>
-        </select></div>
-      </div>
-      <div class="preset-row">
-        <button type="button" class="chip-btn" id="trigger-empty-btn">Test "No" branch: Narrow filters (0 matches)</button>
-        <button type="button" class="chip-btn neutral" id="reset-filters-btn">Reset</button>
-      </div>` : ""}
-    </section>
-    <div class="list-head">
-      <h2>Compatible students</h2>
-      <span class="list-count" aria-live="polite">${matches.length} ${matches.length === 1 ? "match" : "matches"}</span>
-    </div>
-    ${matches.length ? matches.map((p) => `<article class="peer-card">
-      <div class="peer-top">
-        <div class="avatar ${p.warm ? "warm" : ""}" aria-hidden="true">${esc(p.initials)}</div>
-        <div>
-          <h3 class="peer-name">${esc(p.name)} ${state.savedPeers.has(p.id) ? '<span class="pill pill-teal">Saved</span>' : ""}</h3>
-          <div class="peer-sub">${esc(p.programme)}</div>
+
+    <section class="card" aria-label="Course and schedule filters">
+      <div class="filter-grid">
+        <div class="field full">
+          <label for="f-subject">FDV Master's course</label>
+          <select id="f-subject">
+            <option value="">All Master's courses (Level 2)</option>
+            ${FDV_COURSES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-freeDate">Free date</label>
+          <input type="date" id="f-freeDate" min="${TODAY_ISO}">
+        </div>
+        <div class="field">
+          <label for="f-freeTime">Around time</label>
+          <input type="time" id="f-freeTime">
         </div>
       </div>
-      <div class="badge-row">
-        <span class="pill pill-goal">${esc(GOALS[state.goal].badge)}</span>
-        <span class="pill pill-urgent">${esc(p.urgency)}</span>
+
+      ${state.moreFiltersOpen ? `<div class="filter-grid" style="margin-top:8px;">
+        <div class="field full">
+          <label for="f-programme">Master's programme</label>
+          <select id="f-programme">
+            <option value="">All FDV Master's programmes</option>
+            ${FDV_PROGRAMMES.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-style">Study style</label>
+          <select id="f-style">
+            <option value="">Any style</option>
+            <option value="Quizzing &amp; logical associations">Quizzing &amp; associations</option>
+            <option value="1-hour pre-exam gap check">1h pre-exam check</option>
+            <option value="Silent body doubling">Silent body doubling</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-language">Language</label>
+          <select id="f-language">
+            <option value="">Any language</option>
+            <option value="Slovenian">Slovenian</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-level">Knowledge level</label>
+          <select id="f-level">
+            <option value="">Any level</option>
+            <option value="Same level">Same level</option>
+            <option value="Higher level (passed exam)">Passed exam</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-format">Location</label>
+          <select id="f-format">
+            <option value="">Campus or online</option>
+            <option value="In-person (FDV campus)">FDV campus / ODKJG</option>
+            <option value="Online">Online room</option>
+          </select>
+        </div>
+      </div>` : ""}
+
+      <div class="more-bar">
+        <button type="button" class="more-toggle" id="toggle-more-btn" aria-expanded="${state.moreFiltersOpen}">
+          <span>${state.moreFiltersOpen ? "Fewer filters" : "Programme, style & language"}${extraCount ? ` (${extraCount})` : ""}</span>
+        </button>
+        ${hasNonDefaultFilters() ? `<button type="button" class="reset-inline" id="reset-filters-btn">Reset filters</button>` : ""}
       </div>
-      <p class="topic-title">${esc(p.subject)} · ${esc(p.topic)}</p>
-      <div class="tags">
-        <span class="tag">${esc(p.availability)}</span><span class="tag">${esc(p.style)}</span>
-        <span class="tag">${esc(p.level)}</span><span class="tag">${esc(p.language)}</span><span class="tag">${esc(p.format)}</span>
+    </section>
+
+    <div class="list-head">
+      <h2>Available classmates</h2>
+      <span class="list-count" aria-live="polite">${matches.length} ${matches.length === 1 ? "student" : "students"}</span>
+    </div>
+
+    ${matches.length ? matches.map((p) => `<article class="peer-card">
+      <div class="peer-top">
+        <div class="avatar" aria-hidden="true">${esc(p.initials)}</div>
+        <div class="peer-head-main">
+          <div class="peer-name-row">
+            <h3 class="peer-name">${esc(p.name)} ${state.savedPeers.has(p.id) ? '<span class="status-badge st-blue">Saved</span>' : ""}</h3>
+            <span class="status-badge st-neutral">${esc(p.examNote)}</span>
+          </div>
+          <div class="peer-prog">${esc(p.programme)} · ${esc(p.year)}</div>
+        </div>
       </div>
-      <button type="button" class="btn btn-primary" data-peer="${p.id}">Review partner profile</button>
-    </article>`).join("") : `<section class="empty-box" role="region" aria-label="No compatible matches">
-      <h3>No compatible matches found</h3>
-      <p>No verified UL students match this exact filter combination (${esc(state.filters.subject || "Selected goal")}${state.filters.style ? " + " + esc(state.filters.style) : ""}). Broaden one filter or include online rooms.</p>
-      <button type="button" class="btn btn-warning" id="recover-empty-btn">Clear or broaden search filters</button>
+      <span class="course-tag">${esc(p.subject)}</span>
+      <p class="peer-focus">${esc(p.topic)}</p>
+      <div class="meta-table">
+        <div class="meta-row"><span>Next slot</span><strong>${esc(p.availability)}</strong></div>
+        <div class="meta-row"><span>Approach</span><strong>${esc(p.style)} · ${esc(p.language)}</strong></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-compact" data-peer="${p.id}">View profile</button>
+    </article>`).join("") : `<section class="empty-box" role="region" aria-label="No matching students">
+      <h3>No classmates match these filters</h3>
+      <p>No students are currently listed for ${esc([state.filters.subject || "this selection", state.filters.programme, state.filters.freeDate ? "date " + state.filters.freeDate : "", state.filters.freeTime ? "around " + state.filters.freeTime : "", state.filters.style].filter(Boolean).join(", "))}. Try ${esc(TODAY_LBL)} or ${esc(TOMORROW_LBL)}, or broaden your course and programme filters.</p>
+      <button type="button" class="btn btn-secondary btn-compact" id="recover-empty-btn">Reset search filters</button>
     </section>`}`;
 
   document.querySelectorAll("[data-goal]").forEach((b) => { b.onclick = () => { state.toast = null; state.goal = b.dataset.goal; render(); }; });
-  $("toggle-filters").onclick = () => { state.filtersOpen = !state.filtersOpen; render(); };
-  if (state.filtersOpen) {
-    ["subject", "language", "style", "level", "format"].forEach((k) => {
+  const subjSel = $("f-subject");
+  subjSel.value = state.filters.subject;
+  subjSel.onchange = (e) => { state.toast = null; state.filters.subject = e.target.value; render(); };
+
+  const dateInp = $("f-freeDate"), timeInp = $("f-freeTime");
+  dateInp.value = state.filters.freeDate || "";
+  dateInp.onchange = (e) => { state.toast = null; state.filters.freeDate = e.target.value; render(); };
+  timeInp.value = state.filters.freeTime || "";
+  timeInp.onchange = (e) => { state.toast = null; state.filters.freeTime = e.target.value; render(); };
+
+  $("toggle-more-btn").onclick = () => { state.moreFiltersOpen = !state.moreFiltersOpen; render(); };
+
+  if (state.moreFiltersOpen) {
+    ["programme", "style", "language", "level", "format"].forEach((k) => {
       const sel = $("f-" + k); sel.value = state.filters[k];
       sel.onchange = (e) => { state.toast = null; state.filters[k] = e.target.value; render(); };
     });
-    const dateInp = $("f-freeDate");
-    const timeInp = $("f-freeTime");
-    if (dateInp) {
-      dateInp.value = state.filters.freeDate || "";
-      dateInp.onchange = (e) => { state.toast = null; state.filters.freeDate = e.target.value; render(); };
-    }
-    if (timeInp) {
-      timeInp.value = state.filters.freeTime || "";
-      timeInp.onchange = (e) => { state.toast = null; state.filters.freeTime = e.target.value; render(); };
-    }
-    $("trigger-empty-btn").onclick = () => {
-      state.toast = null; state.filters.subject = "Analytical Ideologies";
-      state.filters.style = "Silent body doubling";
-      state.milestones.unhappy = true; render();
-    };
-    $("reset-filters-btn").onclick = () => { state.toast = null; state.filters = defaultFilters(); render(); };
   }
+  if ($("reset-filters-btn")) $("reset-filters-btn").onclick = () => { state.toast = null; state.filters = defaultFilters(); render(); };
   if ($("recover-empty-btn")) $("recover-empty-btn").onclick = () => {
     state.filters = defaultFilters();
-    state.toast = { text: "Filters broadened to Research Methods matches.", undoFn: null };
+    state.toast = { text: "Filters reset to Social Sciences Research Methods.", undoFn: null };
     render();
   };
   document.querySelectorAll("[data-peer]").forEach((b) => {
@@ -597,31 +875,33 @@ function renderProfile(vp) {
   const next = list.length > 1 ? list[(idx + 1) % list.length] : null;
   vp.innerHTML = `<section class="card">
       <div class="peer-top">
-        <div class="avatar ${peer.warm ? "warm" : ""}" aria-hidden="true">${esc(peer.initials)}</div>
-        <div><h1 style="margin:0;font-size:21px;font-weight:800;">${esc(peer.name)}</h1><div class="peer-sub">${esc(peer.programme)}</div></div>
-      </div>
-      <div class="badge-row" style="margin-top:10px;">
-        <span class="pill pill-teal">Verified UL student (uni-lj.si)</span>
-        <span class="pill pill-urgent">${esc(peer.urgency)}</span>
+        <div class="avatar" aria-hidden="true">${esc(peer.initials)}</div>
+        <div class="peer-head-main">
+          <h1 style="margin:0;font-size:18px;font-weight:700;">${esc(peer.name)}</h1>
+          <div class="peer-prog">${esc(peer.programme)} · ${esc(peer.year)}</div>
+          <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="status-badge st-blue">Verified UL FDV (uni-lj.si)</span>
+            <span class="status-badge st-neutral">${esc(peer.examNote)}</span>
+          </div>
+        </div>
       </div>
     </section>
+
     <section class="card">
-      <span class="sec-label">Academic compatibility &amp; study habits</span>
       <ul class="kv-list">
-        <li><span class="kv-key">Subject &amp; exam focus</span>${esc(peer.subject)} — ${esc(peer.topic)}</li>
-        <li><span class="kv-key">Knowledge level</span>${esc(peer.level)}</li>
-        <li><span class="kv-key">Preferred study style</span>${esc(peer.style)}</li>
-        <li><span class="kv-key">What they look for in a session</span>“${esc(peer.attitude)}”</li>
+        <li><span class="kv-key">Course &amp; topic</span><strong>${esc(peer.subject)}</strong><br>${esc(peer.topic)}</li>
+        <li><span class="kv-key">Study style &amp; level</span>${esc(peer.style)} · ${esc(peer.level)}</li>
+        <li><span class="kv-key">Study note</span>“${esc(peer.attitude)}”</li>
         <li><span class="kv-key">Current preparation</span>${esc(peer.prep)}</li>
-        <li><span class="kv-key">Languages spoken</span>${esc(peer.language)}</li>
-        <li><span class="kv-key">Public campus or online location</span>${esc(peer.spot)}</li>
-        <li><span class="kv-key">Available time slots</span>${peer.slots.map(esc).join("<br>")}</li>
+        <li><span class="kv-key">Language &amp; location</span>${esc(peer.language)} · ${esc(peer.spot)}</li>
+        <li><span class="kv-key">Open time slots</span>${peer.slots.map(esc).join("<br>")}</li>
       </ul>
     </section>
+
     <div class="btn-stack">
-      <button type="button" class="btn btn-primary" id="go-compose-btn">Write study request</button>
-      ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">Not a fit — check next match (${esc(next.name)})</button>`
-             : `<button type="button" class="btn btn-secondary" id="back-filters-btn">Not a fit — adjust search filters</button>`}
+      <button type="button" class="btn btn-primary" id="go-compose-btn">Request study session</button>
+      ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">Next match (${esc(next.name)})</button>`
+             : `<button type="button" class="btn btn-secondary" id="back-filters-btn">Back to search results</button>`}
     </div>`;
 
   $("go-compose-btn").onclick = () => {
@@ -629,7 +909,7 @@ function renderProfile(vp) {
     state.note = "Hi " + peer.name.split(" ")[0] + ", want to go through the lecture PDFs and quiz each other on missing parts before the exam?";
     state.subview = "compose"; render();
   };
-  if ($("skip-peer-btn")) $("skip-peer-btn").onclick = () => { state.milestones.unhappy = true; state.peerId = next.id; render(); };
+  if ($("skip-peer-btn")) $("skip-peer-btn").onclick = () => { state.peerId = next.id; render(); };
   if ($("back-filters-btn")) $("back-filters-btn").onclick = () => { state.subview = null; state.tab = "explore"; render(); };
 }
 
@@ -637,33 +917,38 @@ function renderCompose(vp, isResched) {
   const req = isResched ? state.requests.find((r) => r.id === state.reqId) : null;
   const peer = isResched && req ? req.peer : PEERS.find((p) => p.id === state.peerId);
   if (!peer) { state.subview = null; render(); return; }
-  vp.innerHTML = `<div class="screen-head">
-      <h1>${isResched ? "Propose new time" : "Send study request"}</h1>
-      <p>To ${esc(peer.name)} · ${esc(peer.subject)}</p>
-    </div>
+  vp.innerHTML = `<section class="card" style="padding:10px 12px;">
+      <div style="font-size:14.5px;font-weight:700;">${isResched ? "Propose new time to " : "To: "}${esc(peer.name)}</div>
+      <div style="font-size:12.5px;color:var(--muted);">${esc(peer.subject)} · ${esc(peer.programme)}</div>
+    </section>
+
     ${state.errorMsg ? `<div class="error-box" role="alert">${esc(state.errorMsg)}</div>` : ""}
+
     <section class="card">
-      <span class="sec-label">1. Choose a proposed time &amp; location (required)</span>
+      <span class="subhead">Available slots (required)</span>
       <div class="slots" role="group" aria-label="Available time slots">
         ${peer.slots.map((s) => `<button type="button" class="slot-btn" data-slot="${esc(s)}" aria-pressed="${state.slot === s}">
-          <span>${esc(s)}</span><span>${state.slot === s ? "Selected" : "Select"}</span></button>`).join("")}
+          <span>${esc(s)}</span><span>${state.slot === s ? "Selected" : "Choose"}</span></button>`).join("")}
       </div>
     </section>
-    <section class="card" style="display:flex;flex-direction:column;gap:11px;">
-      <div>
-        <label class="form-label" for="inp-topic">2. Specific topics or PDFs to cover (required)</label>
-        <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1–8 lecture PDFs &amp; regression">
+
+    <section class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="field">
+        <label class="form-label" for="inp-topic">Topics or lecture slides to cover (required)</label>
+        <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1–8 slides, sampling &amp; regression">
       </div>
-      <div>
-        <label class="form-label" for="inp-note">3. Short message to ${esc(peer.name.split(" ")[0])}</label>
-        <textarea id="inp-note" placeholder="How should we structure the study session?">${esc(state.note)}</textarea>
+      <div class="field">
+        <label class="form-label" for="inp-note">Message</label>
+        <textarea id="inp-note" placeholder="How would you like to structure the session?">${esc(state.note)}</textarea>
       </div>
       <label class="check-row" for="inp-pdf">
         <input type="checkbox" id="inp-pdf" ${state.sharePdf ? "checked" : ""}>
-        <span>Share my lecture PDF checklist beforehand so we can both prepare (visible only to ${esc(peer.name.split(" ")[0])}, never scraped by AI).</span>
+        <span>Attach my lecture PDF checklist so ${esc(peer.name.split(" ")[0])} can review topics beforehand (shared only with your partner).</span>
       </label>
     </section>
-    <div class="rule-callout"><strong>24-hour response window:</strong> If ${esc(peer.name.split(" ")[0])} does not answer within 24 hours, this request expires automatically so you can contact another match before your exam.</div>
+
+    <div class="info-note">Requests expire automatically if unanswered after <strong>24 hours</strong>, so you have time to contact another classmate before your exam.</div>
+
     <button type="button" class="btn btn-primary" id="send-req-btn">${isResched ? "Send new time proposal" : "Send study request"}</button>`;
 
   const sync = () => { state.topic = $("inp-topic").value; state.note = $("inp-note").value; state.sharePdf = $("inp-pdf").checked; };
@@ -673,24 +958,22 @@ function renderCompose(vp, isResched) {
   $("send-req-btn").onclick = () => {
     sync(); state.topic = state.topic.trim(); state.note = state.note.trim();
     if (!state.slot) {
-      state.milestones.unhappy = true;
-      state.errorMsg = "Select one of " + peer.name.split(" ")[0] + "'s available time slots above before sending your study request.";
+      state.errorMsg = "Please select one of " + peer.name.split(" ")[0] + "'s open time slots before sending the request.";
       render(); return;
     }
     if (!state.topic) {
-      state.milestones.unhappy = true;
-      state.errorMsg = "Enter the exam topic or lecture material you want to cover so your partner can prepare.";
+      state.errorMsg = "Please enter the topics or lecture materials you plan to cover.";
       render(); return;
     }
-    state.errorMsg = ""; state.milestones.sent = true;
+    state.errorMsg = "";
     if (isResched && req) {
       req.slot = state.slot; req.topic = state.topic; req.note = state.note; req.status = "Pending";
-      req.chat.push({ mine: true, who: "Žan", text: "Proposed a new time: " + state.slot + " (" + state.topic + ")." });
-      state.toast = { text: "New time proposal sent to " + peer.name + ".", undoFn: null };
+      req.chat.push({ mine: true, who: "Žan", text: "Proposed a new slot: " + state.slot + " (" + state.topic + ")." });
+      state.toast = { text: "Updated time sent to " + peer.name + ".", undoFn: null };
     } else {
       const created = { id: Date.now(), peer, slot: state.slot, topic: state.topic, note: state.note, sharePdf: state.sharePdf, status: "Pending", chat: [] };
       state.requests.unshift(created); state.reqId = created.id;
-      state.toast = { text: "Study request sent. 24-hour response timer started.", undoFn: null };
+      state.toast = { text: "Request sent to " + peer.name + " (expires in 24h if unanswered).", undoFn: null };
     }
     state.subview = null; state.tab = "requests"; render();
   };
@@ -700,44 +983,68 @@ function renderRequests(vp) {
   const list = state.requests.filter((r) => !state.blocked.has(r.peer.id) && r.status !== "Cancelled");
   if (!list.length) {
     vp.innerHTML = `${toastHTML()}
-      <div class="screen-head"><h1>Your study requests</h1><p>Track pending invites, 24-hour response timers, and rescheduled sessions.</p></div>
-      <section class="empty-box"><h3>No active study requests</h3><p>Choose a classmate in Explore and send a study request with a proposed time slot and exam topic.</p>
-      <button type="button" class="btn btn-primary" id="req-go-explore">Browse classmates in Explore</button></section>`;
+      <section class="empty-box">
+        <h3>No active requests</h3>
+        <p>Select a classmate in Explore to propose a time slot and study topic. Unanswered requests expire after 24 hours.</p>
+        <button type="button" class="btn btn-primary btn-compact" id="req-go-explore">Browse classmates</button>
+      </section>`;
     $("req-go-explore").onclick = () => { state.toast = null; state.tab = "explore"; render(); };
     return;
   }
   const pillMap = {
-    Pending: ["pill-neutral", "Waiting for reply · 23h 59m left"], Accepted: ["pill-teal", "Accepted · Open chat"],
-    Confirmed: ["pill-confirmed", "Session confirmed"], Completed: ["pill-confirmed", "Session completed"],
-    Declined: ["pill-urgent", "No reply in 24h / Declined"], PartnerCancelled: ["pill-urgent", "Partner cancelled (rain)"]
+    Pending: ["st-neutral", "Pending · 23h 59m left"],
+    Accepted: ["st-blue", "Accepted"],
+    Confirmed: ["st-ok", "Confirmed"],
+    Completed: ["st-ok", "Completed"],
+    Declined: ["st-warn", "Expired (24h)"],
+    PartnerCancelled: ["st-warn", "Reschedule needed"]
   };
   vp.innerHTML = `${toastHTML()}
-    <div class="screen-head"><h1>Your study requests</h1><p>Unanswered requests expire after 24 hours so you are never left waiting.</p></div>
     ${list.map((r) => {
-      const [pCls, pTxt] = pillMap[r.status] || ["pill-neutral", r.status];
-      return `<article class="card" style="display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
-          <div><h2 style="margin:0;font-size:18px;font-weight:800;">${esc(r.peer.name)}</h2><div class="peer-sub">${esc(r.peer.subject)}</div></div>
-          <span class="pill ${pCls}">${esc(pTxt)}</span>
+      const [pCls, pTxt] = pillMap[r.status] || ["st-neutral", r.status];
+      return `<article class="card" style="display:flex;flex-direction:column;gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:16px;font-weight:700;">${esc(r.peer.name)}</h2>
+            <div class="peer-prog">${esc(r.peer.subject)}</div>
+          </div>
+          <span class="status-badge ${pCls}">${esc(pTxt)}</span>
         </div>
-        <div style="font-size:14.5px;"><strong>Proposed slot:</strong> ${esc(r.slot)}<br><strong>Topic:</strong> ${esc(r.topic)}
-          ${r.sharePdf ? `<br><span style="color:var(--teal-dark);font-size:13px;font-weight:700;">Lecture PDF checklist attached privately</span>` : ""}</div>
-        ${r.status === "Pending" ? `<div class="sim-strip" aria-label="Test Partner accepts request branch">
-          <span class="sim-label">Prototype branch check · "Partner accepts within 24h?"</span>
-          <div class="sim-grid">
-            <button type="button" class="sim-btn yes" data-accept="${r.id}">Yes: Partner accepts</button>
-            <button type="button" class="sim-btn no" data-decline="${r.id}">No: Expires / declines</button>
-          </div></div><button type="button" class="btn btn-secondary" data-withdraw="${r.id}">Withdraw request</button>` : ""}
-        ${r.status === "Declined" ? `<div class="banner banner-warn" role="alert"><h3>No reply within 24 hours</h3>
-          <p>${esc(r.peer.name)} could not confirm in time. Pick another verified match in Explore so your exam prep stays on track.</p>
-          <button type="button" class="btn btn-warning" data-back-explore="${r.id}">Choose another match in Explore</button></div>` : ""}
-        ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert"><h3>${esc(r.peer.name)} cancelled 40 min before session</h3>
-          <p>“Heavy rain just started in Ljubljana and I cannot bike to FDV — can we switch to the 17:30 online study room instead?”</p>
-          <button type="button" class="btn btn-primary" data-resched="${r.id}">Yes: Propose new time</button>
-          <button type="button" class="btn btn-secondary" data-drop="${r.id}">No: Cancel and return to Explore</button></div>` : ""}
+        <div style="font-size:13.5px;color:var(--ink);">
+          <strong>Slot:</strong> ${esc(r.slot)}<br>
+          <strong>Focus:</strong> ${esc(r.topic)}
+          ${r.sharePdf ? `<div style="color:var(--muted);font-size:12px;margin-top:2px;">Lecture PDF checklist shared</div>` : ""}
+        </div>
+
+        ${r.status === "Pending" ? `
+          <button type="button" class="btn btn-secondary btn-compact" data-withdraw="${r.id}">Withdraw request</button>
+          <div class="demo-row">
+            <span class="demo-caption">Preview reply:</span>
+            <div class="demo-actions">
+              <button type="button" class="demo-pill primary" data-accept="${r.id}">Partner accepts</button>
+              <button type="button" class="demo-pill" data-decline="${r.id}">24h no reply</button>
+            </div>
+          </div>` : ""}
+
+        ${r.status === "Declined" ? `<div class="banner banner-warn" role="alert">
+          <h3>No response within 24 hours</h3>
+          <p>This request expired automatically so you are not stuck waiting before the exam.</p>
+          <button type="button" class="btn btn-warning btn-compact" data-back-explore="${r.id}">Find another classmate</button>
+        </div>` : ""}
+
+        ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert">
+          <h3>${esc(r.peer.name)} asked to reschedule (rain)</h3>
+          <p>“Heavy rain started in Ljubljana and I cannot bike to Kardeljeva ploščad — can we move to the online slot?”</p>
+          <button type="button" class="btn btn-primary btn-compact" data-resched="${r.id}">Propose new time</button>
+          <button type="button" class="btn btn-secondary btn-compact" data-drop="${r.id}">Cancel session</button>
+        </div>` : ""}
+
         ${["Accepted", "Confirmed", "Completed"].includes(r.status) ? `<div class="btn-stack">
-          <button type="button" class="btn btn-primary" data-chat="${r.id}">${r.status === "Accepted" ? "Open chat to confirm spot" : "View session &amp; chat"}</button>
-          ${r.status === "Confirmed" ? `<button type="button" class="btn btn-warning" data-rain="${r.id}">Test "No" branch: Partner cancels due to rain</button>` : ""}
+          <button type="button" class="btn btn-primary btn-compact" data-chat="${r.id}">${r.status === "Accepted" ? "Open chat to confirm" : "Open chat &amp; details"}</button>
+          ${r.status === "Confirmed" ? `<div class="demo-row">
+            <span class="demo-caption">Preview change:</span>
+            <button type="button" class="demo-pill" data-rain="${r.id}">Partner cancels (rain)</button>
+          </div>` : ""}
         </div>` : ""}
       </article>`;
     }).join("")}`;
@@ -748,8 +1055,8 @@ function renderRequests(vp) {
       state.toast = null; r.status = "Accepted";
       r.chat.push({
         mine: false, who: r.peer.name,
-        text: r.chat.length ? "The rescheduled slot (" + r.slot + ") works for me! Ready to confirm whenever you are."
-          : "Hi Žan! " + r.slot + " works great. Thanks for sharing the PDF topic list — should we meet outside the FDV Library (ODKJG) group room and quiz each other?"
+        text: r.chat.length ? "That updated time (" + r.slot + ") works for me. Ready to confirm."
+          : "Hi Žan, " + r.slot + " works. Want to meet by the ODKJG reading room desk and start with the regression questions?"
       });
       render();
     };
@@ -757,7 +1064,7 @@ function renderRequests(vp) {
   document.querySelectorAll("[data-decline]").forEach((b) => {
     b.onclick = () => {
       const r = state.requests.find((x) => x.id === Number(b.dataset.decline)); if (!r) return;
-      state.toast = null; state.milestones.unhappy = true; r.status = "Declined"; render();
+      state.toast = null; r.status = "Declined"; render();
     };
   });
   document.querySelectorAll("[data-withdraw]").forEach((b) => {
@@ -775,8 +1082,8 @@ function renderRequests(vp) {
   document.querySelectorAll("[data-rain]").forEach((b) => {
     b.onclick = () => {
       const r = state.requests.find((x) => x.id === Number(b.dataset.rain)); if (!r) return;
-      state.toast = null; state.milestones.unhappy = true; r.status = "PartnerCancelled";
-      r.chat.push({ mine: false, who: r.peer.name, text: "Heavy rain just started in Ljubljana and I cannot bike to FDV. Can we move our session to 17:30 in the online study room?" });
+      state.toast = null; r.status = "PartnerCancelled";
+      r.chat.push({ mine: false, who: r.peer.name, text: "Heavy rain just started and I cannot bike to FDV in time. Could we switch to the online slot instead?" });
       render();
     };
   });
@@ -785,14 +1092,14 @@ function renderRequests(vp) {
       const r = state.requests.find((x) => x.id === Number(b.dataset.resched)); if (!r) return;
       state.toast = null; state.reqId = r.id; state.peerId = r.peer.id;
       state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
-      state.topic = r.topic; state.note = "No problem about the rain — switching to this online slot works well for me.";
+      state.topic = r.topic; state.note = "No problem, let us switch to the online room so we still cover everything.";
       state.errorMsg = ""; state.subview = "reschedule"; render();
     };
   });
   document.querySelectorAll("[data-drop]").forEach((b) => {
     b.onclick = () => {
       const r = state.requests.find((x) => x.id === Number(b.dataset.drop)); if (r) r.status = "Cancelled";
-      state.toast = { text: "Cancelled session with " + (r ? r.peer.name : "partner") + ".", undoFn: r ? () => { r.status = "PartnerCancelled"; } : null };
+      state.toast = { text: "Session cancelled.", undoFn: r ? () => { r.status = "PartnerCancelled"; } : null };
       state.tab = "explore"; state.subview = null; render();
     };
   });
@@ -802,23 +1109,27 @@ function renderMessages(vp) {
   const threads = state.requests.filter((r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id));
   if (!threads.length) {
     vp.innerHTML = `${toastHTML()}
-      <div class="screen-head"><h1>Messages</h1><p>Chat briefly to confirm your public campus spot or online room.</p></div>
-      <section class="empty-box"><h3>No active conversations yet</h3><p>Once a classmate accepts your study request in Requests, your chat opens here automatically.</p>
-      <button type="button" class="btn btn-primary" id="msg-go-req">Check your Requests</button></section>`;
+      <section class="empty-box">
+        <h3>No messages yet</h3>
+        <p>Chats open once a classmate accepts your study request in Requests.</p>
+        <button type="button" class="btn btn-secondary btn-compact" id="msg-go-req">Go to Requests</button>
+      </section>`;
     $("msg-go-req").onclick = () => { state.toast = null; state.tab = "requests"; render(); };
     return;
   }
   vp.innerHTML = `${toastHTML()}
-    <div class="screen-head"><h1>Messages</h1><p>Agree on study goals and lock in your session in fewer than three messages.</p></div>
     ${threads.map((r) => {
       const last = r.chat[r.chat.length - 1];
-      return `<article class="card" style="display:flex;flex-direction:column;gap:10px;">
+      return `<article class="card" style="display:flex;flex-direction:column;gap:9px;">
         <div class="peer-top">
-          <div class="avatar ${r.peer.warm ? "warm" : ""}" aria-hidden="true">${esc(r.peer.initials)}</div>
-          <div style="flex:1;"><h2 style="margin:0;font-size:17px;font-weight:800;">${esc(r.peer.name)}</h2><div class="peer-sub">${esc(r.slot)}</div></div>
+          <div class="avatar" aria-hidden="true">${esc(r.peer.initials)}</div>
+          <div class="peer-head-main">
+            <h2 style="margin:0;font-size:15.5px;font-weight:700;">${esc(r.peer.name)}</h2>
+            <div class="peer-prog">${esc(r.peer.subject)} · ${esc(r.slot)}</div>
+          </div>
         </div>
-        <p style="margin:0;font-size:14px;color:var(--muted);">${last ? esc(last.text) : "Open chat to confirm details."}</p>
-        <button type="button" class="btn btn-primary" data-open-thread="${r.id}">Open conversation</button>
+        <p style="margin:0;font-size:13.5px;color:var(--muted);">${last ? esc(last.text) : "Open chat to confirm meeting spot."}</p>
+        <button type="button" class="btn btn-primary btn-compact" data-open-thread="${r.id}">Open chat</button>
       </article>`;
     }).join("")}`;
   document.querySelectorAll("[data-open-thread]").forEach((b) => {
@@ -829,48 +1140,53 @@ function renderMessages(vp) {
 function renderChat(vp) {
   const req = state.requests.find((r) => r.id === state.reqId);
   if (!req) { state.subview = null; render(); return; }
-  vp.innerHTML = `<section class="card" style="padding:11px 13px;">
-      <div style="font-size:12.5px;font-weight:800;color:var(--teal-dark);">${esc(req.peer.subject)}</div>
-      <div style="font-size:15px;font-weight:750;">${esc(req.slot)}</div>
-      <div style="font-size:13px;color:var(--muted);">First meetup in public campus spot or online study room · No video call required</div>
+  vp.innerHTML = `<section class="card" style="padding:10px 12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--fdv-blue-dark);">${esc(req.peer.subject)}</div>
+      <div style="font-size:14px;font-weight:600;">${esc(req.slot)}</div>
     </section>
+
     <div class="chat-list" aria-live="polite">
-      ${req.chat.map((m) => `<div class="bubble ${m.mine ? "mine" : "theirs"}"><span class="bubble-who">${esc(m.mine ? "Žan (You)" : m.who)}</span>${esc(m.text)}</div>`).join("")}
+      ${req.chat.map((m) => `<div class="bubble ${m.mine ? "mine" : "theirs"}"><span class="bubble-who">${esc(m.mine ? "Žan" : m.who)}</span>${esc(m.text)}</div>`).join("")}
     </div>
+
     ${req.status === "Accepted" ? `<div class="quick-list">
-      <span class="sec-label" style="margin-bottom:2px;">Tap a quick reply (or type below)</span>
-      <button type="button" class="quick-btn" data-q="Sounds good! Let us meet at the FDV Library (ODKJG) group room entrance and start by quizzing regression and sampling.">“Sounds good! Let us meet at the FDV Library (ODKJG) entrance and quiz regression &amp; sampling.”</button>
-      <button type="button" class="quick-btn" data-q="Works for me — I brought my Weeks 1–8 summary notes so we can check any gaps.">“Works for me — I brought my Weeks 1–8 summary notes so we can check any gaps.”</button>
+      <button type="button" class="quick-btn" data-q="Sounds good — see you by the ODKJG ground-floor desk, let us start with regression and sampling.">“Sounds good — see you by the ODKJG desk, let us start with regression and sampling.”</button>
+      <button type="button" class="quick-btn" data-q="Works for me. I have Weeks 1–8 notes ready so we can compare missing parts.">“Works for me. I have Weeks 1–8 notes ready so we can compare missing parts.”</button>
     </div>` : ""}
+
     <form class="composer" id="chat-form">
-      <label class="sr-only" for="chat-inp">Write a message to ${esc(req.peer.name)}</label>
-      <input type="text" id="chat-inp" placeholder="Message ${esc(req.peer.name.split(" ")[0])}...">
+      <label class="sr-only" for="chat-inp">Message ${esc(req.peer.name)}</label>
+      <input type="text" id="chat-inp" placeholder="Write a message...">
       <button type="submit" class="send-btn">Send</button>
     </form>
-    ${req.status === "Accepted" ? `<section class="banner banner-ok">
-      <h3>Ready to lock in this study session?</h3>
-      <p>Confirming sets a reminder for both students so neither of you gets left guessing.</p>
-      <button type="button" class="btn btn-primary" id="confirm-btn">Confirm scheduled study session</button>
+
+    ${req.status === "Accepted" ? `<section class="card" style="border-color:#B6CCE0;background:var(--fdv-blue-tint);">
+      <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">Lock in study session</div>
+      <p style="margin:0 0 9px;font-size:12.5px;color:var(--muted);">Confirming adds a 1-hour reminder for both students.</p>
+      <button type="button" class="btn btn-primary btn-compact" id="confirm-btn">Confirm study session</button>
     </section>` : ""}
+
     ${req.status === "Confirmed" ? `<section class="banner banner-ok" role="status">
-      <h3>Scheduled study session confirmed</h3>
-      <p><strong>${esc(req.slot)}</strong><br>Focus: ${esc(req.topic)}<br>Reminder set 1 hour before meeting.</p>
-      <div class="btn-stack">
-        <button type="button" class="btn btn-primary" id="complete-btn">Meet &amp; complete study session</button>
-        <button type="button" class="btn btn-warning" id="chat-rain-btn">Test "No" branch: Partner cancels before session (rain)</button>
+      <h3>Session confirmed</h3>
+      <p><strong>${esc(req.slot)}</strong><br>Topics: ${esc(req.topic)}</p>
+      <button type="button" class="btn btn-primary btn-compact" id="complete-btn">Mark session completed</button>
+      <div class="demo-row" style="border-color:#BDE3CE;">
+        <span class="demo-caption">Preview change:</span>
+        <button type="button" class="demo-pill" id="chat-rain-btn">Partner cancels (rain)</button>
       </div>
     </section>` : ""}
+
     ${req.status === "PartnerCancelled" ? `<section class="banner banner-warn" role="alert">
-      <h3>Partner cancelled due to heavy rain</h3>
-      <p>Move the session to ${esc(req.peer.name.split(" ")[0])}'s online study room slot or return to Explore?</p>
-      <button type="button" class="btn btn-primary" id="chat-resched-btn">Propose new time (17:30 Online room)</button>
-      <button type="button" class="btn btn-secondary" id="chat-drop-btn">Cancel session and return to Explore</button>
+      <h3>Reschedule requested (rain)</h3>
+      <p>Switch to ${esc(req.peer.name.split(" ")[0])}'s online slot or cancel and return to Explore?</p>
+      <button type="button" class="btn btn-primary btn-compact" id="chat-resched-btn">Propose online slot</button>
+      <button type="button" class="btn btn-secondary btn-compact" id="chat-drop-btn">Cancel session</button>
     </section>` : ""}`;
 
   document.querySelectorAll("[data-q]").forEach((b) => {
     b.onclick = () => {
       req.chat.push({ mine: true, who: "Žan", text: b.dataset.q });
-      req.chat.push({ mine: false, who: req.peer.name, text: "Perfect — tap confirm below and see you there!" });
+      req.chat.push({ mine: false, who: req.peer.name, text: "Great, tap confirm below and see you then." });
       render();
     };
   });
@@ -878,24 +1194,24 @@ function renderChat(vp) {
     e.preventDefault();
     const val = $("chat-inp").value.trim(); if (!val) return;
     req.chat.push({ mine: true, who: "Žan", text: val });
-    if (req.chat.filter((m) => m.mine).length === 1) req.chat.push({ mine: false, who: req.peer.name, text: "Agreed! Go ahead and confirm the study session below." });
+    if (req.chat.filter((m) => m.mine).length === 1) req.chat.push({ mine: false, who: req.peer.name, text: "Agreed, feel free to confirm the session below." });
     render();
   };
-  if ($("confirm-btn")) $("confirm-btn").onclick = () => { req.status = "Confirmed"; state.milestones.confirmed = true; render(); };
-  if ($("complete-btn")) $("complete-btn").onclick = () => { req.status = "Completed"; state.milestones.completed = true; state.subview = "completed"; render(); };
+  if ($("confirm-btn")) $("confirm-btn").onclick = () => { req.status = "Confirmed"; render(); };
+  if ($("complete-btn")) $("complete-btn").onclick = () => { req.status = "Completed"; state.subview = "completed"; render(); };
   if ($("chat-rain-btn")) $("chat-rain-btn").onclick = () => {
-    state.milestones.unhappy = true; req.status = "PartnerCancelled";
-    req.chat.push({ mine: false, who: req.peer.name, text: "Heavy rain just started in Ljubljana and my bike is soaked — can we switch to 17:30 in the online study room?" });
+    req.status = "PartnerCancelled";
+    req.chat.push({ mine: false, who: req.peer.name, text: "Heavy rain started in Ljubljana and my bike is soaked — can we switch to the online slot?" });
     render();
   };
   if ($("chat-resched-btn")) $("chat-resched-btn").onclick = () => {
     state.slot = req.peer.slots.find((s) => s !== req.slot) || req.peer.slots[0];
-    state.topic = req.topic; state.note = "Switching to the 17:30 online study room works great — let us still quiz the exam PDFs.";
+    state.topic = req.topic; state.note = "Online room works well — let us still go over the exam slides.";
     state.errorMsg = ""; state.tab = "requests"; state.subview = "reschedule"; render();
   };
   if ($("chat-drop-btn")) $("chat-drop-btn").onclick = () => {
     req.status = "Cancelled";
-    state.toast = { text: "Session cancelled. Returned to Explore.", undoFn: () => { req.status = "PartnerCancelled"; } };
+    state.toast = { text: "Session cancelled.", undoFn: () => { req.status = "PartnerCancelled"; } };
     state.subview = null; state.tab = "explore"; render();
   };
 }
@@ -904,37 +1220,33 @@ function renderCompleted(vp) {
   const req = state.requests.find((r) => r.id === state.reqId);
   if (!req) { state.subview = null; render(); return; }
   const saved = state.savedPeers.has(req.peer.id);
-  vp.innerHTML = `<section class="banner banner-ok" style="padding:18px 15px;">
-      <span class="sec-label" style="color:var(--teal-dark);margin-bottom:2px;">Scenario solved · Ready for exam</span>
-      <h1 style="margin:0;font-size:22px;font-weight:800;color:var(--ink);">Study session completed with ${esc(req.peer.name)}</h1>
-      <p style="margin-top:4px;">Žan and ${esc(req.peer.name.split(" ")[0])} quizzed each other on <strong>${esc(req.topic)}</strong> without waiting on unanswered class group chats.</p>
+  vp.innerHTML = `<section class="banner banner-ok" style="padding:14px;">
+      <h3>Study session completed</h3>
+      <p>You and ${esc(req.peer.name)} covered <strong>${esc(req.topic)}</strong> (${esc(req.slot)}).</p>
     </section>
+
     <section class="card">
-      <span class="sec-label">Completed session record</span>
       <ul class="kv-list">
-        <li><span class="kv-key">Study partner</span>${esc(req.peer.name)} · ${esc(req.peer.programme)}</li>
-        <li><span class="kv-key">Session mode</span>${esc(GOALS[state.goal].label)}</li>
-        <li><span class="kv-key">Time &amp; place</span>${esc(req.slot)}</li>
-        <li><span class="kv-key">Material covered</span>${esc(req.topic)}</li>
+        <li><span class="kv-key">Partner</span>${esc(req.peer.name)} · ${esc(req.peer.programme)}</li>
+        <li><span class="kv-key">Course</span>${esc(req.peer.subject)}</li>
+        <li><span class="kv-key">Mode &amp; slot</span>${esc(GOALS[state.goal].label)} · ${esc(req.slot)}</li>
       </ul>
     </section>
+
     <div class="btn-stack">
-      <button type="button" class="btn btn-secondary" id="save-buddy-btn">${saved ? "Saved as trusted study partner" : "Bookmark " + esc(req.peer.name.split(" ")[0]) + " for future exams"}</button>
-      <button type="button" class="btn btn-primary" id="done-explore-btn">Find a partner for another course</button>
-      <button type="button" class="btn btn-warning" id="done-reset-btn">Reset prototype from the beginning</button>
+      <button type="button" class="btn btn-secondary" id="save-buddy-btn">${saved ? "Saved to study partners" : "Save " + esc(req.peer.name.split(" ")[0]) + " for future exams"}</button>
+      <button type="button" class="btn btn-primary" id="done-explore-btn">Back to Explore</button>
     </div>`;
   $("save-buddy-btn").onclick = () => { if (saved) state.savedPeers.delete(req.peer.id); else state.savedPeers.add(req.peer.id); render(); };
   $("done-explore-btn").onclick = () => { state.subview = null; state.tab = "explore"; render(); };
-  $("done-reset-btn").onclick = resetAll;
 }
 
 function resetAll() {
   state.tab = "explore"; state.subview = null; state.goal = "together";
-  state.filtersOpen = true; state.filters = defaultFilters();
+  state.moreFiltersOpen = false; state.filters = defaultFilters();
   state.peerId = null; state.reqId = null; state.slot = ""; state.topic = ""; state.note = "";
   state.sharePdf = true; state.errorMsg = ""; state.toast = null;
   state.requests = []; state.blocked.clear(); state.savedPeers.clear();
-  state.milestones = { unhappy: false, sent: false, confirmed: false, completed: false };
   render();
 }
 
@@ -947,16 +1259,16 @@ $("act-close-safety").onclick = () => { $("safety-sheet").hidden = true; };
 $("act-cancel-req").onclick = () => {
   const req = state.requests.find((r) => r.id === state.reqId), prev = req ? req.status : null;
   if (req) req.status = "Cancelled";
-  $("safety-sheet").hidden = true; state.milestones.unhappy = true;
-  state.toast = { text: "Session cancelled. Returned to Explore.", undoFn: req ? () => { req.status = prev; } : null };
+  $("safety-sheet").hidden = true;
+  state.toast = { text: "Session cancelled.", undoFn: req ? () => { req.status = prev; } : null };
   state.subview = null; state.tab = "explore"; render();
 };
 $("act-block-peer").onclick = () => {
   const req = state.requests.find((r) => r.id === state.reqId), peer = req ? req.peer : null, prev = req ? req.status : null;
   if (peer) state.blocked.add(peer.id);
   if (req) req.status = "Cancelled";
-  $("safety-sheet").hidden = true; state.milestones.unhappy = true;
-  state.toast = { text: (peer ? peer.name : "Student") + " blocked and removed from matches.", undoFn: peer ? () => { state.blocked.delete(peer.id); if (req) req.status = prev; } : null };
+  $("safety-sheet").hidden = true;
+  state.toast = { text: (peer ? peer.name : "Student") + " blocked.", undoFn: peer ? () => { state.blocked.delete(peer.id); if (req) req.status = prev; } : null };
   state.subview = null; state.tab = "explore"; render();
 };
 render();
