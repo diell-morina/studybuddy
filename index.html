@@ -125,10 +125,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 /* Scrollable iOS Inset Grouped Viewport */
 .viewport {
   flex: 1; overflow-y: auto; padding: 12px 15px 20px;
-  display: flex; flex-direction: column; gap: 11px;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .card {
-  background: var(--ios-card); border-radius: 13px; padding: 13px;
+  background: var(--ios-card); border-radius: 13px; padding: 12px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); border: 0.5px solid rgba(60, 60, 67, 0.1);
 }
 .subhead {
@@ -149,7 +149,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   background: var(--ios-card); color: var(--ink); font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.08);
 }
-.mode-hint { margin: 7px 0 0; font-size: 12.5px; color: var(--secondary); }
+.mode-hint { margin: 6px 0 0; font-size: 12.5px; color: var(--secondary); }
 
 /* Filter Controls */
 .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -157,22 +157,22 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .field.full { grid-column: 1 / -1; }
 .field label, .form-label { font-size: 12px; font-weight: 600; color: var(--secondary); }
 select, input[type="text"], input[type="date"], input[type="time"], textarea {
-  width: 100%; min-height: 44px; padding: 7px 10px;
+  width: 100%; min-height: 42px; padding: 6px 10px;
   border: 0.5px solid rgba(60, 60, 67, 0.26); border-radius: 9px;
   background: var(--ios-bg); font-size: 14px; color: var(--ink);
 }
 textarea { min-height: 76px; resize: vertical; }
 .more-bar {
   display: flex; align-items: center; justify-content: space-between;
-  margin-top: 9px; padding-top: 8px; border-top: 0.5px solid var(--ios-sep);
+  margin-top: 8px; padding-top: 7px; border-top: 0.5px solid var(--ios-sep);
 }
 .more-toggle {
-  min-height: 36px; border: 0; background: transparent; padding: 2px 0;
+  min-height: 34px; border: 0; background: transparent; padding: 2px 0;
   color: var(--tint-dark); font-size: 13px; font-weight: 600;
   display: inline-flex; align-items: center; gap: 5px;
 }
 .reset-inline {
-  min-height: 36px; border: 0; background: transparent; padding: 2px 6px;
+  min-height: 34px; border: 0; background: transparent; padding: 2px 6px;
   color: var(--secondary); font-size: 12.5px; font-weight: 500;
 }
 
@@ -182,58 +182,100 @@ textarea { min-height: 76px; resize: vertical; }
   font-size: 15px; font-weight: 600; display: inline-flex; align-items: center;
   justify-content: center; gap: 6px; text-align: center; border: 0;
 }
-.btn-compact { min-height: 44px; padding: 8px 12px; font-size: 14.5px; border-radius: 10px; }
+.btn-compact { min-height: 44px; padding: 8px 12px; font-size: 14px; border-radius: 10px; }
 .btn-primary { background: var(--tint); color: #FFFFFF; }
 .btn-primary:hover { background: var(--tint-dark); }
 .btn-secondary { background: var(--tint-soft); color: var(--tint-dark); }
 .btn-warning { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-line); }
 .btn-danger { background: var(--red-soft); color: var(--red); }
 .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+.btn-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; }
 
-/* Student Cards */
-.list-head { display: flex; align-items: baseline; justify-content: space-between; padding: 1px 3px 0; }
-.list-head h2 {
-  margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase;
+/* Expandable Section Header & Expandable Student Cards */
+.list-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2px 2px 0; gap: 8px;
+}
+.section-toggle {
+  min-height: 36px; border: 0; background: transparent; padding: 2px 4px 2px 0;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.03em; color: var(--secondary);
 }
-.list-count { font-size: 12.5px; color: var(--secondary); font-weight: 500; }
-
-.peer-card {
-  background: var(--ios-card); border-radius: 13px; padding: 13px;
-  border: 0.5px solid rgba(60, 60, 67, 0.1);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  display: flex; flex-direction: column; gap: 9px;
+.list-actions { display: flex; align-items: center; gap: 8px; }
+.expand-all-btn {
+  min-height: 36px; border: 0; background: transparent; padding: 2px 4px;
+  color: var(--tint-dark); font-size: 12.5px; font-weight: 600;
 }
-.peer-top { display: flex; align-items: flex-start; gap: 10px; }
+
+.peer-list { display: flex; flex-direction: column; gap: 8px; }
+.peer-card {
+  background: var(--ios-card); border-radius: 13px;
+  border: 0.5px solid rgba(60, 60, 67, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  overflow: hidden; transition: border-color 0.15s;
+}
+.peer-card.expanded { border-color: rgba(15, 111, 184, 0.42); }
+
+.peer-summary {
+  width: 100%; border: 0; background: transparent; text-align: left;
+  padding: 11px 12px; display: flex; align-items: center; gap: 10px; min-height: 68px;
+}
+.peer-summary:hover { background: rgba(15, 111, 184, 0.03); }
 .avatar {
-  width: 42px; height: 42px; border-radius: 50%; background: var(--tint-soft);
-  color: var(--tint-dark); font-family: var(--font-display); font-weight: 700; font-size: 14px;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--tint-soft);
+  color: var(--tint-dark); font-family: var(--font-display); font-weight: 700; font-size: 13.5px;
   display: grid; place-items: center; flex-shrink: 0;
 }
-.peer-head-main { flex: 1; min-width: 0; }
+.peer-summary-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .peer-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .peer-name {
-  margin: 0; font-family: var(--font-display); font-size: 16.5px;
-  font-weight: 600; letter-spacing: -0.35px; color: var(--ink);
+  margin: 0; font-family: var(--font-display); font-size: 15.5px;
+  font-weight: 600; letter-spacing: -0.3px; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
 }
-.peer-prog { font-size: 12.5px; color: var(--secondary); margin-top: 1px; }
+.peer-summary-course {
+  font-size: 13px; font-weight: 600; color: var(--tint-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.peer-summary-slot {
+  font-size: 12px; color: var(--secondary);
+  display: flex; align-items: center; gap: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chevron-pill {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--ios-fill-soft);
+  color: var(--secondary); display: grid; place-items: center; flex-shrink: 0;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.peer-card.expanded .chevron-pill {
+  transform: rotate(180deg); background: var(--tint-soft); color: var(--tint-dark);
+}
 
-.course-tag {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 12.5px; font-weight: 600; color: var(--tint-dark);
-  background: var(--tint-soft); padding: 4px 9px; border-radius: 7px; align-self: flex-start;
+.peer-details {
+  padding: 0 12px 12px; border-top: 0.5px solid var(--ios-sep);
+  display: flex; flex-direction: column; gap: 9px; background: #FAFBFD;
 }
-.peer-focus { margin: 0; font-size: 14.5px; color: var(--ink); }
+.peer-prog-line {
+  padding-top: 9px; font-size: 12.5px; color: var(--secondary);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+}
+.peer-focus { margin: 0; font-size: 14px; color: var(--ink); font-weight: 500; }
 .meta-table {
   display: grid; gap: 5px; font-size: 12.5px; color: var(--secondary);
-  border-top: 0.5px solid var(--ios-sep); padding-top: 8px;
+  background: var(--ios-card); border: 0.5px solid var(--ios-sep);
+  border-radius: 9px; padding: 8px 10px;
 }
-.meta-row { display: flex; align-items: center; gap: 6px; }
-.meta-row strong { color: var(--ink); font-weight: 500; }
+.meta-row { display: flex; align-items: flex-start; gap: 6px; }
+.meta-row .sf-icon { margin-top: 2px; }
+.meta-row strong { color: var(--ink); font-weight: 600; }
+.peer-quote {
+  margin: 0; font-size: 12.5px; color: var(--secondary); font-style: italic; line-height: 1.4;
+}
 
 /* Status Pills */
 .status-badge {
-  font-size: 11.5px; font-weight: 600; padding: 2.5px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
   white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
 }
 .mono-timer { font-family: var(--font-mono); font-size: 11px; }
@@ -245,7 +287,7 @@ textarea { min-height: 76px; resize: vertical; }
 /* Empty, Error, Notice States */
 .empty-box {
   background: var(--ios-card); border: 0.5px solid var(--ios-sep); border-radius: 13px;
-  padding: 20px 15px; display: flex; flex-direction: column; gap: 8px;
+  padding: 18px 14px; display: flex; flex-direction: column; gap: 8px;
 }
 .empty-box h3, .banner h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
 .empty-box p, .banner p { margin: 0; font-size: 13.5px; color: var(--secondary); }
@@ -431,11 +473,13 @@ textarea { min-height: 76px; resize: vertical; }
 /* SF Symbols-aligned vector glyph helper */
 const SFSymbol = {
   books: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  seal: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.3 1.1 2.8 2.8 1.1-.3 3L22.8 12 21 14.4l.3 3-2.8 1.1-1.1 2.8-3-.3L12 22.8 9.6 21l-3 .3-1.1-2.8-2.8-1.1.3-3L1.2 12 3 9.6l-.3-3 2.8-1.1 1.1-2.8 3 .3L12 2zm-1.1 13.4l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg>',
+  seal: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.3 1.1 2.8 2.8 1.1-.3 3L22.8 12 21 14.4l.3 3-2.8 1.1-1.1 2.8-3-.3L12 22.8 9.6 21l-3 .3-1.1-2.8-2.8-1.1.3-3L1.2 12 3 9.6l-.3-3 2.8-1.1 1.1-2.8 3 .3L12 2zm-1.1 13.4l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg>',
   back: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevronDown: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+  chevronRight: '<svg class="sf-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>',
   sliders: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="10" cy="18" r="2" fill="#FFFFFF"/></svg>',
-  clock: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
-  pin: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+  clock: '<svg class="sf-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  pin: '<svg class="sf-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
   alert: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>',
   send: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
   ellipsis: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="8.5" cy="12" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="15.5" cy="12" r="1.1" fill="currentColor"/></svg>',
@@ -472,6 +516,7 @@ const makeSlot = (dateISO, dayLbl, start, end, place) => ({
 });
 
 const MASTER_COURSES = [
+  "Social Sciences Research Methods",
   "Statistical Programming",
   "Analysis of Large Networks",
   "Foundations of Data Analytics",
@@ -483,7 +528,6 @@ const MASTER_COURSES = [
   "Economic Sociology",
   "Ethnography of Digital Media",
   "Terrorism and Counter-Terrorism",
-  "Social Sciences Research Methods",
   "Cultures of Violence"
 ];
 
@@ -508,8 +552,8 @@ const PEERS = [
     id: 1, name: "Maja K.", initials: "MK",
     programme: "Master of Social Informatics", year: "Year 2",
     goal: "together", examNote: "Exam tomorrow",
-    subject: "Statistical Programming",
-    topic: "R vectorization, simulation loops & past exam scripts",
+    subject: "Social Sciences Research Methods",
+    topic: "Sampling designs, linear regression outputs & lecture PDFs",
     availability: `${TOMORROW_LBL}, 14:00–15:30`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "Social Sciences Library"),
@@ -519,8 +563,8 @@ const PEERS = [
     language: "Slovenian", style: "Quizzing & logical associations",
     level: "Same level", format: "In-person (campus)",
     spot: "Social Sciences Library group room or campus cafe",
-    attitude: "No ego about who knows more — let us walk through the lecture PDFs and R scripts together and test each other on edge cases.",
-    prep: "Solved Weeks 1–8 exercises; wants to check simulation tasks before tomorrow."
+    attitude: "No ego about who knows more — let us walk through the lecture PDFs together, quiz each other on missing parts, and connect concepts logically.",
+    prep: "Summarized Weeks 1–8 lecture slides; wants to compare gaps before tomorrow's exam."
   },
   {
     id: 2, name: "Tilen R.", initials: "TR",
@@ -540,7 +584,24 @@ const PEERS = [
     prep: "Reviewed network blockmodeling notes and past written questions."
   },
   {
-    id: 3, name: "Elena V.", initials: "EV",
+    id: 3, name: "Anže P.", initials: "AP",
+    programme: "Master of Social Informatics", year: "Year 2",
+    goal: "together", examNote: "Exam tomorrow",
+    subject: "Statistical Programming",
+    topic: "R vectorization, simulation loops & past exam scripts",
+    availability: `${TOMORROW_LBL}, 13:30–15:00`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:30", "15:00", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online study room")
+    ],
+    language: "Slovenian", style: "Quizzing & logical associations",
+    level: "Same level", format: "In-person (campus)",
+    spot: "Social Sciences Library reading room",
+    attitude: "Debugging simulation loops side by side is twice as fast as staring at R errors alone.",
+    prep: "Solved Weeks 1–8 lab scripts; checking Monte Carlo tasks."
+  },
+  {
+    id: 4, name: "Elena V.", initials: "EV",
     programme: "Master of European Studies", year: "Year 1",
     goal: "together", examNote: "Written exam in 2d",
     subject: "Theories of European Integration",
@@ -557,7 +618,24 @@ const PEERS = [
     prep: "Outlined seminar readings from Weeks 1–9."
   },
   {
-    id: 4, name: "Sara M.", initials: "SM",
+    id: 5, name: "Nejc B.", initials: "NB",
+    programme: "Sociology – Management of Human Resources, Knowledge and Organizations", year: "Year 1",
+    goal: "together", examNote: "Exam tomorrow",
+    subject: "Social Sciences Research Methods",
+    topic: "1-hour pre-exam check on factor analysis & survey validity",
+    availability: `${TODAY_LBL}, 17:00–18:00`,
+    slotData: [
+      makeSlot(TODAY_ISO, TODAY_LBL, "17:00", "18:00", "Campus Cafe tables"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "10:30", "11:30", "Social Sciences Library")
+    ],
+    language: "Slovenian", style: "1-hour pre-exam gap check",
+    level: "Same level", format: "In-person (campus)",
+    spot: "Campus Cafe public tables",
+    attitude: "Focused 60-minute review to quiz key methodology definitions and compare formula sheets.",
+    prep: "Completed past exam exercises; ready for rapid gap check."
+  },
+  {
+    id: 6, name: "Sara M.", initials: "SM",
     programme: "Journalism", year: "Year 1",
     goal: "together", examNote: "Exam this week",
     subject: "Foundations of Data Analytics",
@@ -574,7 +652,7 @@ const PEERS = [
     prep: "Working through lab notebooks 1–4 and practice datasets."
   },
   {
-    id: 5, name: "David H.", initials: "DH",
+    id: 7, name: "David H.", initials: "DH",
     programme: "Marketing Communication and Public Relations", year: "Year 1",
     goal: "together", examNote: "Exam tomorrow",
     subject: "Microeconomics for Marketing and Public Relations",
@@ -591,7 +669,24 @@ const PEERS = [
     prep: "Completed all seminar problem sets; reviewing elasticity graphs."
   },
   {
-    id: 6, name: "Petra N.", initials: "PN",
+    id: 8, name: "Lara G.", initials: "LG",
+    programme: "Joint Master's Degree Programme in Digital Linguistics", year: "Year 1 (Exchange)",
+    goal: "together", examNote: "Exam tomorrow",
+    subject: "Statistical Programming",
+    topic: "Silent focus block on R data frames & custom functions",
+    availability: `${TODAY_LBL}, 18:30–20:00`,
+    slotData: [
+      makeSlot(TODAY_ISO, TODAY_LBL, "18:30", "20:00", "Online study room"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:30", "Online study room")
+    ],
+    language: "English", style: "Silent body doubling",
+    level: "Same level", format: "Online",
+    spot: "Online study room from home desks",
+    attitude: "Prefers quiet co-working blocks with 15 minutes at the end to compare solutions.",
+    prep: "Re-running practice exam R notebooks."
+  },
+  {
+    id: 9, name: "Petra N.", initials: "PN",
     programme: "Defence and Security Studies", year: "Year 1",
     goal: "together", examNote: "Colloquium in 2d",
     subject: "Terrorism and Counter-Terrorism",
@@ -608,11 +703,11 @@ const PEERS = [
     prep: "Condensed required winter-term articles into a 6-page summary."
   },
   {
-    id: 7, name: "Nina V.", initials: "NV",
+    id: 10, name: "Nina V.", initials: "NV",
     programme: "Master of Social Informatics", year: "Year 2",
     goal: "offer", examNote: "Passed last winter",
-    subject: "Statistical Programming",
-    topic: "Debugging R functions, apply() families & Monte Carlo tasks",
+    subject: "Social Sciences Research Methods",
+    topic: "Explaining regression outputs, sampling & hypothesis tests",
     availability: `${TOMORROW_LBL}, 15:00–16:15`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "Social Sciences Library"),
@@ -621,11 +716,28 @@ const PEERS = [
     language: "Slovenian", style: "Quizzing & logical associations",
     level: "Higher level (passed exam)", format: "In-person (campus)",
     spot: "Social Sciences Library",
-    attitude: "Passed this course last winter. Explaining tricky R problems reinforces my own thesis coding.",
-    prep: "Send the tasks or PDF slides you find hardest beforehand so I can prepare examples."
+    attitude: "Passed this course last winter. Explaining methodology reinforces my own stats thesis work.",
+    prep: "Send the PDF slides or questions you find hardest beforehand so I can prepare examples."
   },
   {
-    id: 8, name: "Luka K.", initials: "LK",
+    id: 11, name: "Gregor M.", initials: "GM",
+    programme: "Master of Social Informatics", year: "Year 2",
+    goal: "offer", examNote: "Passed last winter",
+    subject: "Statistical Programming",
+    topic: "Debugging R functions, apply() families & Monte Carlo tasks",
+    availability: `${TOMORROW_LBL}, 14:00–15:15`,
+    slotData: [
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:15", "Social Sciences Library"),
+      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:00", "Online study room")
+    ],
+    language: "Slovenian", style: "Quizzing & logical associations",
+    level: "Higher level (passed exam)", format: "In-person (campus)",
+    spot: "Social Sciences Library",
+    attitude: "Happy to explain vectorization tricks without lecturing like a professor.",
+    prep: "Has clean worked solutions from last year's exam."
+  },
+  {
+    id: 12, name: "Luka K.", initials: "LK",
     programme: "Master of International Relations", year: "Year 2",
     goal: "offer", examNote: "Passed last winter",
     subject: "Global Governance",
@@ -642,7 +754,7 @@ const PEERS = [
     prep: "Has clean theory comparison tables from last year."
   },
   {
-    id: 9, name: "Matej S.", initials: "MS",
+    id: 13, name: "Matej S.", initials: "MS",
     programme: "Sociology", year: "Year 2",
     goal: "offer", examNote: "Passed last winter",
     subject: "Economic Sociology",
@@ -658,7 +770,7 @@ const PEERS = [
     prep: "Has annotated reading notes for all winter-term authors."
   },
   {
-    id: 10, name: "Marco B.", initials: "MB",
+    id: 14, name: "Marco B.", initials: "MB",
     programme: "Defence and Security Studies", year: "Year 1 (Exchange)",
     goal: "ask", examNote: "Exam in 2 days",
     subject: "Analysis of Contemporary Conflicts",
@@ -675,7 +787,7 @@ const PEERS = [
     prep: "Prepared slide notes; stuck on comparative conflict typologies."
   },
   {
-    id: 11, name: "Klara Z.", initials: "KZ",
+    id: 15, name: "Klara Z.", initials: "KZ",
     programme: "Media and Communication Studies", year: "Year 1",
     goal: "ask", examNote: "Exam this week",
     subject: "Ethnography of Digital Media",
@@ -691,7 +803,7 @@ const PEERS = [
     prep: "Drafted initial observation memo; unsure about theoretical framing."
   },
   {
-    id: 12, name: "Jan P.", initials: "JP",
+    id: 16, name: "Jan P.", initials: "JP",
     programme: "Journalism", year: "Year 1",
     goal: "ask", examNote: "Practical exam",
     subject: "Data Journalism",
@@ -730,10 +842,14 @@ const defaultFilters = () => ({
 });
 
 const state = {
-  tab: "explore", subview: null, goal: "together", moreFiltersOpen: false,
+  tab: "explore", subview: null, goal: "together",
+  moreFiltersOpen: false,
+  classmatesListOpen: true,
+  expandedPeers: new Set([1]), // First card expanded by default as visual affordance; others compact & expandable
   filters: defaultFilters(), peerId: null, reqId: null,
   slot: "", topic: "", note: "", sharePdf: true, errorMsg: "", toast: null,
-  requests: [], blocked: new Set(), savedPeers: new Set()
+  requests: [], blocked: new Set(), savedPeers: new Set(),
+  lastRoute: "explore:"
 };
 
 const $ = (id) => document.getElementById(id);
@@ -763,6 +879,10 @@ function matchingPeers() {
   );
 }
 
+function activeReqForPeer(peerId) {
+  return state.requests.find((r) => r.peer.id === peerId && !["Cancelled", "Declined"].includes(r.status));
+}
+
 function extraFilterCount() {
   const f = state.filters;
   return [f.programme, f.language, f.style, f.level, f.format].filter(Boolean).length;
@@ -770,6 +890,26 @@ function extraFilterCount() {
 
 function hasNonDefaultFilters() {
   return Object.values(state.filters).some(Boolean);
+}
+
+function openComposeForPeer(peer) {
+  const existing = activeReqForPeer(peer.id);
+  if (existing) {
+    state.reqId = existing.id;
+    state.subview = null;
+    state.tab = "requests";
+    state.toast = { text: "Showing your active request with " + peer.name + ".", undoFn: null };
+    render();
+    return;
+  }
+  state.peerId = peer.id;
+  state.slot = "";
+  state.topic = peer.topic;
+  state.sharePdf = true;
+  state.errorMsg = "";
+  state.note = "Hi " + peer.name.split(" ")[0] + ", want to go through the lecture PDFs and quiz each other on missing parts before the exam?";
+  state.subview = "compose";
+  render();
 }
 
 function updateTabs() {
@@ -803,7 +943,7 @@ function renderNavbar() {
     return;
   }
   let back = "Explore", title = "Student Profile", right = "";
-  if (state.subview === "compose") { back = "Profile"; title = "New Request"; }
+  if (state.subview === "compose") { back = state.fromExplore ? "Explore" : "Profile"; title = "New Request"; }
   else if (state.subview === "reschedule") { back = "Requests"; title = "Reschedule"; }
   else if (state.subview === "chat") {
     const req = state.requests.find((r) => r.id === state.reqId);
@@ -815,7 +955,10 @@ function renderNavbar() {
     ${SFSymbol.back}<span>${esc(back)}</span></button></div><div class="nav-title">${esc(title)}</div><div class="nav-side right">${right}</div>`;
   $("back-btn").onclick = () => {
     state.errorMsg = "";
-    if (state.subview === "compose") state.subview = "profile";
+    if (state.subview === "compose") {
+      if (state.fromExplore) { state.subview = null; state.tab = "explore"; }
+      else { state.subview = "profile"; }
+    }
     else if (state.subview === "profile") { state.subview = null; state.tab = "explore"; }
     else if (state.subview === "reschedule") { state.subview = null; state.tab = "requests"; }
     else if (state.subview === "chat") { state.subview = null; state.tab = "messages"; }
@@ -831,6 +974,11 @@ function render() {
   const matches = matchingPeers();
   updateTabs(); renderNavbar();
   const vp = $("viewport");
+  const prevScroll = vp.scrollTop;
+  const currentRoute = `${state.tab}:${state.subview || ""}:${state.peerId || ""}`;
+  const routeChanged = currentRoute !== state.lastRoute;
+  state.lastRoute = currentRoute;
+
   if (state.subview === "profile") renderProfile(vp);
   else if (state.subview === "compose") renderCompose(vp, false);
   else if (state.subview === "reschedule") renderCompose(vp, true);
@@ -839,16 +987,19 @@ function render() {
   else if (state.tab === "explore") renderExplore(vp, matches);
   else if (state.tab === "requests") renderRequests(vp);
   else if (state.tab === "messages") renderMessages(vp);
+
   const undoBtn = $("toast-undo-btn");
   if (undoBtn && state.toast && state.toast.undoFn) {
     const fn = state.toast.undoFn;
     undoBtn.onclick = () => { state.toast = null; fn(); render(); };
   }
-  vp.scrollTop = 0;
+  vp.scrollTop = routeChanged ? 0 : prevScroll;
 }
 
 function renderExplore(vp, matches) {
   const extraCount = extraFilterCount();
+  const allExpanded = matches.length > 0 && matches.every((p) => state.expandedPeers.has(p.id));
+
   vp.innerHTML = `${toastHTML()}
     <section class="card" aria-label="Study mode">
       <div class="segmented" role="group" aria-label="Study goal">
@@ -929,29 +1080,61 @@ function renderExplore(vp, matches) {
     </section>
 
     <div class="list-head">
-      <h2>Available classmates</h2>
-      <span class="list-count" aria-live="polite">${matches.length} ${matches.length === 1 ? "student" : "students"}</span>
+      <button type="button" class="section-toggle" id="toggle-classmates-btn" aria-expanded="${state.classmatesListOpen}">
+        ${state.classmatesListOpen ? SFSymbol.chevronDown : SFSymbol.chevronRight}
+        <span>Available classmates (${matches.length})</span>
+      </button>
+      <div class="list-actions">
+        ${matches.length && state.classmatesListOpen ? `<button type="button" class="expand-all-btn" id="expand-all-btn">${allExpanded ? "Collapse cards" : "Expand all"}</button>` : ""}
+      </div>
     </div>
 
-    ${matches.length ? matches.map((p) => `<article class="peer-card">
-      <div class="peer-top">
-        <div class="avatar" aria-hidden="true">${esc(p.initials)}</div>
-        <div class="peer-head-main">
-          <div class="peer-name-row">
-            <h3 class="peer-name">${esc(p.name)} ${state.savedPeers.has(p.id) ? '<span class="status-badge st-blue">Saved</span>' : ""}</h3>
-            <span class="status-badge st-neutral">${esc(p.examNote)}</span>
-          </div>
-          <div class="peer-prog">${esc(p.programme)} · ${esc(p.year)}</div>
-        </div>
-      </div>
-      <span class="course-tag">${esc(p.subject)}</span>
-      <p class="peer-focus">${esc(p.topic)}</p>
-      <div class="meta-table">
-        <div class="meta-row">${SFSymbol.clock}<span>Next slot: <strong>${esc(p.availability)}</strong></span></div>
-        <div class="meta-row">${SFSymbol.pin}<span>${esc(p.style)} · <strong>${esc(p.language)}</strong></span></div>
-      </div>
-      <button type="button" class="btn btn-primary btn-compact" data-peer="${p.id}">View profile</button>
-    </article>`).join("") : `<section class="empty-box" role="region" aria-label="No matching students">
+    ${!state.classmatesListOpen ? `
+      <section class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;">
+        <span style="font-size:13.5px;color:var(--secondary);">${matches.length} matching ${matches.length === 1 ? "classmate" : "classmates"} hidden</span>
+        <button type="button" class="expand-all-btn" id="reopen-classmates-btn">Show list</button>
+      </section>
+    ` : matches.length ? `<div class="peer-list">
+      ${matches.map((p) => {
+        const isOpen = state.expandedPeers.has(p.id);
+        const activeReq = activeReqForPeer(p.id);
+        return `<article class="peer-card ${isOpen ? "expanded" : ""}">
+          <button type="button" class="peer-summary" data-toggle-peer="${p.id}" aria-expanded="${isOpen}">
+            <div class="avatar" aria-hidden="true">${esc(p.initials)}</div>
+            <div class="peer-summary-body">
+              <div class="peer-name-row">
+                <span class="peer-name">
+                  ${esc(p.name)}
+                  ${state.savedPeers.has(p.id) ? '<span class="status-badge st-blue">Saved</span>' : ""}
+                  ${activeReq ? '<span class="status-badge st-ok">Requested</span>' : ""}
+                </span>
+                <span class="status-badge st-neutral">${esc(p.examNote)}</span>
+              </div>
+              <div class="peer-summary-course">${esc(p.subject)}</div>
+              <div class="peer-summary-slot">${SFSymbol.clock}<span>${esc(p.availability)} · ${esc(p.language)}</span></div>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
+          </button>
+
+          ${isOpen ? `<div class="peer-details">
+            <div class="peer-prog-line">
+              <span>${esc(p.programme)} · ${esc(p.year)}</span>
+              <span class="status-badge st-blue">${SFSymbol.seal}<span>Verified</span></span>
+            </div>
+            <p class="peer-focus">${esc(p.topic)}</p>
+            <div class="meta-table">
+              <div class="meta-row">${SFSymbol.pin}<span><strong>${esc(p.style)}</strong> · ${esc(p.level)} · ${esc(p.spot)}</span></div>
+              <div class="meta-row">${SFSymbol.clock}<span>Slots: ${p.slots.map(esc).join(" | ")}</span></div>
+            </div>
+            <p class="peer-quote">“${esc(p.attitude)}”</p>
+            <div class="btn-split">
+              <button type="button" class="btn btn-primary btn-compact" data-quick-req="${p.id}">${activeReq ? "View active request" : "Request session"}</button>
+              <button type="button" class="btn btn-secondary btn-compact" data-peer="${p.id}">Full profile</button>
+            </div>
+          </div>` : ""}
+        </article>`;
+      }).join("")}
+    </div>` : `<section class="empty-box" role="region" aria-label="No matching students">
       <h3>No classmates match these filters</h3>
       <p>No active study listings match ${esc([state.filters.subject || "this mode", state.filters.programme, state.filters.freeDate ? "date " + state.filters.freeDate : "", state.filters.freeTime ? "around " + state.filters.freeTime : "", state.filters.style].filter(Boolean).join(", "))}. Try ${esc(TODAY_LBL)} or ${esc(TOMORROW_LBL)}, or clear one filter.</p>
       <button type="button" class="btn btn-secondary btn-compact" id="recover-empty-btn">Clear search filters</button>
@@ -982,8 +1165,44 @@ function renderExplore(vp, matches) {
     state.toast = { text: "Showing all available Master's study listings.", undoFn: null };
     render();
   };
+
+  $("toggle-classmates-btn").onclick = () => { state.classmatesListOpen = !state.classmatesListOpen; render(); };
+  if ($("reopen-classmates-btn")) $("reopen-classmates-btn").onclick = () => { state.classmatesListOpen = true; render(); };
+
+  if ($("expand-all-btn")) {
+    $("expand-all-btn").onclick = () => {
+      if (allExpanded) matches.forEach((p) => state.expandedPeers.delete(p.id));
+      else matches.forEach((p) => state.expandedPeers.add(p.id));
+      render();
+    };
+  }
+
+  document.querySelectorAll("[data-toggle-peer]").forEach((b) => {
+    b.onclick = () => {
+      const id = Number(b.dataset.togglePeer);
+      if (state.expandedPeers.has(id)) state.expandedPeers.delete(id);
+      else state.expandedPeers.add(id);
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-quick-req]").forEach((b) => {
+    b.onclick = () => {
+      state.toast = null;
+      state.fromExplore = true;
+      const peer = PEERS.find((p) => p.id === Number(b.dataset.quickReq));
+      if (peer) openComposeForPeer(peer);
+    };
+  });
+
   document.querySelectorAll("[data-peer]").forEach((b) => {
-    b.onclick = () => { state.toast = null; state.peerId = Number(b.dataset.peer); state.subview = "profile"; render(); };
+    b.onclick = () => {
+      state.toast = null;
+      state.fromExplore = false;
+      state.peerId = Number(b.dataset.peer);
+      state.subview = "profile";
+      render();
+    };
   });
 }
 
@@ -992,12 +1211,14 @@ function renderProfile(vp) {
   if (!peer) { state.subview = null; render(); return; }
   const list = matchingPeers(), idx = list.findIndex((x) => x.id === peer.id);
   const next = list.length > 1 ? list[(idx + 1) % list.length] : null;
+  const activeReq = activeReqForPeer(peer.id);
+
   vp.innerHTML = `<section class="card">
-      <div class="peer-top">
+      <div style="display:flex;align-items:flex-start;gap:10px;">
         <div class="avatar" aria-hidden="true">${esc(peer.initials)}</div>
-        <div class="peer-head-main">
+        <div style="flex:1;min-width:0;">
           <h1 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-0.35px;">${esc(peer.name)}</h1>
-          <div class="peer-prog">${esc(peer.programme)} · ${esc(peer.year)}</div>
+          <div style="font-size:12.5px;color:var(--secondary);margin-top:1px;">${esc(peer.programme)} · ${esc(peer.year)}</div>
           <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;">
             <span class="status-badge st-blue">${SFSymbol.seal}<span>Student email verified</span></span>
             <span class="status-badge st-neutral">${esc(peer.examNote)}</span>
@@ -1018,15 +1239,14 @@ function renderProfile(vp) {
     </section>
 
     <div class="btn-stack">
-      <button type="button" class="btn btn-primary" id="go-compose-btn">Request study session</button>
-      ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">Next match (${esc(next.name)})</button>`
+      <button type="button" class="btn btn-primary" id="go-compose-btn">${activeReq ? "View active request" : "Request study session"}</button>
+      ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">Not a fit — next match (${esc(next.name)})</button>`
              : `<button type="button" class="btn btn-secondary" id="back-filters-btn">Back to search results</button>`}
     </div>`;
 
   $("go-compose-btn").onclick = () => {
-    state.slot = ""; state.topic = peer.topic; state.sharePdf = true; state.errorMsg = "";
-    state.note = "Hi " + peer.name.split(" ")[0] + ", want to go through the lecture PDFs and quiz each other on missing parts before the exam?";
-    state.subview = "compose"; render();
+    state.fromExplore = false;
+    openComposeForPeer(peer);
   };
   if ($("skip-peer-btn")) $("skip-peer-btn").onclick = () => { state.peerId = next.id; render(); };
   if ($("back-filters-btn")) $("back-filters-btn").onclick = () => { state.subview = null; state.tab = "explore"; render(); };
@@ -1090,7 +1310,10 @@ function renderCompose(vp, isResched) {
       req.chat.push({ mine: true, who: "Žan", text: "Proposed a new slot: " + state.slot + " (" + state.topic + ")." });
       state.toast = { text: "Updated time sent to " + peer.name + ".", undoFn: null };
     } else {
-      const created = { id: Date.now(), peer, slot: state.slot, topic: state.topic, note: state.note, sharePdf: state.sharePdf, status: "Pending", chat: [] };
+      const created = {
+        id: Date.now(), peer, slot: state.slot, topic: state.topic, note: state.note,
+        sharePdf: state.sharePdf, goalLabel: GOALS[state.goal].label, status: "Pending", chat: []
+      };
       state.requests.unshift(created); state.reqId = created.id;
       state.toast = { text: "Request sent to " + peer.name + " (24h response window).", undoFn: null };
     }
@@ -1104,7 +1327,7 @@ function renderRequests(vp) {
     vp.innerHTML = `${toastHTML()}
       <section class="empty-box">
         <h3>No active requests</h3>
-        <p>Choose a classmate in Explore to propose a time slot and exam topic. Unanswered requests expire after 24 hours.</p>
+        <p>Expand a classmate in Explore to propose a time slot and exam topic. Unanswered requests expire after 24 hours.</p>
         <button type="button" class="btn btn-primary btn-compact" id="req-go-explore">Browse classmates</button>
       </section>`;
     $("req-go-explore").onclick = () => { state.toast = null; state.tab = "explore"; render(); };
@@ -1125,7 +1348,7 @@ function renderRequests(vp) {
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div>
             <h2 style="margin:0;font-size:16px;font-weight:600;">${esc(r.peer.name)}</h2>
-            <div class="peer-prog">${esc(r.peer.subject)}</div>
+            <div style="font-size:12.5px;color:var(--secondary);">${esc(r.peer.subject)}</div>
           </div>
           <span class="status-badge ${pCls}">${pHtml}</span>
         </div>
@@ -1240,11 +1463,11 @@ function renderMessages(vp) {
     ${threads.map((r) => {
       const last = r.chat[r.chat.length - 1];
       return `<article class="card" style="display:flex;flex-direction:column;gap:9px;">
-        <div class="peer-top">
+        <div style="display:flex;align-items:flex-start;gap:10px;">
           <div class="avatar" aria-hidden="true">${esc(r.peer.initials)}</div>
-          <div class="peer-head-main">
+          <div style="flex:1;min-width:0;">
             <h2 style="margin:0;font-size:15.5px;font-weight:600;">${esc(r.peer.name)}</h2>
-            <div class="peer-prog">${esc(r.peer.subject)} · ${esc(r.slot)}</div>
+            <div style="font-size:12.5px;color:var(--secondary);">${esc(r.peer.subject)} · ${esc(r.slot)}</div>
           </div>
         </div>
         <p style="margin:0;font-size:13.5px;color:var(--secondary);">${last ? esc(last.text) : "Open chat to confirm meeting spot."}</p>
@@ -1348,7 +1571,7 @@ function renderCompleted(vp) {
       <ul class="kv-list">
         <li><span class="kv-key">Study partner</span>${esc(req.peer.name)} · ${esc(req.peer.programme)}</li>
         <li><span class="kv-key">Course</span>${esc(req.peer.subject)}</li>
-        <li><span class="kv-key">Mode &amp; slot</span>${esc(GOALS[state.goal].label)} · ${esc(req.slot)}</li>
+        <li><span class="kv-key">Mode &amp; slot</span>${esc(req.goalLabel || GOALS[state.goal].label)} · ${esc(req.slot)}</li>
       </ul>
     </section>
 
@@ -1362,9 +1585,11 @@ function renderCompleted(vp) {
 
 function resetAll() {
   state.tab = "explore"; state.subview = null; state.goal = "together";
-  state.moreFiltersOpen = false; state.filters = defaultFilters();
+  state.moreFiltersOpen = false; state.classmatesListOpen = true;
+  state.expandedPeers = new Set([1]);
+  state.filters = defaultFilters();
   state.peerId = null; state.reqId = null; state.slot = ""; state.topic = ""; state.note = "";
-  state.sharePdf = true; state.errorMsg = ""; state.toast = null;
+  state.sharePdf = true; state.errorMsg = ""; state.toast = null; state.fromExplore = false;
   state.requests = []; state.blocked.clear(); state.savedPeers.clear();
   render();
 }
