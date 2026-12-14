@@ -1,2 +1,2 @@
 # studybuddy
-Study Buddy interactive mobile prototype (ITD Group 6) 
+Study Buddy interactive prototype (ITD Group 6) 
