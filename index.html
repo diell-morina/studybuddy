@@ -27,6 +27,8 @@
   --orange-line: #E69D45;
   --red: #C41E1E;
   --red-soft: #FDECEC;
+  --pdf-bg: #EAEEF5;
+  --pdf-border: #CBD5E1;
   --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
@@ -40,9 +42,9 @@ html, body {
   background: #DFE3EA;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.42;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.014em;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -109,20 +111,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   font-size: 13px;
   color: var(--secondary);
-  padding: 8px;
+  padding: 6px 8px;
 }
 
-.stage-top-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.stage-controls {
+.stage-top-line, .stage-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,7 +176,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   letter-spacing: -0.02em;
   flex-shrink: 0;
   position: relative;
-  z-index: 10;
+  z-index: 20;
 }
 
 .dynamic-island {
@@ -198,13 +193,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .status-icons {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   color: var(--ink);
 }
 
 .ios-navbar {
   min-height: 52px;
-  padding: 8px 16px;
+  padding: 6px 16px;
   background: rgba(249, 249, 251, 0.92);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -214,11 +209,12 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   justify-content: space-between;
   gap: 8px;
   flex-shrink: 0;
-  z-index: 10;
+  z-index: 20;
 }
 
 .nav-side {
-  min-width: 84px;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -234,10 +230,11 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 52%;
 }
 
 .app-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-display);
@@ -247,61 +244,116 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 }
 
 .brand-glyph {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
   background: var(--tint);
   color: #FFFFFF;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
-.account-chip {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--ios-sep);
-  border-radius: 999px;
-  background: var(--ios-card);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+/* Avatar-only top-right profile button (no text name) */
+.avatar-nav-btn {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  position: relative;
 }
 
-.account-chip .sf-icon { color: var(--tint); }
+.avatar-nav-btn .avatar-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(15, 111, 184, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.avatar-nav-btn.is-current .avatar-ring {
+  border: 2px solid var(--tint);
+}
 
 .ios-back, .ios-nav-btn {
   min-height: 44px;
-  padding: 0 8px 0 0;
+  padding: 0 4px 0 0;
   border: 0;
   background: transparent;
   color: var(--tint);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  white-space: nowrap;
 }
 
 .ios-nav-btn.right-icon {
   padding: 0 0 0 8px;
   justify-content: flex-end;
+  min-width: 44px;
 }
 
 .ios-nav-btn.danger { color: var(--red); }
+
+/* Dedicated Floating Toast Overlay inside Phone Frame */
+.toast-layer {
+  position: absolute;
+  top: 102px;
+  left: 14px;
+  right: 14px;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.toast-bar {
+  pointer-events: auto;
+  background: rgba(28, 28, 30, 0.95);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.toast-action {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #7CC4FA;
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
 
 /* Scrollable Viewport */
 .viewport {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 16px;
+  overflow-x: hidden;
+  padding: 16px 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
+
+.viewport:not(.chat-mode) > * { flex-shrink: 0; }
 
 /* Fixed Flex-Column Chat Viewport */
 .viewport.chat-mode {
@@ -323,48 +375,74 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .page-header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+}
+
+/* Clean Cardless User Header ("remove card of user, leave avatar and name") */
+.user-inline-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 2px 4px;
+}
+
+.user-inline-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-inline-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
 .card {
   background: var(--ios-card);
   border-radius: 16px;
-  padding: 16px;
+  padding: 15px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(60, 60, 67, 0.12);
+  border: 1px solid rgba(60, 60, 67, 0.11);
 }
 
 .card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
   color: var(--ink);
 }
 
 .subhead {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--secondary);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.035em;
   margin: 0 0 8px;
   display: block;
 }
 
 .body-text {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.42;
   color: var(--ink);
 }
 
 .secondary-text {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.38;
   color: var(--secondary);
 }
 
@@ -372,14 +450,14 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .welcome-hero {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-top: 8px;
+  gap: 12px;
+  padding-top: 6px;
 }
 
 .hero-badge {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
   background: var(--tint);
   color: #FFFFFF;
   display: grid;
@@ -390,7 +468,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .trust-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
   font-size: 14px;
   color: var(--secondary);
 }
@@ -400,25 +478,29 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   margin-top: 2px;
 }
 
-/* Segmented Control */
+/* Segmented Control (Fixed single-line layout, zero wrapping) */
 .segmented {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
   background: var(--ios-fill);
-  padding: 4px;
-  border-radius: 12px;
+  padding: 3px;
+  border-radius: 11px;
 }
 
 .seg-btn {
-  min-height: 40px;
+  min-height: 38px;
   border: 0;
   border-radius: 8px;
   background: transparent;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink);
-  padding: 8px;
+  padding: 6px 4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .seg-btn[aria-pressed="true"] {
@@ -430,45 +512,58 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 .mode-hint {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--secondary);
 }
 
-/* Form Controls */
+/* Form Controls & Custom iOS Select Arrow (Fixes clipping bug) */
 .filter-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
+  min-width: 0;
 }
 
 .field.full { grid-column: 1 / -1; }
 
 .field label, .form-label {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--secondary);
 }
 
 select, input[type="text"], input[type="email"], input[type="date"], input[type="time"], textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 8px 16px;
-  border: 1px solid rgba(60, 60, 67, 0.24);
-  border-radius: 12px;
-  background: var(--ios-bg);
-  font-size: 17px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid rgba(60, 60, 67, 0.22);
+  border-radius: 11px;
+  background-color: var(--ios-bg);
+  font-size: 15px;
   color: var(--ink);
 }
 
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23515158' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+
 textarea {
-  min-height: 88px;
-  padding: 12px 16px;
+  min-height: 78px;
+  padding: 10px 12px;
   resize: vertical;
 }
 
@@ -476,64 +571,148 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--ios-sep);
 }
 
 .more-toggle {
-  min-height: 44px;
+  min-height: 40px;
   border: 0;
   background: transparent;
-  padding: 8px 0;
+  padding: 4px 0;
   color: var(--tint);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .reset-inline {
-  min-height: 44px;
+  min-height: 40px;
   border: 0;
   background: transparent;
-  padding: 8px;
-  color: var(--secondary);
-  font-size: 14px;
+  padding: 4px 8px;
+  color: var(--tint);
+  font-size: 13.5px;
   font-weight: 600;
+}
+
+/* Active filter summary bar ("clear feature - what has been done") */
+.active-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.filter-tag {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #B9D7F2;
+  background: var(--tint-soft);
+  color: var(--tint-hover);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Meeting Place Pills + Custom Input -> Live Suggestions */
+.place-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.place-pill {
+  min-height: 40px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(60, 60, 67, 0.2);
+  background: var(--ios-bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.place-pill[aria-pressed="true"] {
+  background: var(--tint-soft);
+  border-color: var(--tint);
+  color: var(--tint-hover);
+  font-weight: 600;
+}
+
+.custom-place-box {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suggest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggest-chip {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(60, 60, 67, 0.18);
+  background: #FFFFFF;
+  color: var(--secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.suggest-chip:hover {
+  border-color: var(--tint);
+  color: var(--tint);
+  background: var(--tint-soft);
 }
 
 /* Course & Topic Toggle Chips */
 .chip-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .choice-chip {
-  min-height: 40px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(60, 60, 67, 0.22);
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(60, 60, 67, 0.2);
   background: var(--ios-bg);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   text-align: left;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .choice-chip[aria-pressed="true"] {
   background: var(--tint-soft);
   border-color: var(--tint);
-  color: var(--tint);
+  color: var(--tint-hover);
   font-weight: 600;
 }
 
-/* Free Time Slot Rows in Setup / Profile */
+/* Free Time Slot Rows & Icon-only Remove Button */
 .free-slot-list {
   display: flex;
   flex-direction: column;
@@ -541,37 +720,41 @@ textarea {
 }
 
 .free-slot-item {
-  min-height: 48px;
-  padding: 8px 16px;
-  border-radius: 12px;
+  min-height: 46px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 11px;
   background: var(--ios-bg);
   border: 1px solid var(--ios-sep);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
-.icon-remove-btn {
-  min-width: 36px;
-  min-height: 36px;
+.icon-btn-remove {
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
   border: 0;
-  background: var(--red-soft);
+  background: rgba(196, 30, 30, 0.1);
   color: var(--red);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-/* Buttons (Strict 2-style primary/secondary + action-sheet destructive) */
+.icon-btn-remove:hover {
+  background: rgba(196, 30, 30, 0.18);
+}
+
+/* Buttons */
 .btn {
   width: 100%;
   min-height: 48px;
-  padding: 8px 16px;
+  padding: 10px 16px;
   border-radius: 12px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -579,6 +762,13 @@ textarea {
   gap: 8px;
   text-align: center;
   border: 0;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 10px;
 }
 
 .btn-primary {
@@ -590,7 +780,7 @@ textarea {
 
 .btn-secondary {
   background: var(--tint-soft);
-  color: var(--tint);
+  color: var(--tint-hover);
 }
 
 .btn-secondary:hover { background: #D8E9F8; }
@@ -621,34 +811,34 @@ textarea {
 }
 
 .section-toggle {
-  min-height: 44px;
+  min-height: 38px;
   border: 0;
   background: transparent;
-  padding: 8px 0;
+  padding: 4px 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.035em;
   color: var(--secondary);
 }
 
 .expand-all-btn {
-  min-height: 44px;
+  min-height: 38px;
   border: 0;
   background: transparent;
-  padding: 8px 0;
+  padding: 4px 0;
   color: var(--tint);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .peer-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .peer-card {
@@ -668,18 +858,40 @@ textarea {
   border: 0;
   background: transparent;
   text-align: left;
-  padding: 16px;
+  padding: 11px 14px 13px;
   display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 76px;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.peer-summary:hover { background: rgba(15, 111, 184, 0.03); }
+.peer-summary:hover { background: rgba(15, 111, 184, 0.025); }
+
+/* Dedicated top line for Exam Urgency badge aligned top-right */
+.peer-card-topline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.peer-top-left-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.peer-summary-main {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
 .avatar-wrap {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
@@ -693,36 +905,33 @@ textarea {
   height: 56px;
 }
 
+.avatar-wrap.sm {
+  width: 30px;
+  height: 30px;
+}
+
 .peer-summary-body {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.peer-name-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 2px;
 }
 
 .peer-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .peer-summary-course {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--tint);
   white-space: nowrap;
@@ -731,16 +940,19 @@ textarea {
 }
 
 .peer-summary-slot {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--secondary);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .chevron-pill {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--ios-fill-soft);
   color: var(--secondary);
@@ -757,16 +969,16 @@ textarea {
 }
 
 .peer-details {
-  padding: 16px;
+  padding: 13px 14px 14px;
   border-top: 1px solid var(--ios-sep);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   background: #FAFBFD;
 }
 
 .peer-prog-line {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--secondary);
   display: flex;
   align-items: center;
@@ -777,7 +989,7 @@ textarea {
 
 .peer-focus {
   margin: 0;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--ink);
   font-weight: 500;
@@ -785,13 +997,13 @@ textarea {
 
 .meta-table {
   display: grid;
-  gap: 8px;
-  font-size: 14px;
+  gap: 7px;
+  font-size: 13.5px;
   color: var(--secondary);
   background: var(--ios-card);
   border: 1px solid var(--ios-sep);
   border-radius: 12px;
-  padding: 16px;
+  padding: 11px 12px;
 }
 
 .meta-row {
@@ -801,7 +1013,7 @@ textarea {
 }
 
 .meta-row .sf-icon {
-  margin-top: 3px;
+  margin-top: 2px;
   color: var(--tint);
 }
 
@@ -812,49 +1024,73 @@ textarea {
 
 .peer-quote {
   margin: 0;
-  font-size: 15px;
+  font-size: 13.5px;
   color: var(--secondary);
   font-style: italic;
-  line-height: 1.42;
+  line-height: 1.4;
 }
 
-/* Status Badges (Never color alone: always icon + text, >= 13px) */
+/* Status Badges (Red if exam soon, Blue if not, Green for booked) */
 .status-badge {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .mono-timer {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
 }
 
-.st-blue { background: var(--tint-soft); color: var(--tint); }
-.st-neutral { background: var(--ios-fill-soft); color: var(--secondary); }
-.st-ok { background: var(--green-soft); color: var(--green); }
-.st-warn { background: var(--orange-soft); color: var(--orange); }
+.st-urgent {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid #F6CACA;
+}
+
+.st-blue {
+  background: var(--tint-soft);
+  color: var(--tint-hover);
+  border: 1px solid #CBE1F6;
+}
+
+.st-neutral {
+  background: var(--ios-fill-soft);
+  color: var(--secondary);
+}
+
+.st-ok {
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid #BBE5CD;
+}
+
+.st-warn {
+  background: var(--orange-soft);
+  color: var(--orange);
+  border: 1px solid #F1C999;
+}
 
 /* Empty, 3-Part Error, Notice States */
 .empty-box {
   background: var(--ios-card);
-  border: 1px solid rgba(60, 60, 67, 0.12);
+  border: 1px solid rgba(60, 60, 67, 0.11);
   border-radius: 16px;
-  padding: 24px 16px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .empty-box h3, .banner h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -863,8 +1099,8 @@ textarea {
   background: var(--red-soft);
   border: 1px solid #F3B7B7;
   color: var(--ink);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -875,22 +1111,22 @@ textarea {
   align-items: flex-start;
   gap: 8px;
   color: var(--red);
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 600;
 }
 
-.error-head .sf-icon { margin-top: 3px; }
+.error-head .sf-icon { margin-top: 2px; }
 
 .error-why {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ink);
   line-height: 1.4;
 }
 
 .banner {
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -912,31 +1148,7 @@ textarea {
 
 .banner-ok h3 { color: var(--green); }
 
-.toast-bar {
-  background: rgba(28, 28, 30, 0.94);
-  color: #FFFFFF;
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.toast-action {
-  min-height: 36px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: transparent;
-  color: #7CC4FA;
-  font-weight: 600;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-/* Interactive Time Slot Cards (48pt+ with left radio & right checkmark) */
+/* Interactive Time Slot Cards (Uncheckable radio, checkmark only without "Selected" text) */
 .slots {
   display: flex;
   flex-direction: column;
@@ -945,17 +1157,17 @@ textarea {
 
 .slot-btn {
   width: 100%;
-  min-height: 56px;
-  padding: 8px 16px;
+  min-height: 50px;
+  padding: 9px 14px;
   border-radius: 12px;
-  border: 1.5px solid rgba(60, 60, 67, 0.22);
-  background: var(--ios-card);
+  border: 1.5px solid rgba(60, 60, 67, 0.2);
+  background: var(--ios-bg);
   text-align: left;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -974,7 +1186,7 @@ textarea {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid rgba(60, 60, 67, 0.38);
+  border: 2px solid rgba(60, 60, 67, 0.36);
   background: #FFFFFF;
   display: grid;
   place-items: center;
@@ -992,85 +1204,130 @@ textarea {
   min-width: 0;
 }
 
-.slot-check-pill {
-  font-size: 13px;
-  font-weight: 600;
+.slot-only-check {
   color: var(--tint);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
 }
 
-/* Toggle Switch Row (Instant Book) */
-.switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px;
-  background: var(--tint-soft);
-  border: 1px solid #B9D7F2;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-.switch-row input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--tint);
-  flex-shrink: 0;
-}
-
-/* Optional PDF Attachment Field */
-.pdf-drop-card {
-  background: var(--ios-bg);
-  border: 1px dashed rgba(60, 60, 67, 0.34);
-  border-radius: 12px;
-  padding: 16px;
+/* Clear Instant-Book Feature Card (Shows explicitly what checking it did) */
+.instant-box {
+  border-radius: 14px;
+  padding: 13px 14px;
+  border: 1.5px solid rgba(60, 60, 67, 0.16);
+  background: var(--ios-card);
   display: flex;
   flex-direction: column;
   gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.pdf-attached-card {
-  background: var(--tint-soft);
-  border: 1px solid var(--tint);
-  border-radius: 12px;
-  padding: 12px 16px;
+.instant-box.is-checked {
+  background: var(--green-soft);
+  border-color: #7AC79E;
+}
+
+.instant-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instant-top input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+
+.instant-effect {
+  font-size: 13px;
+  line-height: 1.38;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--ios-bg);
+  color: var(--secondary);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.instant-box.is-checked .instant-effect {
+  background: #FFFFFF;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Compact PDF Attachment Bar ("only icon for pdf, small text, different background") */
+.pdf-compact-bar {
+  background: var(--pdf-bg);
+  border: 1px solid var(--pdf-border);
+  border-radius: 11px;
+  padding: 9px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.pdf-file-meta {
-  display: flex;
+.pdf-trigger-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  text-align: left;
   min-width: 0;
   flex: 1;
 }
 
-.pdf-file-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.pdf-badge-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--pdf-border);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-.pdf-file-size {
-  font-size: 13px;
+.pdf-small-text {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ink);
+  font-weight: 500;
+  min-width: 0;
+}
+
+.pdf-small-sub {
+  display: block;
+  font-size: 11.5px;
   color: var(--secondary);
+  font-weight: 400;
+}
+
+.pdf-sample-chip {
+  border: 1px solid var(--pdf-border);
+  background: #FFFFFF;
+  color: var(--tint-hover);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .info-note {
   background: var(--tint-soft);
   border-radius: 12px;
-  padding: 16px;
-  font-size: 14px;
+  padding: 12px 14px;
+  font-size: 13.5px;
   color: var(--ink);
   display: flex;
   align-items: flex-start;
@@ -1082,10 +1339,70 @@ textarea {
   margin-top: 2px;
 }
 
-/* Chat Fixed Flex-Column Layout */
+/* Merged Messages Tab & Tappable Thread Rows */
+.inbox-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thread-row-btn {
+  width: 100%;
+  border: 1px solid rgba(60, 60, 67, 0.11);
+  background: var(--ios-card);
+  border-radius: 16px;
+  padding: 13px 14px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.thread-row-btn:hover {
+  border-color: var(--tint);
+}
+
+.thread-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.thread-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.thread-preview {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Booked Sessions Cards in Profile */
+.booked-card {
+  background: var(--ios-card);
+  border: 1px solid rgba(24, 121, 78, 0.28);
+  border-radius: 15px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Chat Fixed Flex-Column Layout (Bottom-Pinned Composer, Avatar instead of Name) */
 .chat-pinned-top {
   flex-shrink: 0;
-  padding: 8px 16px;
+  padding: 8px 16px 10px;
   background: var(--ios-bg);
   border-bottom: 1px solid var(--ios-sep);
   display: flex;
@@ -1095,9 +1412,9 @@ textarea {
 
 .chat-summary-strip {
   background: var(--ios-card);
-  border: 1px solid rgba(60, 60, 67, 0.12);
+  border: 1px solid rgba(60, 60, 67, 0.11);
   border-radius: 12px;
-  padding: 8px 16px;
+  padding: 8px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1108,70 +1425,72 @@ textarea {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 16px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .chat-list {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-end;
   gap: 8px;
 }
 
+.msg-row.mine {
+  justify-content: flex-end;
+}
+
 .bubble {
-  max-width: 85%;
-  padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 17px;
-  line-height: 1.4;
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 17px;
+  font-size: 15.5px;
+  line-height: 1.38;
 }
 
 .bubble.theirs {
   background: #FFFFFF;
   color: var(--ink);
-  border: 1px solid rgba(60, 60, 67, 0.12);
-  align-self: flex-start;
+  border: 1px solid rgba(60, 60, 67, 0.11);
   border-bottom-left-radius: 4px;
 }
 
 .bubble.mine {
   background: var(--tint);
   color: #FFFFFF;
-  align-self: flex-end;
   border-bottom-right-radius: 4px;
-}
-
-.bubble-who {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0.82;
-  margin-bottom: 4px;
 }
 
 .quick-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .quick-btn {
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 11px;
   border: 1px solid #B9D7F2;
   background: var(--tint-soft);
-  color: var(--tint);
-  font-size: 14px;
+  color: var(--tint-hover);
+  font-size: 13px;
   font-weight: 500;
   text-align: left;
+  line-height: 1.35;
 }
 
 .chat-pinned-bottom {
   flex-shrink: 0;
-  padding: 8px 16px;
+  padding: 8px 14px 10px;
   background: rgba(249, 249, 251, 0.96);
   border-top: 1px solid var(--ios-sep);
 }
@@ -1184,27 +1503,23 @@ textarea {
 
 .composer input {
   flex: 1;
-  min-height: 48px;
+  min-height: 44px;
   background: var(--ios-card);
-  border-radius: 24px;
-  padding: 8px 16px;
-  font-size: 17px;
+  border-radius: 22px;
+  padding: 8px 14px;
+  font-size: 15.5px;
 }
 
 .send-btn {
-  min-height: 48px;
-  min-width: 84px;
-  padding: 0 16px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
-  border-radius: 24px;
+  border-radius: 50%;
   background: var(--tint);
   color: #FFFFFF;
-  font-weight: 600;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
 }
 
@@ -1217,13 +1532,13 @@ textarea {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .kv-list li {
-  padding-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--ios-sep);
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
@@ -1234,16 +1549,16 @@ textarea {
 
 .kv-key {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--secondary);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
-/* Frosted iOS Tab Bar + Home Indicator */
+/* Frosted iOS Tab Bar (Explore, Messages [Merged], Profile [Booked Sessions]) */
 .ios-tabs {
-  height: 80px;
-  padding: 8px 16px 20px;
+  height: 78px;
+  padding: 6px 16px 18px;
   background: rgba(249, 249, 251, 0.94);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -1272,13 +1587,13 @@ textarea {
   border: 0;
   background: transparent;
   color: var(--secondary);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   border-radius: 8px;
   position: relative;
 }
@@ -1290,18 +1605,23 @@ textarea {
 
 .tab-badge {
   position: absolute;
-  top: 0;
-  right: calc(50% - 24px);
+  top: 1px;
+  right: calc(50% - 22px);
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
   background: #C41E1E;
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: 11px;
+  line-height: 1;
   font-weight: 700;
   display: grid;
   place-items: center;
+}
+
+.tab-badge.ok {
+  background: var(--tint);
 }
 
 /* iOS Action Sheet */
@@ -1334,20 +1654,10 @@ textarea {
 
 .ios-sheet p {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--secondary);
   line-height: 1.4;
 }
-/* layout fixes */
-.viewport:not(.chat-mode) > * { flex-shrink: 0; }
-.filter-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-.field { min-width: 0; }
-.peer-name-row { flex-direction: column; align-items: flex-start; }
-.toast-bar { position: absolute; z-index: 30; left: 16px; right: 16px; top: 104px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-#send-req-btn { position: sticky; bottom: 0; box-shadow: 0 0 0 8px var(--ios-bg); }
-.chat-scroll-area { min-height: 0; }
-.quick-list { display: flex; flex-direction: row; overflow-x: auto; gap: 8px; }
-.quick-btn { flex: 0 0 75%; }
 </style>
 </head>
 <body>
@@ -1364,6 +1674,7 @@ textarea {
     </div>
 
     <header class="ios-navbar" id="navbar"></header>
+    <div class="toast-layer" id="toast-layer"></div>
     <main class="viewport" id="viewport" tabindex="-1"></main>
 
     <nav class="ios-tabs" id="tabbar" aria-label="Primary tabs">
@@ -1371,15 +1682,15 @@ textarea {
         <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></svg>
         <span>Explore</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="requests">
-        <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.8"/><line x1="8" y1="2.8" x2="8" y2="6.2"/><line x1="16" y1="2.8" x2="16" y2="6.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/></svg>
-        <span>Requests</span>
-        <span class="tab-badge" id="badge-requests" hidden>0</span>
-      </button>
       <button type="button" class="tab-btn" data-tab="messages">
         <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2a2.6 2.6 0 0 1-2.6 2.6H8.2L4 20.5V6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6z"/></svg>
         <span>Messages</span>
         <span class="tab-badge" id="badge-messages" hidden>0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="profile">
+        <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.8"/><line x1="8" y1="2.8" x2="8" y2="6.2"/><line x1="16" y1="2.8" x2="16" y2="6.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><polyline points="9 14.5 11.2 16.7 15.2 12.7"/></svg>
+        <span>Profile</span>
+        <span class="tab-badge ok" id="badge-sessions" hidden>0</span>
       </button>
     </nav>
 
@@ -1414,24 +1725,60 @@ textarea {
 <script>
 /* Consistent 1.9-stroke SF Symbols style vector icons (no emojis) */
 const SFSymbol = {
-  books: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  books: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
   booksLg: '<svg class="sf-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  shieldCheck: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
-  back: '<svg class="sf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
-  chevronDown: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
-  chevronRight: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>',
-  sliders: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="10" cy="18" r="2" fill="#FFFFFF"/></svg>',
-  clock: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
-  pin: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
-  alert: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>',
-  send: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  shieldCheck: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  back: '<svg class="sf-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevronDown: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+  chevronRight: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>',
+  sliders: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--ios-card)"/><circle cx="15" cy="12" r="2" fill="var(--ios-card)"/><circle cx="10" cy="18" r="2" fill="var(--ios-card)"/></svg>',
+  clock: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  calendar: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><line x1="8" y1="2.8" x2="8" y2="6.2"/><line x1="16" y1="2.8" x2="16" y2="6.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/></svg>',
+  pin: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+  cafe: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="5"/><line x1="10" y1="2" x2="10" y2="5"/><line x1="14" y1="2" x2="14" y2="5"/></svg>',
+  room: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>',
+  globe: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18"/></svg>',
+  editPin: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  alert: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>',
+  send: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
   ellipsis: '<svg class="sf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="8.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/></svg>',
-  bookmark: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
-  check: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-  bolt: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-  file: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
-  cloudRain: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>'
+  bookmark: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  check: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  close: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  bolt: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  pdfDoc: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+  cloudRain: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>'
 };
+
+const SIMPLE_PLACES = [
+  { id: "Library", label: "Library", icon: "books" },
+  { id: "Campus café", label: "Campus café", icon: "cafe" },
+  { id: "Study room", label: "Study room", icon: "room" },
+  { id: "Online", label: "Online", icon: "globe" }
+];
+
+const PLACE_SUGGESTIONS = [
+  "Library",
+  "Reading room",
+  "Study room",
+  "Campus café",
+  "Central Library (CTK)",
+  "National Library (NUK)",
+  "Lobby tables",
+  "Dorm study room",
+  "Online (Zoom)",
+  "Online (Discord)",
+  "Online (Teams)"
+];
+
+function placeIcon(place) {
+  const p = String(place || "").toLowerCase();
+  if (p.includes("online") || p.includes("zoom") || p.includes("discord") || p.includes("teams")) return SFSymbol.globe;
+  if (p.includes("caf")) return SFSymbol.cafe;
+  if (p.includes("room") || p.includes("lobby") || p.includes("dorm")) return SFSymbol.room;
+  if (p.includes("library") || p.includes("ctk") || p.includes("nuk")) return SFSymbol.books;
+  return SFSymbol.pin;
+}
 
 const pad2 = (n) => String(n).padStart(2, "0");
 const toISO = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -1458,12 +1805,27 @@ const DAY2_LBL = shortDate(D_DAY2);
 
 const makeSlot = (dateISO, dayLbl, start, end, place) => ({
   date: dateISO,
+  dayLbl,
   start,
   end,
+  place,
   startMins: toMins(start),
   endMins: toMins(end),
+  timeLabel: `${dayLbl}, ${start}–${end}`,
   label: `${dayLbl}, ${start}–${end} · ${place}`
 });
+
+function formatSlotWithPlace(slotLabel, customPlace) {
+  if (!slotLabel) return "";
+  const timeOnly = slotLabel.split(" · ")[0];
+  const place = (customPlace || "").trim() || slotLabel.split(" · ")[1] || "Library";
+  return `${timeOnly} · ${place}`;
+}
+
+function extractSlotPlace(slotLabel) {
+  if (!slotLabel || !slotLabel.includes(" · ")) return "";
+  return slotLabel.split(" · ")[1].trim();
+}
 
 function formatSlotShort(slotLabel) {
   if (!slotLabel) return "";
@@ -1480,28 +1842,35 @@ function formatSlotShort(slotLabel) {
   return "your selected slot";
 }
 
-/* Distinct illustrated colour-coded vector student avatars */
-function avatarSVG(cfg, size = 48) {
-  const hairPaths = {
-    bob: `<path d="M12 24c0-9 5.5-14 12-14s12 5 12 14v5c0 1.5-1 2.5-2.5 2.5H14.5C13 31.5 12 30.5 12 29v-5z" fill="${cfg.hair}"/>`,
-    short: `<path d="M13.5 22c0-7.5 4.8-12 10.5-12s10.5 4.5 10.5 12c-1.5-2.8-4.5-4.5-10.5-4.5S15 19.2 13.5 22z" fill="${cfg.hair}"/>`,
-    curly: `<path d="M12 23c-1-3 1-6 3-7 1-3 4-5 9-5s8 2 9 5c2 1 4 4 3 7 0 2-1.5 3.5-3 3.5V22c0-4-3.5-6.5-9-6.5S15 18 15 22v4.5c-1.5 0-3-1.5-3-3.5z" fill="${cfg.hair}"/>`,
-    bun: `<circle cx="24" cy="9.5" r="4.5" fill="${cfg.hair}"/><path d="M13.5 23c0-7 4.5-11.5 10.5-11.5S34.5 16 34.5 23c-2-2.5-5-4-10.5-4s-8.5 1.5-10.5 4z" fill="${cfg.hair}"/>`,
-    part: `<path d="M13 23c0-7.5 4.8-12.5 11-12.5s11 5 11 12.5c-2.2-3.2-6-4.5-11.5-4.5-3.5 0-7.5 1.2-10.5 4.5z" fill="${cfg.hair}"/>`
+/* Fixed SVG layering: back hair behind face circle, front bangs ON TOP of forehead */
+function avatarSVG(cfg, size = 46) {
+  const backHair = {
+    bob: `<path d="M12.2 23c0-8.8 5.2-13.5 11.8-13.5S35.8 14.2 35.8 23v6.5c0 1.6-1.1 2.5-2.6 2.5H14.8c-1.5 0-2.6-.9-2.6-2.5V23z" fill="${cfg.hair}"/>`,
+    short: `<path d="M14.2 22c0-7.2 4.4-11.5 9.8-11.5S33.8 14.8 33.8 22H14.2z" fill="${cfg.hair}"/>`,
+    curly: `<circle cx="15.5" cy="19" r="4.2" fill="${cfg.hair}"/><circle cx="32.5" cy="19" r="4.2" fill="${cfg.hair}"/><circle cx="19" cy="14" r="4.5" fill="${cfg.hair}"/><circle cx="29" cy="14" r="4.5" fill="${cfg.hair}"/><circle cx="24" cy="12.8" r="4.8" fill="${cfg.hair}"/>`,
+    bun: `<circle cx="24" cy="9.5" r="4.4" fill="${cfg.hair}"/><path d="M14 22.5c0-6.8 4.4-11 10-11s10 4.2 10 11H14z" fill="${cfg.hair}"/>`,
+    part: `<path d="M13.8 22.5c0-7.4 4.5-11.8 10.2-11.8s10.2 4.4 10.2 11.8H13.8z" fill="${cfg.hair}"/>`
   };
-  const glassesSVG = cfg.glasses
-    ? `<rect x="17.2" y="21.2" width="5.2" height="4" rx="1.2" fill="none" stroke="#1C1C1E" stroke-width="1.3"/><rect x="25.6" y="21.2" width="5.2" height="4" rx="1.2" fill="none" stroke="#1C1C1E" stroke-width="1.3"/><line x1="22.4" y1="23" x2="25.6" y2="23" stroke="#1C1C1E" stroke-width="1.3"/>`
-    : `<circle cx="20.4" cy="23.2" r="1.2" fill="#1C1C1E"/><circle cx="27.6" cy="23.2" r="1.2" fill="#1C1C1E"/>`;
+  const frontHair = {
+    bob: `<path d="M15.2 21.5c1.5-5.2 4.9-7.2 8.8-7.2s7.3 2 8.8 7.2c-2.2-2.2-5.4-3.3-8.8-3.3s-6.6 1.1-8.8 3.3z" fill="${cfg.hair}"/>`,
+    short: `<path d="M15.3 20.8c1.2-4.8 4.6-6.8 8.7-6.8s7.5 2 8.7 6.8c-2.4-2-5.3-2.8-8.7-2.8s-6.3.8-8.7 2.8z" fill="${cfg.hair}"/>`,
+    curly: `<path d="M15.5 20.5c1.8-3.8 5-5.5 8.5-5.5s6.7 1.7 8.5 5.5c-2.5-1.6-5.3-2.3-8.5-2.3s-6 .7-8.5 2.3z" fill="${cfg.hair}"/>`,
+    bun: `<path d="M15.4 21c1.6-4.5 4.8-6.4 8.6-6.4s7 1.9 8.6 6.4c-2.3-1.9-5.3-2.8-8.6-2.8s-6.3.9-8.6 2.8z" fill="${cfg.hair}"/>`,
+    part: `<path d="M15.2 21.2c1.4-5 5-7 9.2-7 3.8 0 6.9 1.8 8.4 6.6-2.8-2.3-6.4-3.3-10.2-3.1-2.7.1-5.2 1.2-7.4 3.5z" fill="${cfg.hair}"/>`
+  };
+  const eyesSVG = cfg.glasses
+    ? `<rect x="17.3" y="21.5" width="5.2" height="3.8" rx="1.2" fill="none" stroke="#1C1C1E" stroke-width="1.3"/><rect x="25.5" y="21.5" width="5.2" height="3.8" rx="1.2" fill="none" stroke="#1C1C1E" stroke-width="1.3"/><line x1="22.5" y1="23.2" x2="25.5" y2="23.2" stroke="#1C1C1E" stroke-width="1.3"/>`
+    : `<circle cx="20.4" cy="23.5" r="1.2" fill="#1C1C1E"/><circle cx="27.6" cy="23.5" r="1.2" fill="#1C1C1E"/>`;
 
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
     <rect width="48" height="48" fill="${cfg.bg}"/>
-    <path d="M9 48c1.5-8.5 7.5-12.5 15-12.5S37.5 39.5 39 48H9z" fill="${cfg.shirt}"/>
+    <path d="M9 48c1.6-8.4 7.5-12.4 15-12.4S37.4 39.6 39 48H9z" fill="${cfg.shirt}"/>
     <rect x="20.5" y="30" width="7" height="7" rx="3" fill="${cfg.skin}"/>
-    ${hairPaths[cfg.style] || hairPaths.short}
-    <circle cx="24" cy="23.5" r="8.6" fill="${cfg.skin}"/>
-    ${cfg.style === "bob" || cfg.style === "part" ? `<path d="M15.4 22c1.8-4 5.2-5.5 8.6-5.5s6.8 1.5 8.6 5.5c-2-1.8-5.2-2.6-8.6-2.6S17.4 20.2 15.4 22z" fill="${cfg.hair}"/>` : ""}
-    ${glassesSVG}
-    <path d="M21.2 27.6c1.5 1.3 4.1 1.3 5.6 0" fill="none" stroke="#7A4B3A" stroke-width="1.4" stroke-linecap="round"/>
+    ${backHair[cfg.style] || backHair.short}
+    <circle cx="24" cy="23.8" r="8.5" fill="${cfg.skin}"/>
+    ${frontHair[cfg.style] || frontHair.short}
+    ${eyesSVG}
+    <path d="M21.4 27.8c1.4 1.2 3.8 1.2 5.2 0" fill="none" stroke="#7A4B3A" stroke-width="1.35" stroke-linecap="round"/>
   </svg>`;
 }
 
@@ -1544,18 +1913,17 @@ const PEERS = [
     id: 1, name: "Maja K.", initials: "MK",
     avatar: { bg: "#E0F2FE", shirt: "#0F6FB8", skin: "#F5CEB0", hair: "#5B3A29", style: "bob", glasses: false },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "together", examNote: "Exam tomorrow", instantConfirm: true,
+    goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Sampling designs, linear regression outputs & lecture PDFs",
     availability: `${TOMORROW_LBL}, 14:00–15:30`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "Social Sciences Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "17:30", "19:00", "Online study room"),
-      makeSlot(DAY2_ISO, DAY2_LBL, "10:00", "11:30", "Social Sciences Library")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "17:30", "19:00", "Online"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "10:00", "11:30", "Study room")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library group room or campus cafe",
+    level: "Same level", spot: "Library",
     attitude: "No ego about who knows more — let us walk through the lecture PDFs together, quiz each other on missing parts, and connect concepts logically.",
     prep: "Summarized Weeks 1–8 lecture slides; wants to compare gaps before tomorrow's exam."
   },
@@ -1563,17 +1931,16 @@ const PEERS = [
     id: 2, name: "Tilen R.", initials: "TR",
     avatar: { bg: "#E7F5EE", shirt: "#18794E", skin: "#EBBF9E", hair: "#2C221E", style: "short", glasses: true },
     programme: "Master of Social Informatics", year: "Year 1",
-    goal: "together", examNote: "1h check today", instantConfirm: true,
+    goal: "together", examNote: "1h check today", examSoon: true, instantConfirm: true,
     subject: "Analysis of Large Networks",
     topic: "1-hour pre-exam check on centrality metrics & Pajek outputs",
     availability: `${TODAY_LBL}, 16:00–17:00`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "16:00", "17:00", "Campus Cafe tables"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "11:00", "12:00", "Social Sciences Library")
+      makeSlot(TODAY_ISO, TODAY_LBL, "16:00", "17:00", "Campus café"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "11:00", "12:00", "Library")
     ],
     language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Campus Cafe public tables",
+    level: "Same level", spot: "Campus café",
     attitude: "An hour right before the exam is best to compare what others caught in the slides that I missed, without getting off-topic.",
     prep: "Reviewed network blockmodeling notes and past written questions."
   },
@@ -1581,17 +1948,16 @@ const PEERS = [
     id: 3, name: "Anže P.", initials: "AP",
     avatar: { bg: "#FFF3E6", shirt: "#A85B00", skin: "#F2C7A6", hair: "#7A5438", style: "part", glasses: false },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
+    goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "R vectorization, simulation loops & past exam scripts",
     availability: `${TOMORROW_LBL}, 13:30–15:00`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:30", "15:00", "Social Sciences Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:30", "15:00", "Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library reading room",
+    level: "Same level", spot: "Library",
     attitude: "Debugging simulation loops side by side is twice as fast as staring at R errors alone.",
     prep: "Solved Weeks 1–8 lab scripts; checking Monte Carlo tasks."
   },
@@ -1599,17 +1965,16 @@ const PEERS = [
     id: 4, name: "Elena V.", initials: "EV",
     avatar: { bg: "#EDE7FB", shirt: "#5E46B8", skin: "#F4CEB2", hair: "#3B2820", style: "bun", glasses: true },
     programme: "Master of European Studies", year: "Year 1",
-    goal: "together", examNote: "Written exam in 2d", instantConfirm: true,
+    goal: "together", examNote: "Exam in 5 days", examSoon: false, instantConfirm: true,
     subject: "Theories of European Integration",
     topic: "Neofunctionalism vs. liberal intergovernmentalism essay cases",
     availability: `${TOMORROW_LBL}, 15:00–16:30`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:30", "Social Sciences Library (Quiet Room)"),
-      makeSlot(DAY2_ISO, DAY2_LBL, "17:00", "18:30", "Online study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:30", "Study room"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "17:00", "18:30", "Online")
     ],
     language: "English", style: "Quizzing & logical associations",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library quiet study room",
+    level: "Same level", spot: "Study room",
     attitude: "Talking through integration theories out loud makes essay arguments stick much faster than re-reading PDFs alone.",
     prep: "Outlined seminar readings from Weeks 1–9."
   },
@@ -1617,17 +1982,16 @@ const PEERS = [
     id: 5, name: "Nejc B.", initials: "NB",
     avatar: { bg: "#E0F4F6", shirt: "#0E7480", skin: "#E7B792", hair: "#2B221E", style: "curly", glasses: false },
     programme: "Sociology – Management of Human Resources, Knowledge and Organizations", year: "Year 1",
-    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
+    goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Social Sciences Research Methods",
     topic: "1-hour pre-exam check on factor analysis & survey validity",
     availability: `${TODAY_LBL}, 17:00–18:00`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "17:00", "18:00", "Campus Cafe tables"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "10:30", "11:30", "Social Sciences Library")
+      makeSlot(TODAY_ISO, TODAY_LBL, "17:00", "18:00", "Campus café"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "10:30", "11:30", "Library")
     ],
     language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Campus Cafe public tables",
+    level: "Same level", spot: "Campus café",
     attitude: "Focused 60-minute review to quiz key methodology definitions and compare formula sheets.",
     prep: "Completed past exam exercises; ready for rapid gap check."
   },
@@ -1635,35 +1999,33 @@ const PEERS = [
     id: 6, name: "Sara M.", initials: "SM",
     avatar: { bg: "#FDE8F3", shirt: "#A83874", skin: "#B87C56", hair: "#1F1A18", style: "curly", glasses: false },
     programme: "Journalism", year: "Year 1",
-    goal: "together", examNote: "Exam this week", instantConfirm: true,
+    goal: "together", examNote: "Exam next week", examSoon: false, instantConfirm: true,
     subject: "Foundations of Data Analytics",
     topic: "Exploratory data cleaning, tidyverse joins & summary tables",
     availability: `${TODAY_LBL}, 19:00–20:30`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:30", "Online study room"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online study room")
+      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:30", "Online"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online")
     ],
     language: "English", style: "Silent body doubling",
-    level: "Same level", format: "Online",
-    spot: "Online study room from home desks",
-    attitude: "Working quietly on a call from our own desks keeps me focused and accountable without coffee-shop distractions.",
+    level: "Same level", spot: "Online",
+    attitude: "Working quietly on a call from our own desks keeps me focused and accountable without distractions.",
     prep: "Working through lab notebooks 1–4 and practice datasets."
   },
   {
     id: 7, name: "David H.", initials: "DH",
     avatar: { bg: "#EEF2D9", shirt: "#5E6B1F", skin: "#F1C5A2", hair: "#8B5E3C", style: "short", glasses: false },
     programme: "Marketing Communication and Public Relations", year: "Year 1",
-    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
+    goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Microeconomics for Marketing and Public Relations",
     topic: "Price elasticity problems, market structures & consumer choice",
     availability: `${TOMORROW_LBL}, 13:00–14:30`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:00", "14:30", "Social Sciences Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:15", "Online study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:00", "14:30", "Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:15", "Online")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library",
+    level: "Same level", spot: "Library",
     attitude: "Looking to compare graph derivations step by step so neither of us misses a sign on tomorrow's exam.",
     prep: "Completed all seminar problem sets; reviewing elasticity graphs."
   },
@@ -1671,17 +2033,16 @@ const PEERS = [
     id: 8, name: "Lara G.", initials: "LG",
     avatar: { bg: "#FCE8E6", shirt: "#B43C3C", skin: "#F6D4B8", hair: "#9C6B3B", style: "bob", glasses: true },
     programme: "Joint Master's Degree Programme in Digital Linguistics", year: "Year 1 (Exchange)",
-    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
+    goal: "together", examNote: "Exam in 6 days", examSoon: false, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Silent focus block on R data frames & custom functions",
     availability: `${TODAY_LBL}, 18:30–20:00`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "18:30", "20:00", "Online study room"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:30", "Online study room")
+      makeSlot(TODAY_ISO, TODAY_LBL, "18:30", "20:00", "Online"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:30", "Online")
     ],
     language: "English", style: "Silent body doubling",
-    level: "Same level", format: "Online",
-    spot: "Online study room from home desks",
+    level: "Same level", spot: "Online",
     attitude: "Prefers quiet co-working blocks with 15 minutes at the end to compare solutions.",
     prep: "Re-running practice exam R notebooks."
   },
@@ -1689,35 +2050,33 @@ const PEERS = [
     id: 9, name: "Petra N.", initials: "PN",
     avatar: { bg: "#E0F2FE", shirt: "#0B5894", skin: "#E9BA96", hair: "#4A2F24", style: "bun", glasses: false },
     programme: "Defence and Security Studies", year: "Year 1",
-    goal: "together", examNote: "Colloquium in 2d", instantConfirm: false,
+    goal: "together", examNote: "Colloquium next wk", examSoon: false, instantConfirm: false,
     subject: "Terrorism and Counter-Terrorism",
     topic: "Radicalization frameworks, EU counter-terrorism strategy & cases",
     availability: `${DAY2_LBL}, 11:00–12:30`,
     slotData: [
-      makeSlot(DAY2_ISO, DAY2_LBL, "11:00", "12:30", "Social Sciences Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:30", "17:30", "Campus Cafe tables")
+      makeSlot(DAY2_ISO, DAY2_LBL, "11:00", "12:30", "Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:30", "17:30", "Campus café")
     ],
     language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library or cafe",
-    attitude: "Prefer a structured 60-minute review comparing case-study notes right before the colloquium.",
+    level: "Same level", spot: "Library",
+    attitude: "Prefer a structured 60-minute review comparing case-study notes before the colloquium.",
     prep: "Condensed required winter-term articles into a 6-page summary."
   },
   {
     id: 10, name: "Nina V.", initials: "NV",
     avatar: { bg: "#E7F5EE", shirt: "#18794E", skin: "#F3CCB0", hair: "#6E4730", style: "bob", glasses: true },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter", instantConfirm: true,
+    goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Explaining regression outputs, sampling & hypothesis tests",
     availability: `${TOMORROW_LBL}, 15:00–16:15`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "Social Sciences Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:30", "19:30", "Online study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:30", "19:30", "Online")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Higher level (passed exam)", format: "In-person (campus)",
-    spot: "Social Sciences Library",
+    level: "Higher level (passed exam)", spot: "Library",
     attitude: "Passed this course last winter. Explaining methodology reinforces my own stats thesis work.",
     prep: "Send the PDF slides or questions you find hardest beforehand so I can prepare examples."
   },
@@ -1725,17 +2084,16 @@ const PEERS = [
     id: 11, name: "Gregor M.", initials: "GM",
     avatar: { bg: "#FFF3E6", shirt: "#A85B00", skin: "#E5B48F", hair: "#2B211B", style: "part", glasses: true },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter", instantConfirm: false,
+    goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Debugging R functions, apply() families & Monte Carlo tasks",
     availability: `${TOMORROW_LBL}, 14:00–15:15`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:15", "Social Sciences Library"),
-      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:00", "Online study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:15", "Study room"),
+      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:00", "Online")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Higher level (passed exam)", format: "In-person (campus)",
-    spot: "Social Sciences Library",
+    level: "Higher level (passed exam)", spot: "Study room",
     attitude: "Happy to explain vectorization tricks without lecturing like a professor.",
     prep: "Has clean worked solutions from last year's exam."
   },
@@ -1743,17 +2101,16 @@ const PEERS = [
     id: 12, name: "Luka K.", initials: "LK",
     avatar: { bg: "#EDE7FB", shirt: "#5E46B8", skin: "#F1C6A5", hair: "#593E2B", style: "short", glasses: false },
     programme: "Master of International Relations", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter", instantConfirm: true,
+    goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: true,
     subject: "Global Governance",
     topic: "Multilateral regime complexes, UN reform & exam essay structure",
     availability: `${TODAY_LBL}, 18:00–19:15`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "18:00", "19:15", "Online study room"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:15", "Online study room")
+      makeSlot(TODAY_ISO, TODAY_LBL, "18:00", "19:15", "Online"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:15", "Online")
     ],
     language: "English", style: "1-hour pre-exam gap check",
-    level: "Higher level (passed exam)", format: "Online",
-    spot: "Online study room",
+    level: "Higher level (passed exam)", spot: "Online",
     attitude: "Happy to walk through how to structure comparative Global Governance essays without lecturing.",
     prep: "Has clean theory comparison tables from last year."
   },
@@ -1761,16 +2118,15 @@ const PEERS = [
     id: 13, name: "Matej S.", initials: "MS",
     avatar: { bg: "#E0F4F6", shirt: "#0E7480", skin: "#E7B996", hair: "#3A2B22", style: "curly", glasses: false },
     programme: "Sociology", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter", instantConfirm: false,
+    goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: false,
     subject: "Economic Sociology",
     topic: "Embeddedness, Polanyi & institutional political economy readings",
     availability: `${TOMORROW_LBL}, 12:00–13:15`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:00", "13:15", "Campus Cafe tables")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:00", "13:15", "Campus café")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Higher level (passed exam)", format: "In-person (campus)",
-    spot: "Campus Cafe public tables",
+    level: "Higher level (passed exam)", spot: "Campus café",
     attitude: "Glad to help connect classical texts to contemporary exam prompts.",
     prep: "Has annotated reading notes for all winter-term authors."
   },
@@ -1778,17 +2134,16 @@ const PEERS = [
     id: 14, name: "Marco B.", initials: "MB",
     avatar: { bg: "#FCE8E6", shirt: "#B43C3C", skin: "#E5B38D", hair: "#1F1916", style: "short", glasses: false },
     programme: "Defence and Security Studies", year: "Year 1 (Exchange)",
-    goal: "ask", examNote: "Exam in 2 days", instantConfirm: false,
+    goal: "ask", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Analysis of Contemporary Conflicts",
     topic: "Conflict escalation models, asymmetric warfare & regional cases",
     availability: `${TOMORROW_LBL}, 14:30–16:00`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:30", "16:00", "Social Sciences Library"),
-      makeSlot(DAY2_ISO, DAY2_LBL, "15:00", "16:30", "Social Sciences Library")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:30", "16:00", "Library"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "15:00", "16:30", "Study room")
     ],
     language: "English", style: "Quizzing & logical associations",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library",
+    level: "Same level", spot: "Library",
     attitude: "New in Ljubljana and anxious studying alone; looking for someone who knows the conflict frameworks well.",
     prep: "Prepared slide notes; stuck on comparative conflict typologies."
   },
@@ -1796,16 +2151,15 @@ const PEERS = [
     id: 15, name: "Klara Z.", initials: "KZ",
     avatar: { bg: "#FDE8F3", shirt: "#A83874", skin: "#F5D0B5", hair: "#875938", style: "bob", glasses: false },
     programme: "Media and Communication Studies", year: "Year 1",
-    goal: "ask", examNote: "Exam this week", instantConfirm: false,
+    goal: "ask", examNote: "Exam next week", examSoon: false, instantConfirm: false,
     subject: "Ethnography of Digital Media",
     topic: "Need help structuring digital fieldwork & coding observation notes",
     availability: `${TOMORROW_LBL}, 12:30–14:00`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:30", "14:00", "Social Sciences Library")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:30", "14:00", "Library")
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", format: "In-person (campus)",
-    spot: "Social Sciences Library",
+    level: "Same level", spot: "Library",
     attitude: "Looking for a patient classmate to talk through ethnographic coding examples before the exam.",
     prep: "Drafted initial observation memo; unsure about theoretical framing."
   },
@@ -1813,16 +2167,15 @@ const PEERS = [
     id: 16, name: "Jan P.", initials: "JP",
     avatar: { bg: "#EEF2D9", shirt: "#5E6B1F", skin: "#EEC19E", hair: "#473326", style: "part", glasses: true },
     programme: "Journalism", year: "Year 1",
-    goal: "ask", examNote: "Practical exam", instantConfirm: false,
+    goal: "ask", examNote: "Practical today", examSoon: true, instantConfirm: false,
     subject: "Data Journalism",
     topic: "Scraping public procurement tables & cleaning messy CSVs",
     availability: `${TODAY_LBL}, 17:30–18:45`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "17:30", "18:45", "Online study room")
+      makeSlot(TODAY_ISO, TODAY_LBL, "17:30", "18:45", "Online")
     ],
     language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", format: "Online",
-    spot: "Online study room",
+    level: "Same level", spot: "Online",
     attitude: "Stuck on regex cleaning steps for the practical exam; grateful for a walkthrough.",
     prep: "Dataset downloaded and partially cleaned."
   }
@@ -1854,7 +2207,8 @@ const defaultFilters = () => ({
   language: "",
   style: "",
   level: "",
-  format: ""
+  locationMode: "", // "" (Any) | "Library" | "Campus café" | "Study room" | "Online" | "custom"
+  customLocation: ""
 });
 
 const defaultProfile = () => ({
@@ -1864,22 +2218,27 @@ const defaultProfile = () => ({
   year: "Year 2",
   courses: ["Social Sciences Research Methods", "Statistical Programming"],
   freeSlots: [
-    `${TOMORROW_LBL}, 14:00–15:30 · Social Sciences Library`,
-    `${TOMORROW_LBL}, 17:30–19:00 · Online study room`
+    `${TOMORROW_LBL}, 14:00–15:30 · Library`,
+    `${TOMORROW_LBL}, 17:30–19:00 · Online`
   ],
   canHelpWith: ["Analysis of Large Networks"]
 });
 
+const safeStorage = {
+  get(k) { try { return window.localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch {} },
+  remove(k) { try { window.localStorage.removeItem(k); } catch {} }
+};
+
 const state = {
-  auth: "signed_out", // "signed_out" | "profile_setup" | "signed_in"
+  auth: safeStorage.get("sb_auth") === "signed_in" ? "signed_in" : "signed_out",
   signupEmail: "",
-  signupError: null, // { what, why, actionLabel, actionType }
+  signupError: null,
   profileError: null,
-  newSlotDraft: { date: TOMORROW_ISO, start: "16:00", end: "17:30", place: "Social Sciences Library" },
+  newSlotDraft: { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Library", customPlace: "" },
   user: defaultProfile(),
-  tab: "explore",
-  subview: null, // null | "profile" | "compose" | "reschedule" | "chat" | "completed" | "my-profile"
-  backReturnTab: "explore",
+  tab: "explore", // "explore" | "messages" (merged Requests + Messages) | "profile" (Booked sessions + Profile)
+  subview: null, // null | "peer-profile" | "compose" | "reschedule" | "chat" | "completed"
   goal: "together",
   moreFiltersOpen: false,
   classmatesListOpen: true,
@@ -1888,11 +2247,13 @@ const state = {
   peerId: null,
   reqId: null,
   slot: "",
+  placeMode: "Library", // "Library" | "Campus café" | "Study room" | "Online" | "custom"
+  customPlace: "",
   topic: "",
   note: "",
   bookNow: false,
-  attachedPdf: null, // { name, size } | null
-  composeError: null, // { what, why, actionLabel, actionType }
+  attachedPdf: null,
+  composeError: null,
   toast: null,
   requests: [],
   blocked: new Set(),
@@ -1917,7 +2278,7 @@ function ensureCountdownTicker() {
   const hasWaiting = state.requests.some((r) => r.status === "Pending" && !state.blocked.has(r.peer.id));
   if (hasWaiting && !countdownInterval) {
     countdownInterval = setInterval(() => {
-      if (state.auth === "signed_in" && state.tab === "requests" && !state.subview) {
+      if (state.auth === "signed_in" && state.tab === "messages" && !state.subview) {
         updateWaitingCountdowns();
       }
     }, 1000);
@@ -1960,6 +2321,14 @@ function slotMatchesDateTime(peer, freeDate, freeTime) {
   });
 }
 
+function peerMatchesLocation(peer, locationMode, customLocation) {
+  if (!locationMode) return true;
+  const query = (locationMode === "custom" ? customLocation : locationMode).trim().toLowerCase();
+  if (!query) return true;
+  if (peer.spot.toLowerCase().includes(query)) return true;
+  return peer.slotData.some((s) => s.place.toLowerCase().includes(query));
+}
+
 function matchingPeers() {
   const target = GOALS[state.goal].target;
   const f = state.filters;
@@ -1972,7 +2341,7 @@ function matchingPeers() {
     (!f.language || p.language === f.language) &&
     (!f.style || p.style === f.style) &&
     (!f.level || p.level === f.level) &&
-    (!f.format || p.format === f.format)
+    peerMatchesLocation(p, f.locationMode, f.customLocation)
   );
 }
 
@@ -1982,11 +2351,55 @@ function activeReqForPeer(peerId) {
 
 function extraFilterCount() {
   const f = state.filters;
-  return [f.programme, f.language, f.style, f.level, f.format].filter(Boolean).length;
+  const locActive = f.locationMode === "custom" ? Boolean(f.customLocation.trim()) : Boolean(f.locationMode);
+  return [f.programme, f.language, f.style, f.level, locActive ? "loc" : ""].filter(Boolean).length;
 }
 
 function hasNonDefaultFilters() {
-  return Object.values(state.filters).some(Boolean);
+  const f = state.filters;
+  return Boolean(
+    f.subject || f.programme || f.freeDate || f.freeTime || f.language || f.style || f.level ||
+    (f.locationMode && (f.locationMode !== "custom" || f.customLocation.trim()))
+  );
+}
+
+function activeFilterPills() {
+  const f = state.filters;
+  const pills = [];
+  if (f.subject) pills.push({ key: "subject", label: f.subject });
+  if (f.freeDate) pills.push({ key: "freeDate", label: f.freeDate === TODAY_ISO ? "Today" : f.freeDate === TOMORROW_ISO ? "Tomorrow" : f.freeDate });
+  if (f.freeTime) pills.push({ key: "freeTime", label: `Around ${f.freeTime}` });
+  if (f.programme) pills.push({ key: "programme", label: f.programme });
+  if (f.style) pills.push({ key: "style", label: f.style });
+  if (f.language) pills.push({ key: "language", label: f.language });
+  if (f.level) pills.push({ key: "level", label: f.level });
+  if (f.locationMode) {
+    const locTxt = f.locationMode === "custom" ? f.customLocation.trim() : f.locationMode;
+    if (locTxt) pills.push({ key: "location", label: locTxt });
+  }
+  return pills;
+}
+
+/* Helper to render live autocomplete suggestions without losing text input focus */
+function filteredSuggestions(query) {
+  const q = (query || "").trim().toLowerCase();
+  const list = q
+    ? PLACE_SUGGESTIONS.filter((s) => s.toLowerCase().includes(q) && s.toLowerCase() !== q)
+    : PLACE_SUGGESTIONS.slice(0, 6);
+  return list.slice(0, 6);
+}
+
+function suggestionsChipsHTML(query, attrName) {
+  const items = filteredSuggestions(query);
+  if (!items.length) return "";
+  return items.map((s) => `<button type="button" class="suggest-chip" ${attrName}="${esc(s)}">${placeIcon(s)}<span>${esc(s)}</span></button>`).join("");
+}
+
+function resolvedComposePlace() {
+  if (state.placeMode === "custom") {
+    return state.customPlace.trim() || "Custom spot";
+  }
+  return state.placeMode || "Library";
 }
 
 function scheduleAutoReply(reqId) {
@@ -1997,16 +2410,17 @@ function scheduleAutoReply(reqId) {
     if (!r || r.status !== "Pending" || state.blocked.has(r.peer.id)) return;
     r.status = "Accepted";
     r.unread = true;
+    const spot = r.place || extractSlotPlace(r.slot) || "Library";
     r.chat.push({
       mine: false,
       who: r.peer.name,
       text: r.chat.length
         ? `Updated slot (${r.slot}) works for me. Ready to confirm whenever you are.`
-        : `Hi Žan, ${r.slot} works well for me. Want to meet by the 2nd-floor reading room desks and start by quizzing the hardest topics?`
+        : `Hi! ${r.slot} works well for me. Meet at ${spot} and start by quizzing the hardest topics?`
     });
     if (!(state.subview === "chat" && state.reqId === r.id)) {
       state.toast = {
-        text: `${r.peer.name} accepted your request — message ready.`,
+        text: `${r.peer.name} accepted your request.`,
         actionLabel: "Open chat",
         actionFn: () => {
           state.reqId = r.id;
@@ -2018,7 +2432,7 @@ function scheduleAutoReply(reqId) {
     }
     ensureCountdownTicker();
     render();
-  }, 3500);
+  }, 3200);
   pendingTimers.set(reqId, timer);
 }
 
@@ -2026,14 +2440,23 @@ function openComposeForPeer(peer) {
   const existing = activeReqForPeer(peer.id);
   if (existing) {
     state.reqId = existing.id;
-    state.subview = null;
-    state.tab = "requests";
-    state.toast = { text: `Showing your active request with ${peer.name}.` };
+    if (["Accepted", "Confirmed", "Completed"].includes(existing.status)) {
+      state.tab = "messages";
+      state.subview = "chat";
+    } else {
+      state.subview = null;
+      state.tab = "messages";
+    }
+    state.toast = { text: `Showing your active session with ${peer.name}.` };
     render();
     return;
   }
   state.peerId = peer.id;
   state.slot = "";
+  const defaultSpot = peer.spot || "Library";
+  const isKnownPreset = SIMPLE_PLACES.some((p) => p.id === defaultSpot);
+  state.placeMode = isKnownPreset ? defaultSpot : "custom";
+  state.customPlace = isKnownPreset ? "" : defaultSpot;
   state.topic = peer.topic;
   state.attachedPdf = null;
   state.bookNow = false;
@@ -2057,19 +2480,22 @@ function updateTabs() {
   tabbar.hidden = !showTabs;
   if (!showTabs) return;
 
-  const reqCount = state.requests.filter((r) => r.status !== "Cancelled" && !state.blocked.has(r.peer.id)).length;
-  const chatCount = state.requests.filter(
-    (r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
+  const inboxCount = state.requests.filter(
+    (r) => ["Pending", "Accepted", "PartnerCancelled", "Declined"].includes(r.status) && !state.blocked.has(r.peer.id)
   ).length;
-  const bReq = $("badge-requests");
+  const bookedCount = state.requests.filter(
+    (r) => r.status === "Confirmed" && !state.blocked.has(r.peer.id)
+  ).length;
+
   const bMsg = $("badge-messages");
-  bReq.hidden = reqCount === 0;
-  bReq.textContent = String(reqCount);
-  bMsg.hidden = chatCount === 0;
-  bMsg.textContent = String(chatCount);
+  const bSes = $("badge-sessions");
+  bMsg.hidden = inboxCount === 0;
+  bMsg.textContent = String(inboxCount);
+  bSes.hidden = bookedCount === 0;
+  bSes.textContent = String(bookedCount);
 
   document.querySelectorAll(".tab-btn").forEach((b) => {
-    if (b.dataset.tab === state.tab) b.setAttribute("aria-current", "page");
+    if (!state.subview && b.dataset.tab === state.tab) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
 }
@@ -2100,19 +2526,19 @@ function renderNavbar() {
   }
 
   if (!state.subview) {
-    const firstName = esc(state.user.name.split(" ")[0]);
+    /* Avatar icon instead of user name in top-right navbar */
+    const onProfile = state.tab === "profile";
     nav.innerHTML = `<div class="app-brand">
         <span class="brand-glyph">${SFSymbol.books}</span>
         <span>Study Buddy</span>
       </div>
-      <button type="button" class="account-chip" id="open-my-profile-btn" aria-label="Open your profile">
-        ${SFSymbol.shieldCheck}
-        <span>${firstName}</span>
+      <button type="button" class="avatar-nav-btn ${onProfile ? "is-current" : ""}" id="open-my-profile-btn" aria-label="Booked sessions and profile">
+        <span class="avatar-ring">${avatarSVG(ZAN_AVATAR, 36)}</span>
       </button>`;
     $("open-my-profile-btn").onclick = () => {
-      state.backReturnTab = state.tab;
       state.profileError = null;
-      state.subview = "my-profile";
+      state.subview = null;
+      state.tab = "profile";
       render();
     };
     return;
@@ -2122,20 +2548,17 @@ function renderNavbar() {
   let title = "Student Profile";
   let right = "";
 
-  if (state.subview === "my-profile") {
-    back = state.backReturnTab === "requests" ? "Requests" : state.backReturnTab === "messages" ? "Messages" : "Explore";
-    title = "My Profile";
-  } else if (state.subview === "compose") {
+  if (state.subview === "compose") {
     back = state.fromExplore ? "Explore" : "Profile";
     title = "New Request";
   } else if (state.subview === "reschedule") {
-    back = "Requests";
+    back = state.tab === "profile" ? "Sessions" : "Messages";
     title = "Reschedule";
   } else if (state.subview === "chat") {
     const req = state.requests.find((r) => r.id === state.reqId);
-    back = "Messages";
+    back = state.tab === "profile" ? "Sessions" : "Messages";
     title = req ? req.peer.name : "Chat";
-    right = `<button type="button" class="ios-nav-btn right-icon danger" id="open-safety-btn" aria-label="Session safety options">${SFSymbol.ellipsis}</button>`;
+    right = `<button type="button" class="ios-nav-btn right-icon danger" id="open-safety-btn" aria-label="Session options">${SFSymbol.ellipsis}</button>`;
   } else if (state.subview === "completed") {
     back = "Chat";
     title = "Summary";
@@ -2150,24 +2573,18 @@ function renderNavbar() {
   $("back-btn").onclick = () => {
     state.composeError = null;
     state.profileError = null;
-    if (state.subview === "my-profile") {
-      state.subview = null;
-      state.tab = state.backReturnTab || "explore";
-    } else if (state.subview === "compose") {
+    if (state.subview === "compose") {
       if (state.fromExplore) { state.subview = null; state.tab = "explore"; }
-      else { state.subview = "profile"; }
-    } else if (state.subview === "profile") {
+      else { state.subview = "peer-profile"; }
+    } else if (state.subview === "peer-profile") {
       state.subview = null;
       state.tab = "explore";
     } else if (state.subview === "reschedule") {
       state.subview = null;
-      state.tab = "requests";
     } else if (state.subview === "chat") {
       state.subview = null;
-      state.tab = "messages";
     } else if (state.subview === "completed") {
       state.subview = "chat";
-      state.tab = "messages";
     }
     render();
   };
@@ -2177,12 +2594,36 @@ function renderNavbar() {
   }
 }
 
-function toastHTML() {
-  if (!state.toast) return "";
-  return `<div class="toast-bar" role="status">
+function renderToast() {
+  const layer = $("toast-layer");
+  if (!layer) return;
+  if (!state.toast) {
+    layer.innerHTML = "";
+    return;
+  }
+  layer.innerHTML = `<div class="toast-bar" role="status">
     <span>${esc(state.toast.text)}</span>
     ${state.toast.actionLabel ? `<button type="button" class="toast-action" id="toast-action-btn">${esc(state.toast.actionLabel)}</button>` : ""}
   </div>`;
+
+  const shown = state.toast;
+  if (!shown.timer) {
+    shown.timer = setTimeout(() => {
+      if (state.toast !== shown) return;
+      state.toast = null;
+      renderToast();
+    }, shown.actionFn ? 5500 : 2600);
+  }
+
+  const toastBtn = $("toast-action-btn");
+  if (toastBtn && state.toast && state.toast.actionFn) {
+    const fn = state.toast.actionFn;
+    toastBtn.onclick = () => {
+      state.toast = null;
+      fn();
+      render();
+    };
+  }
 }
 
 function errorBoxHTML(err, btnId) {
@@ -2190,7 +2631,7 @@ function errorBoxHTML(err, btnId) {
   return `<div class="error-box" role="alert">
     <div class="error-head">${SFSymbol.alert}<span>${esc(err.what)}</span></div>
     <p class="error-why">${esc(err.why)}</p>
-    <button type="button" class="btn btn-secondary" id="${esc(btnId)}">${esc(err.actionLabel)}</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="${esc(btnId)}">${esc(err.actionLabel)}</button>
   </div>`;
 }
 
@@ -2198,6 +2639,7 @@ function render() {
   updateStageFooterPreview();
   updateTabs();
   renderNavbar();
+  renderToast();
   ensureCountdownTicker();
 
   const vp = $("viewport");
@@ -2211,32 +2653,14 @@ function render() {
 
   if (state.auth === "signed_out") renderWelcome(vp);
   else if (state.auth === "profile_setup") renderProfileForm(vp, true);
-  else if (state.subview === "my-profile") renderProfileForm(vp, false);
-  else if (state.subview === "profile") renderProfile(vp);
+  else if (state.subview === "peer-profile") renderPeerProfile(vp);
   else if (state.subview === "compose") renderCompose(vp, false);
   else if (state.subview === "reschedule") renderCompose(vp, true);
   else if (state.subview === "chat") renderChat(vp);
   else if (state.subview === "completed") renderCompleted(vp);
   else if (state.tab === "explore") renderExplore(vp, matchingPeers());
-  else if (state.tab === "requests") renderRequests(vp);
   else if (state.tab === "messages") renderMessages(vp);
-
-  const shown = state.toast;
-  if (shown && !shown.timer) shown.timer = setTimeout(() => {
-    if (state.toast !== shown) return;
-    state.toast = null;
-    document.querySelector(".toast-bar")?.remove();
-  }, shown.actionFn ? 6000 : 2500);
-
-  const toastBtn = $("toast-action-btn");
-  if (toastBtn && state.toast && state.toast.actionFn) {
-    const fn = state.toast.actionFn;
-    toastBtn.onclick = () => {
-      state.toast = null;
-      fn();
-      render();
-    };
-  }
+  else if (state.tab === "profile") renderProfileForm(vp, false);
 
   if (!isChat) {
     vp.scrollTop = routeChanged ? 0 : prevScroll;
@@ -2244,16 +2668,15 @@ function render() {
 }
 
 function renderWelcome(vp) {
-  vp.innerHTML = `${toastHTML()}
-    <section class="welcome-hero">
+  vp.innerHTML = `<section class="welcome-hero">
       <div class="hero-badge" aria-hidden="true">${SFSymbol.booksLg}</div>
       <h1 class="large-title">Study Buddy</h1>
-      <p class="body-text">Find verified Master's classmates in Ljubljana for focused, low-ego exam prep and 1-hour study sessions.</p>
+      <p class="body-text">Find verified Master's classmates in Ljubljana for focused exam prep and 1-hour study sessions.</p>
     </section>
 
     ${errorBoxHTML(state.signupError, "signup-recover-btn")}
 
-    <section class="card" style="display:flex;flex-direction:column;gap:16px;">
+    <section class="card" style="display:flex;flex-direction:column;gap:14px;">
       <div class="field">
         <label for="inp-signup-email">Student email</label>
         <input type="email" id="inp-signup-email" value="${esc(state.signupEmail)}" placeholder="name@student.uni-lj.si" autocomplete="email">
@@ -2263,9 +2686,9 @@ function renderWelcome(vp) {
     </section>
 
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <div class="trust-row">${SFSymbol.shieldCheck}<span>Only verified university students can browse or request sessions.</span></div>
-      <div class="trust-row">${SFSymbol.clock}<span>1-hour reply window so you never lose prep time before an exam.</span></div>
-      <div class="trust-row">${SFSymbol.pin}<span>Meet in public campus libraries, cafes, or online study rooms.</span></div>
+      <div class="trust-row">${SFSymbol.shieldCheck}<span>Only verified students can browse or book sessions.</span></div>
+      <div class="trust-row">${SFSymbol.clock}<span>1-hour reply window or instant slot booking before exams.</span></div>
+      <div class="trust-row">${SFSymbol.pin}<span>Meet at the library, campus café, study room, online, or custom spot.</span></div>
     </section>
 
     <p class="secondary-text" style="text-align:center;">Independent student prototype — no phone numbers, star ratings, or built-in video calls.</p>`;
@@ -2273,9 +2696,7 @@ function renderWelcome(vp) {
   const emailInp = $("inp-signup-email");
   emailInp.oninput = (e) => {
     state.signupEmail = e.target.value;
-    if (state.signupError) {
-      state.signupError = null;
-    }
+    if (state.signupError) state.signupError = null;
   };
 
   if ($("signup-recover-btn")) {
@@ -2293,7 +2714,7 @@ function renderWelcome(vp) {
       state.signupError = {
         what: "Cannot verify that email address.",
         why: "Study Buddy is restricted to @student.uni-lj.si student addresses so classmates know every match is an active student.",
-        actionLabel: "Use Žan's @student.uni-lj.si email"
+        actionLabel: "Use @student.uni-lj.si email"
       };
       render();
       return;
@@ -2308,28 +2729,64 @@ function renderWelcome(vp) {
 function renderProfileForm(vp, isSetup) {
   const u = state.user;
   const draft = state.newSlotDraft;
+  const bookedList = state.requests.filter(
+    (r) => ["Confirmed", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
+  );
 
-  vp.innerHTML = `${toastHTML()}
-    <div class="page-header">
-      <h1 class="large-title">${isSetup ? "Set up your profile" : "Žan's profile"}</h1>
-      <p class="secondary-text">${isSetup ? "Pick your Master's courses, add free study times, and choose topics you can help with." : "Update your courses, free study times, or topics you can help classmates with."}</p>
+  vp.innerHTML = `${isSetup ? `<div class="page-header">
+      <h1 class="large-title">Set up profile</h1>
+      <p class="secondary-text">Pick your courses, add free times, and choose topics you can help with.</p>
+    </div>` : ""}
+
+    <!-- Clean cardless user header ("remove card of user, leave avatar and name") -->
+    <div class="user-inline-header">
+      <div class="avatar-wrap lg">${avatarSVG(ZAN_AVATAR, 56)}</div>
+      <div class="user-inline-meta">
+        <h1 class="user-inline-name">${esc(u.name)}</h1>
+        <div class="secondary-text">${esc(u.programme)} · ${esc(u.year)}</div>
+        <div style="margin-top:4px;">
+          <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>${esc(u.email)}</span></span>
+        </div>
+      </div>
     </div>
 
     ${errorBoxHTML(state.profileError, "profile-recover-btn")}
 
-    <section class="card" style="display:flex;align-items:center;gap:16px;">
-      <div class="avatar-wrap lg">${avatarSVG(ZAN_AVATAR, 56)}</div>
-      <div style="min-width:0;flex:1;">
-        <h2 class="card-title">${esc(u.name)}</h2>
-        <div class="secondary-text">${esc(u.programme)} · ${esc(u.year)}</div>
-        <div style="margin-top:8px;">
-          <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>${esc(u.email)}</span></span>
-        </div>
-      </div>
-    </section>
+    ${!isSetup ? `
+      <section class="inbox-section" aria-label="Upcoming booked sessions">
+        <span class="subhead" style="margin:0;">Upcoming booked sessions (${bookedList.length})</span>
+        ${bookedList.length ? bookedList.map((r) => {
+          const spot = r.place || extractSlotPlace(r.slot) || "Library";
+          return `<article class="booked-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div class="avatar-wrap" style="width:40px;height:40px;">${avatarSVG(r.peer.avatar, 40)}</div>
+                <div style="min-width:0;">
+                  <div class="card-title">${esc(r.peer.name)}</div>
+                  <div class="secondary-text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.peer.subject)}</div>
+                </div>
+              </div>
+              <span class="status-badge st-ok">${SFSymbol.check}<span>${r.status === "Completed" ? "Completed" : "Booked"}</span></span>
+            </div>
+            <div class="meta-table" style="padding:9px 11px;">
+              <div class="meta-row">${SFSymbol.calendar}<span><strong>${esc(r.slot.split(" · ")[0])}</strong></span></div>
+              <div class="meta-row">${placeIcon(spot)}<span><strong>${esc(spot)}</strong> · ${esc(r.topic)}</span></div>
+              ${r.attachedPdf ? `<div class="meta-row">${SFSymbol.pdfDoc}<span>${esc(r.attachedPdf.name)}</span></div>` : ""}
+            </div>
+            <div class="btn-split">
+              <button type="button" class="btn btn-primary btn-sm" data-booked-chat="${r.id}">Open chat</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-booked-resched="${r.id}">Reschedule</button>
+            </div>
+          </article>`;
+        }).join("") : `<div class="empty-box" style="padding:14px 15px;">
+          <div class="secondary-text">No booked study sessions yet. Book an open slot or confirm a request in Messages to see upcoming sessions here.</div>
+          <button type="button" class="btn btn-secondary btn-sm" id="profile-go-explore">Find a classmate</button>
+        </div>`}
+      </section>
+    ` : ""}
 
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <span class="subhead">Your Master's courses</span>
+      <span class="subhead" style="margin:0;">Your Master's courses</span>
       <div class="chip-grid" role="group" aria-label="Select your Master's courses">
         ${MASTER_COURSES.slice(0, 8).map((c) => {
           const active = u.courses.includes(c);
@@ -2340,16 +2797,16 @@ function renderProfileForm(vp, isSetup) {
       </div>
     </section>
 
-    <section class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <span class="subhead">Your free study times</span>
+    <section class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <span class="subhead" style="margin:0;">Your free study times</span>
       ${u.freeSlots.length ? `<div class="free-slot-list">
         ${u.freeSlots.map((slot, i) => `<div class="free-slot-item">
-          <span>${esc(slot)}</span>
-          <button type="button" class="icon-remove-btn" data-remove-free-slot="${i}" aria-label="Remove slot ${esc(slot)}">Remove</button>
+          <span style="display:flex;align-items:center;gap:6px;min-width:0;">${placeIcon(slot)}<span style="overflow:hidden;text-overflow:ellipsis;">${esc(slot)}</span></span>
+          <button type="button" class="icon-btn-remove" data-remove-free-slot="${i}" aria-label="Remove slot ${esc(slot)}">${SFSymbol.close}</button>
         </div>`).join("")}
       </div>` : `<p class="secondary-text">No free study times added yet.</p>`}
 
-      <div class="filter-grid" style="margin-top:8px;">
+      <div class="filter-grid" style="margin-top:4px;">
         <div class="field full">
           <label for="slot-add-date">Add date</label>
           <input type="date" id="slot-add-date" min="${TODAY_ISO}" value="${esc(draft.date)}">
@@ -2363,20 +2820,26 @@ function renderProfileForm(vp, isSetup) {
           <input type="time" id="slot-add-end" value="${esc(draft.end)}">
         </div>
         <div class="field full">
-          <label for="slot-add-place">Preferred spot</label>
-          <select id="slot-add-place">
-            <option value="Social Sciences Library">Social Sciences Library</option>
-            <option value="Campus Cafe tables">Campus Cafe tables</option>
-            <option value="Online study room">Online study room</option>
-          </select>
+          <label>Meeting where</label>
+          <div class="place-pills" role="group" aria-label="Meeting place for free slot">
+            ${SIMPLE_PLACES.map((pl) => `<button type="button" class="place-pill" data-draft-place="${esc(pl.id)}" aria-pressed="${draft.placeMode === pl.id}">
+              ${SFSymbol[pl.icon]}<span>${esc(pl.label)}</span>
+            </button>`).join("")}
+            <button type="button" class="place-pill" data-draft-place="custom" aria-pressed="${draft.placeMode === "custom"}">
+              ${SFSymbol.editPin}<span>Custom</span>
+            </button>
+          </div>
+          ${draft.placeMode === "custom" ? `<div class="custom-place-box">
+            <input type="text" id="inp-draft-custom-place" value="${esc(draft.customPlace)}" placeholder="Type place (e.g. CTK, Reading room, Zoom)...">
+            <div class="suggest-list" id="draft-place-suggestions">${suggestionsChipsHTML(draft.customPlace, "data-pick-draft-sug")}</div>
+          </div>` : ""}
         </div>
       </div>
-      <button type="button" class="btn btn-secondary" id="btn-add-free-slot">Add free time slot</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-add-free-slot">Add free time slot</button>
     </section>
 
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <span class="subhead">Topics you can help classmates with (optional)</span>
-      <p class="secondary-text">Toggle any courses you already feel confident explaining.</p>
+      <span class="subhead" style="margin:0;">Topics you can help with (optional)</span>
       <div class="chip-grid" role="group" aria-label="Courses you can help with">
         ${MASTER_COURSES.slice(0, 6).map((c) => {
           const active = u.canHelpWith.includes(c);
@@ -2388,22 +2851,81 @@ function renderProfileForm(vp, isSetup) {
     </section>
 
     <div class="btn-stack">
-      <button type="button" class="btn btn-primary" id="btn-save-profile">${isSetup ? "Save profile & find classmates" : "Save profile changes"}</button>
+      <button type="button" class="btn btn-primary" id="btn-save-profile">${isSetup ? "Save profile & explore" : "Save profile changes"}</button>
       ${!isSetup ? `<button type="button" class="btn btn-danger" id="btn-signout">Sign out</button>` : ""}
     </div>`;
-
-  const placeSel = $("slot-add-place");
-  placeSel.value = draft.place;
 
   const syncDraft = () => {
     draft.date = $("slot-add-date").value;
     draft.start = $("slot-add-start").value;
     draft.end = $("slot-add-end").value;
-    draft.place = $("slot-add-place").value;
+    if ($("inp-draft-custom-place")) draft.customPlace = $("inp-draft-custom-place").value;
   };
+
+  if ($("profile-go-explore")) {
+    $("profile-go-explore").onclick = () => { state.tab = "explore"; render(); };
+  }
+
+  document.querySelectorAll("[data-booked-chat]").forEach((b) => {
+    b.onclick = () => {
+      state.reqId = Number(b.dataset.bookedChat);
+      state.subview = "chat";
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-booked-resched]").forEach((b) => {
+    b.onclick = () => {
+      const r = state.requests.find((x) => x.id === Number(b.dataset.bookedResched));
+      if (!r) return;
+      state.reqId = r.id;
+      state.peerId = r.peer.id;
+      state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
+      const defSpot = extractSlotPlace(state.slot) || "Library";
+      const isKnown = SIMPLE_PLACES.some((p) => p.id === defSpot);
+      state.placeMode = isKnown ? defSpot : "custom";
+      state.customPlace = isKnown ? "" : defSpot;
+      state.topic = r.topic;
+      state.attachedPdf = r.attachedPdf || null;
+      state.note = "Could we move our study session to this time?";
+      state.composeError = null;
+      state.subview = "reschedule";
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-draft-place]").forEach((b) => {
+    b.onclick = () => {
+      syncDraft();
+      draft.placeMode = b.dataset.draftPlace;
+      render();
+    };
+  });
+
+  const bindDraftSugClicks = () => {
+    document.querySelectorAll("[data-pick-draft-sug]").forEach((chip) => {
+      chip.onclick = () => {
+        draft.customPlace = chip.dataset.pickDraftSug;
+        render();
+      };
+    });
+  };
+  bindDraftSugClicks();
+
+  if ($("inp-draft-custom-place")) {
+    $("inp-draft-custom-place").oninput = (e) => {
+      draft.customPlace = e.target.value;
+      const box = $("draft-place-suggestions");
+      if (box) {
+        box.innerHTML = suggestionsChipsHTML(draft.customPlace, "data-pick-draft-sug");
+        bindDraftSugClicks();
+      }
+    };
+  }
 
   document.querySelectorAll("[data-toggle-course]").forEach((b) => {
     b.onclick = () => {
+      syncDraft();
       const course = b.dataset.toggleCourse;
       if (u.courses.includes(course)) u.courses = u.courses.filter((c) => c !== course);
       else u.courses.push(course);
@@ -2414,6 +2936,7 @@ function renderProfileForm(vp, isSetup) {
 
   document.querySelectorAll("[data-toggle-help]").forEach((b) => {
     b.onclick = () => {
+      syncDraft();
       const course = b.dataset.toggleHelp;
       if (u.canHelpWith.includes(course)) u.canHelpWith = u.canHelpWith.filter((c) => c !== course);
       else u.canHelpWith.push(course);
@@ -2423,6 +2946,7 @@ function renderProfileForm(vp, isSetup) {
 
   document.querySelectorAll("[data-remove-free-slot]").forEach((b) => {
     b.onclick = () => {
+      syncDraft();
       const idx = Number(b.dataset.removeFreeSlot);
       u.freeSlots.splice(idx, 1);
       render();
@@ -2431,6 +2955,7 @@ function renderProfileForm(vp, isSetup) {
 
   $("btn-add-free-slot").onclick = () => {
     syncDraft();
+    const chosenPlace = draft.placeMode === "custom" ? draft.customPlace.trim() : draft.placeMode;
     if (!draft.date || !draft.start || !draft.end || toMins(draft.end) <= toMins(draft.start)) {
       state.profileError = {
         what: "Could not add that time slot.",
@@ -2441,8 +2966,18 @@ function renderProfileForm(vp, isSetup) {
       render();
       return;
     }
+    if (!chosenPlace) {
+      state.profileError = {
+        what: "Meeting place is empty.",
+        why: "Type a custom meeting spot or choose one of the suggestions below.",
+        actionLabel: "Use Library",
+        actionType: "fix-place"
+      };
+      render();
+      return;
+    }
     const dayLbl = draft.date === TODAY_ISO ? TODAY_LBL : draft.date === TOMORROW_ISO ? TOMORROW_LBL : draft.date;
-    const label = `${dayLbl}, ${draft.start}–${draft.end} · ${draft.place}`;
+    const label = `${dayLbl}, ${draft.start}–${draft.end} · ${chosenPlace}`;
     if (!u.freeSlots.includes(label)) u.freeSlots.push(label);
     state.profileError = null;
     render();
@@ -2451,11 +2986,11 @@ function renderProfileForm(vp, isSetup) {
   if ($("profile-recover-btn")) {
     $("profile-recover-btn").onclick = () => {
       if (state.profileError?.actionType === "fix-slot") {
-        state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", place: "Social Sciences Library" };
-      } else {
-        if (!u.courses.includes("Social Sciences Research Methods")) {
-          u.courses.push("Social Sciences Research Methods");
-        }
+        state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Library", customPlace: "" };
+      } else if (state.profileError?.actionType === "fix-place") {
+        state.newSlotDraft.placeMode = "Library";
+      } else if (!u.courses.includes("Social Sciences Research Methods")) {
+        u.courses.push("Social Sciences Research Methods");
       }
       state.profileError = null;
       render();
@@ -2466,7 +3001,7 @@ function renderProfileForm(vp, isSetup) {
     if (!u.courses.length) {
       state.profileError = {
         what: "No Master's course selected.",
-        why: "Selecting at least one course helps Study Buddy prioritize classmates studying for the same exams.",
+        why: "Selecting at least one course helps prioritize classmates studying for the same exams.",
         actionLabel: "Select Research Methods",
         actionType: "fix-course"
       };
@@ -2475,14 +3010,14 @@ function renderProfileForm(vp, isSetup) {
     }
     state.profileError = null;
     if (isSetup) {
+      /* Opens Explore cleanly without redundant sign-in toast */
       state.auth = "signed_in";
+      safeStorage.set("sb_auth", "signed_in");
       state.tab = "explore";
       state.subview = null;
-      state.toast = { text: "Signed in as Žan. Browse matching classmates below." };
+      state.toast = null;
     } else {
-      state.subview = null;
-      state.tab = state.backReturnTab || "explore";
-      state.toast = { text: "Profile updated." };
+      state.toast = { text: "Profile changes saved." };
     }
     render();
   };
@@ -2491,8 +3026,9 @@ function renderProfileForm(vp, isSetup) {
     $("btn-signout").onclick = () => {
       clearAllTimers();
       state.auth = "signed_out";
+      safeStorage.remove("sb_auth");
       state.subview = null;
-      state.toast = { text: "Signed out of Study Buddy." };
+      state.toast = { text: "Signed out." };
       render();
     };
   }
@@ -2501,9 +3037,10 @@ function renderProfileForm(vp, isSetup) {
 function renderExplore(vp, matches) {
   const extraCount = extraFilterCount();
   const allExpanded = matches.length > 0 && matches.every((p) => state.expandedPeers.has(p.id));
+  const pills = activeFilterPills();
+  const f = state.filters;
 
-  vp.innerHTML = `${toastHTML()}
-    <h1 class="large-title">Explore</h1>
+  vp.innerHTML = `<h1 class="large-title">Explore</h1>
 
     <section class="card" aria-label="Study mode">
       <div class="segmented" role="group" aria-label="Study goal">
@@ -2523,11 +3060,29 @@ function renderExplore(vp, matches) {
         </div>
         <div class="field">
           <label for="f-freeDate">Free date</label>
-          <select id="f-freeDate"><option value="">Any day</option><option value="${TODAY_ISO}">Today</option><option value="${TOMORROW_ISO}">Tomorrow</option></select>
+          <select id="f-freeDate">
+            <option value="">Any day</option>
+            <option value="${TODAY_ISO}">Today</option>
+            <option value="${TOMORROW_ISO}">Tomorrow</option>
+          </select>
         </div>
         <div class="field">
           <label for="f-freeTime">Around time</label>
-          <select id="f-freeTime"><option value="">Any time</option><option value="08:00">08:00</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option></select>
+          <select id="f-freeTime">
+            <option value="">Any time</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00">18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+          </select>
         </div>
       </div>
 
@@ -2565,21 +3120,35 @@ function renderExplore(vp, matches) {
           </select>
         </div>
         <div class="field">
-          <label for="f-format">Location</label>
-          <select id="f-format">
-            <option value="">Campus or online</option>
-            <option value="In-person (campus)">Campus library / cafe</option>
-            <option value="Online">Online study room</option>
+          <label for="f-locationMode">Meeting where</label>
+          <select id="f-locationMode">
+            <option value="">Any</option>
+            <option value="Library">Library</option>
+            <option value="Campus café">Campus café</option>
+            <option value="Study room">Study room</option>
+            <option value="Online">Online</option>
+            <option value="custom">Custom...</option>
           </select>
         </div>
+        ${f.locationMode === "custom" ? `<div class="field full">
+          <label for="f-customLocation">Custom location</label>
+          <input type="text" id="f-customLocation" value="${esc(f.customLocation)}" placeholder="Type location (e.g. Library, Café, Online)...">
+          <div class="suggest-list" id="explore-loc-suggestions">${suggestionsChipsHTML(f.customLocation, "data-explore-loc-sug")}</div>
+        </div>` : ""}
+      </div>` : ""}
+
+      ${pills.length ? `<div class="active-filter-bar" aria-label="Active filters">
+        ${pills.map((pl) => `<button type="button" class="filter-tag" data-clear-one="${esc(pl.key)}" aria-label="Remove filter ${esc(pl.label)}">
+          <span>${esc(pl.label)}</span>${SFSymbol.close}
+        </button>`).join("")}
       </div>` : ""}
 
       <div class="more-bar">
         <button type="button" class="more-toggle" id="toggle-more-btn" aria-expanded="${state.moreFiltersOpen}">
           ${SFSymbol.sliders}
-          <span>${state.moreFiltersOpen ? "Hide extra filters" : "Programme, style & language"}${extraCount ? ` (${extraCount})` : ""}</span>
+          <span>${state.moreFiltersOpen ? "Hide extra filters" : "More filters & location"}${extraCount ? ` (${extraCount})` : ""}</span>
         </button>
-        ${hasNonDefaultFilters() ? `<button type="button" class="reset-inline" id="reset-filters-btn">Reset</button>` : ""}
+        ${hasNonDefaultFilters() ? `<button type="button" class="reset-inline" id="reset-filters-btn">Clear all</button>` : ""}
       </div>
     </section>
 
@@ -2600,22 +3169,27 @@ function renderExplore(vp, matches) {
       ${matches.map((p) => {
         const isOpen = state.expandedPeers.has(p.id);
         const activeReq = activeReqForPeer(p.id);
+        const examBadgeCls = p.examSoon ? "st-urgent" : "st-blue";
+        const examBadgeIcon = p.examSoon ? SFSymbol.clock : SFSymbol.calendar;
+
         return `<article class="peer-card ${isOpen ? "expanded" : ""}">
           <button type="button" class="peer-summary" data-toggle-peer="${p.id}" aria-expanded="${isOpen}">
-            <div class="avatar-wrap">${avatarSVG(p.avatar, 48)}</div>
-            <div class="peer-summary-body">
-              <div class="peer-name-row">
-                <span class="peer-name">
-                  ${esc(p.name)}
-                  ${state.savedPeers.has(p.id) ? `<span class="status-badge st-blue">${SFSymbol.bookmark}<span>Saved</span></span>` : ""}
-                  ${activeReq ? `<span class="status-badge st-ok">${SFSymbol.check}<span>Requested</span></span>` : ""}
-                </span>
-                <span class="status-badge st-neutral">${SFSymbol.clock}<span>${esc(p.examNote)}</span></span>
-              </div>
-              <div class="peer-summary-course">${esc(p.subject)}</div>
-              <div class="peer-summary-slot">${SFSymbol.clock}<span>${esc(p.availability)} · ${esc(p.language)}</span></div>
+            <div class="peer-card-topline">
+              <span class="peer-top-left-tags">
+                ${activeReq ? `<span class="status-badge st-ok">${SFSymbol.check}<span>${activeReq.status === "Confirmed" ? "Booked" : "Requested"}</span></span>` : ""}
+                ${state.savedPeers.has(p.id) ? `<span class="status-badge st-blue">${SFSymbol.bookmark}<span>Saved</span></span>` : ""}
+              </span>
+              <span class="status-badge ${examBadgeCls}">${examBadgeIcon}<span>${esc(p.examNote)}</span></span>
             </div>
-            <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
+            <div class="peer-summary-main">
+              <div class="avatar-wrap">${avatarSVG(p.avatar, 46)}</div>
+              <div class="peer-summary-body">
+                <div class="peer-name">${esc(p.name)}</div>
+                <div class="peer-summary-course">${esc(p.subject)}</div>
+                <div class="peer-summary-slot">${placeIcon(p.spot)}<span>${esc(p.availability)} · ${esc(p.spot)}</span></div>
+              </div>
+              <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
+            </div>
           </button>
 
           ${isOpen ? `<div class="peer-details">
@@ -2625,22 +3199,22 @@ function renderExplore(vp, matches) {
             </div>
             <p class="peer-focus">${esc(p.topic)}</p>
             <div class="meta-table">
-              <div class="meta-row">${SFSymbol.pin}<span><strong>${esc(p.style)}</strong> · ${esc(p.level)} · ${esc(p.spot)}</span></div>
+              <div class="meta-row">${placeIcon(p.spot)}<span><strong>${esc(p.spot)}</strong> · ${esc(p.style)} · ${esc(p.language)}</span></div>
               <div class="meta-row">${SFSymbol.clock}<span>Slots: ${p.slots.map(esc).join(" | ")}</span></div>
-              ${p.instantConfirm ? `<div class="meta-row">${SFSymbol.bolt}<span><strong>Instant slot</strong> · Open slot can be booked immediately</span></div>` : ""}
+              ${p.instantConfirm ? `<div class="meta-row">${SFSymbol.bolt}<span><strong>Instant booking available</strong> on open slots</span></div>` : ""}
             </div>
             <p class="peer-quote">“${esc(p.attitude)}”</p>
             <div class="btn-split">
-              <button type="button" class="btn btn-primary" data-quick-req="${p.id}">${activeReq ? "View request" : "Request session"}</button>
-              <button type="button" class="btn btn-secondary" data-peer="${p.id}">Full profile</button>
+              <button type="button" class="btn btn-primary btn-sm" data-quick-req="${p.id}">${activeReq ? "Open session" : "Request session"}</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-peer="${p.id}">Full profile</button>
             </div>
           </div>` : ""}
         </article>`;
       }).join("")}
     </div>` : `<section class="empty-box" role="region" aria-label="No matching students">
       <div class="error-head" style="color:var(--ink);">${SFSymbol.alert}<span>No classmates match these filters</span></div>
-      <p class="secondary-text">No active study listings match ${esc([state.filters.subject || "this mode", state.filters.programme, state.filters.freeDate ? "date " + state.filters.freeDate : "", state.filters.freeTime ? "around " + state.filters.freeTime : "", state.filters.style].filter(Boolean).join(", "))}. Try ${esc(TODAY_LBL)} or ${esc(TOMORROW_LBL)}, or clear one filter.</p>
-      <button type="button" class="btn btn-secondary" id="recover-empty-btn">Clear search filters</button>
+      <p class="secondary-text">No active listings match ${esc(pills.map((x) => x.label).join(", ") || "this mode")}. Tap an active filter chip above to remove just one, or clear all filters.</p>
+      <button type="button" class="btn btn-secondary btn-sm" id="recover-empty-btn">Clear all filters</button>
     </section>`}`;
 
   document.querySelectorAll("[data-goal]").forEach((b) => {
@@ -2648,33 +3222,74 @@ function renderExplore(vp, matches) {
   });
 
   const subjSel = $("f-subject");
-  subjSel.value = state.filters.subject;
-  subjSel.onchange = (e) => { state.toast = null; state.filters.subject = e.target.value; render(); };
+  subjSel.value = f.subject;
+  subjSel.onchange = (e) => { state.toast = null; f.subject = e.target.value; render(); };
 
   const dateInp = $("f-freeDate");
   const timeInp = $("f-freeTime");
-  dateInp.value = state.filters.freeDate || "";
-  dateInp.onchange = (e) => { state.toast = null; state.filters.freeDate = e.target.value; render(); };
-  timeInp.value = state.filters.freeTime || "";
-  timeInp.onchange = (e) => { state.toast = null; state.filters.freeTime = e.target.value; render(); };
+  dateInp.value = f.freeDate || "";
+  dateInp.onchange = (e) => { state.toast = null; f.freeDate = e.target.value; render(); };
+  timeInp.value = f.freeTime || "";
+  timeInp.onchange = (e) => { state.toast = null; f.freeTime = e.target.value; render(); };
 
   $("toggle-more-btn").onclick = () => { state.moreFiltersOpen = !state.moreFiltersOpen; render(); };
 
   if (state.moreFiltersOpen) {
-    ["programme", "style", "language", "level", "format"].forEach((k) => {
+    ["programme", "style", "language", "level", "locationMode"].forEach((k) => {
       const sel = $("f-" + k);
-      sel.value = state.filters[k];
-      sel.onchange = (e) => { state.toast = null; state.filters[k] = e.target.value; render(); };
+      if (!sel) return;
+      sel.value = f[k];
+      sel.onchange = (e) => {
+        state.toast = null;
+        f[k] = e.target.value;
+        if (k === "locationMode" && f.locationMode !== "custom") f.customLocation = "";
+        render();
+      };
     });
+
+    const bindExploreLocSugs = () => {
+      document.querySelectorAll("[data-explore-loc-sug]").forEach((chip) => {
+        chip.onclick = () => {
+          f.customLocation = chip.dataset.exploreLocSug;
+          render();
+        };
+      });
+    };
+    bindExploreLocSugs();
+
+    if ($("f-customLocation")) {
+      $("f-customLocation").oninput = (e) => {
+        f.customLocation = e.target.value;
+        const box = $("explore-loc-suggestions");
+        if (box) {
+          box.innerHTML = suggestionsChipsHTML(f.customLocation, "data-explore-loc-sug");
+          bindExploreLocSugs();
+        }
+      };
+      $("f-customLocation").onchange = () => render();
+    }
   }
 
+  document.querySelectorAll("[data-clear-one]").forEach((b) => {
+    b.onclick = () => {
+      const k = b.dataset.clearOne;
+      if (k === "location") { f.locationMode = ""; f.customLocation = ""; }
+      else f[k] = "";
+      render();
+    };
+  });
+
   if ($("reset-filters-btn")) {
-    $("reset-filters-btn").onclick = () => { state.toast = null; state.filters = defaultFilters(); render(); };
+    $("reset-filters-btn").onclick = () => {
+      state.filters = defaultFilters();
+      state.toast = { text: "Cleared all search filters." };
+      render();
+    };
   }
   if ($("recover-empty-btn")) {
     $("recover-empty-btn").onclick = () => {
       state.filters = defaultFilters();
-      state.toast = { text: "Showing all available Master's study listings." };
+      state.toast = { text: "Cleared filters — showing all classmates." };
       render();
     };
   }
@@ -2715,33 +3330,37 @@ function renderExplore(vp, matches) {
       state.toast = null;
       state.fromExplore = false;
       state.peerId = Number(b.dataset.peer);
-      state.subview = "profile";
+      state.subview = "peer-profile";
       render();
     };
   });
 }
 
-function renderProfile(vp) {
+function renderPeerProfile(vp) {
   const peer = PEERS.find((p) => p.id === state.peerId);
   if (!peer) { state.subview = null; render(); return; }
   const list = matchingPeers();
   const idx = list.findIndex((x) => x.id === peer.id);
   const next = list.length > 1 ? list[(idx + 1) % list.length] : null;
   const activeReq = activeReqForPeer(peer.id);
+  const examBadgeCls = peer.examSoon ? "st-urgent" : "st-blue";
+  const examBadgeIcon = peer.examSoon ? SFSymbol.clock : SFSymbol.calendar;
 
-  vp.innerHTML = `<section class="card">
-      <div style="display:flex;align-items:flex-start;gap:16px;">
-        <div class="avatar-wrap lg">${avatarSVG(peer.avatar, 56)}</div>
-        <div style="flex:1;min-width:0;">
-          <h1 class="large-title" style="font-size:22px;">${esc(peer.name)}</h1>
-          <div class="secondary-text" style="margin-top:4px;">${esc(peer.programme)} · ${esc(peer.year)}</div>
-          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-            <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>Student email verified</span></span>
-            <span class="status-badge st-neutral">${SFSymbol.clock}<span>${esc(peer.examNote)}</span></span>
-          </div>
+  /* Cardless user header ("remove card of user, leave avatar and name") + top-right exam urgency badge */
+  vp.innerHTML = `<div style="display:flex;justify-content:flex-end;">
+      <span class="status-badge ${examBadgeCls}">${examBadgeIcon}<span>${esc(peer.examNote)}</span></span>
+    </div>
+
+    <div class="user-inline-header">
+      <div class="avatar-wrap lg">${avatarSVG(peer.avatar, 56)}</div>
+      <div class="user-inline-meta">
+        <h1 class="user-inline-name">${esc(peer.name)}</h1>
+        <div class="secondary-text">${esc(peer.programme)} · ${esc(peer.year)}</div>
+        <div style="margin-top:4px;">
+          <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>Student email verified</span></span>
         </div>
       </div>
-    </section>
+    </div>
 
     <section class="card">
       <ul class="kv-list">
@@ -2749,13 +3368,13 @@ function renderProfile(vp) {
         <li><span class="kv-key">Study style &amp; level</span>${esc(peer.style)} · ${esc(peer.level)}</li>
         <li><span class="kv-key">Study approach</span>“${esc(peer.attitude)}”</li>
         <li><span class="kv-key">Current preparation</span>${esc(peer.prep)}</li>
-        <li><span class="kv-key">Language &amp; meeting spot</span>${esc(peer.language)} · ${esc(peer.spot)}</li>
+        <li><span class="kv-key">Language &amp; preferred place</span>${esc(peer.language)} · ${placeIcon(peer.spot)} <strong>${esc(peer.spot)}</strong></li>
         <li><span class="kv-key">Open time slots</span>${peer.slots.map(esc).join("<br>")}</li>
       </ul>
     </section>
 
     <div class="btn-stack">
-      <button type="button" class="btn btn-primary" id="go-compose-btn">${activeReq ? "View active request" : "Request study session"}</button>
+      <button type="button" class="btn btn-primary" id="go-compose-btn">${activeReq ? "Open active session" : "Request study session"}</button>
       ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">See next match (${esc(next.name)})</button>`
              : `<button type="button" class="btn btn-secondary" id="back-filters-btn">Back to search results</button>`}
     </div>`;
@@ -2775,98 +3394,177 @@ function renderCompose(vp, isResched) {
 
   const slotDeadlineText = state.slot
     ? `Expires in 59 min — before ${formatSlotShort(state.slot)}`
-    : "Expires in 1 hour — well before your exam slot";
+    : "Expires in 1 hour if unanswered";
 
   const samplePdfName = peer.subject === "Social Sciences Research Methods"
-    ? "Research_Methods_Weeks1-8.pdf"
+    ? "Research_Methods_W1-8.pdf"
     : `${peer.subject.split(" ").slice(0, 2).join("_")}_Notes.pdf`;
 
-  vp.innerHTML = `<section class="card" style="display:flex;align-items:center;gap:16px;">
+  /* 1. Removed card around recipient user — clean inline avatar and name
+     2. Radial slots allow uncheck on re-tap, and remove "Selected" text leaving only checkmark
+     3. Simpler meeting places + Custom variant with live insert text -> suggestions
+     4. Explicit clear feedback on what checking Instant-book does
+     5. Compact PDF bar: icon + small text + different background */
+  vp.innerHTML = `<div class="user-inline-header">
       <div class="avatar-wrap">${avatarSVG(peer.avatar, 48)}</div>
-      <div style="min-width:0;flex:1;">
-        <h2 class="card-title">${isResched ? "Propose new time to " : "To: "}${esc(peer.name)}</h2>
-        <div class="secondary-text">${esc(peer.subject)} · ${esc(peer.programme)}</div>
+      <div class="user-inline-meta">
+        <h1 class="user-inline-name">${esc(peer.name)}</h1>
+        <div class="secondary-text">${esc(peer.subject)}</div>
       </div>
-    </section>
+    </div>
 
     ${errorBoxHTML(state.composeError, "compose-recover-btn")}
 
-    <section class="card">
-      <span class="subhead">Available slots (required)</span>
-      <div class="slots" role="group" aria-label="Available time slots">
-        ${peer.slots.map((s) => {
-          const isSel = state.slot === s;
-          return `<button type="button" class="slot-btn" data-slot="${esc(s)}" aria-pressed="${isSel}">
-            <span class="slot-radio" aria-hidden="true">${isSel ? SFSymbol.check : ""}</span>
-            <span class="slot-label">${esc(s)}</span>
-            ${isSel ? `<span class="slot-check-pill">${SFSymbol.check}<span>Selected</span></span>` : ""}
-          </button>`;
-        }).join("")}
+    <section class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <span class="subhead">Available slots (tap again to uncheck)</span>
+        <div class="slots" role="group" aria-label="Available time slots">
+          ${peer.slots.map((s) => {
+            const isSel = state.slot === s;
+            return `<button type="button" class="slot-btn" data-slot="${esc(s)}" aria-pressed="${isSel}">
+              <span class="slot-radio" aria-hidden="true">${isSel ? SFSymbol.check : ""}</span>
+              <span class="slot-label">${esc(s)}</span>
+              ${isSel ? `<span class="slot-only-check" aria-hidden="true">${SFSymbol.check}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--ios-sep);padding-top:10px;">
+        <span class="subhead">Meeting where</span>
+        <div class="place-pills" role="group" aria-label="Meeting place">
+          ${SIMPLE_PLACES.map((pl) => `<button type="button" class="place-pill" data-compose-place="${esc(pl.id)}" aria-pressed="${state.placeMode === pl.id}">
+            ${SFSymbol[pl.icon]}<span>${esc(pl.label)}</span>
+          </button>`).join("")}
+          <button type="button" class="place-pill" data-compose-place="custom" aria-pressed="${state.placeMode === "custom"}">
+            ${SFSymbol.editPin}<span>Custom</span>
+          </button>
+        </div>
+        ${state.placeMode === "custom" ? `<div class="custom-place-box">
+          <input type="text" id="inp-custom-place" value="${esc(state.customPlace)}" placeholder="Type meeting place (e.g. CTK, Reading room, Zoom)...">
+          <div class="suggest-list" id="compose-place-suggestions">${suggestionsChipsHTML(state.customPlace, "data-pick-compose-sug")}</div>
+        </div>` : ""}
       </div>
     </section>
 
-    ${!isResched && peer.instantConfirm ? `<label class="switch-row" for="inp-book-now">
-      <div>
-        <div class="card-title" style="display:flex;align-items:center;gap:8px;">${SFSymbol.bolt}<span>Book open slot now</span></div>
-        <div class="secondary-text">${esc(peer.name.split(" ")[0])} allows instant confirmation on open slots — skip the 1-hour wait.</div>
+    ${!isResched && peer.instantConfirm ? `<label class="instant-box ${state.bookNow ? "is-checked" : ""}" for="inp-book-now">
+      <div class="instant-top">
+        <div class="card-title" style="display:flex;align-items:center;gap:7px;">
+          ${SFSymbol.bolt}<span>Instant-book open slot</span>
+        </div>
+        <input type="checkbox" id="inp-book-now" ${state.bookNow ? "checked" : ""}>
       </div>
-      <input type="checkbox" id="inp-book-now" ${state.bookNow ? "checked" : ""}>
+      <div class="instant-effect">
+        ${state.bookNow
+          ? `${SFSymbol.check}<span>Checked: Confirms this session immediately, skips the 1-hour wait, and adds it directly to Upcoming booked sessions.</span>`
+          : `${SFSymbol.clock}<span>Unchecked: Sends a normal request — ${esc(peer.name.split(" ")[0])} has 1 hour to accept (${esc(slotDeadlineText)}).</span>`}
+      </div>
     </label>` : ""}
 
-    <section class="card" style="display:flex;flex-direction:column;gap:16px;">
+    <section class="card" style="display:flex;flex-direction:column;gap:12px;">
       <div class="field">
-        <label class="form-label" for="inp-topic">Exam topics or materials to cover (required)</label>
+        <label class="form-label" for="inp-topic">Exam topics to cover (required)</label>
         <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1–8 slides &amp; past exam problems">
       </div>
 
       <div class="field">
-        <label class="form-label" for="inp-note">Message</label>
+        <label class="form-label" for="inp-note">Short note</label>
         <textarea id="inp-note" placeholder="How would you like to structure the session?">${esc(state.note)}</textarea>
       </div>
 
-      <div class="field">
-        <label class="form-label" for="inp-pdf-file">Lecture PDF topic checklist (optional)</label>
-        ${state.attachedPdf ? `<div class="pdf-attached-card">
-          <div class="pdf-file-meta">
-            ${SFSymbol.file}
-            <div style="min-width:0;">
-              <div class="pdf-file-name">${esc(state.attachedPdf.name)}</div>
-              <div class="pdf-file-size">${esc(state.attachedPdf.size)} · Shared privately</div>
-            </div>
+      <!-- Compact PDF bar: icon + small text + different background -->
+      <div>
+        <input type="file" id="inp-pdf-file" accept=".pdf,application/pdf" class="sr-only">
+        ${state.attachedPdf ? `<div class="pdf-compact-bar">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+            <span class="pdf-badge-icon" aria-hidden="true">${SFSymbol.pdfDoc}</span>
+            <span class="pdf-small-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              ${esc(state.attachedPdf.name)}
+              <span class="pdf-small-sub">${esc(state.attachedPdf.size)} · Shared privately</span>
+            </span>
           </div>
-          <button type="button" class="icon-remove-btn" id="btn-remove-pdf">Remove</button>
-        </div>` : `<div class="pdf-drop-card">
-          <span class="secondary-text">Optional. Attach a checklist so ${esc(peer.name.split(" ")[0])} can prepare beforehand.</span>
-          <input type="file" id="inp-pdf-file" accept=".pdf,application/pdf" class="sr-only">
-          <div class="btn-stack">
-            <button type="button" class="btn btn-secondary" id="btn-pick-pdf">${SFSymbol.file}<span>Choose PDF file</span></button>
-            <button type="button" class="btn btn-secondary" id="btn-sample-pdf">Use sample PDF</button>
-          </div>
+          <button type="button" class="icon-btn-remove" id="btn-remove-pdf" aria-label="Remove attached PDF">${SFSymbol.close}</button>
+        </div>` : `<div class="pdf-compact-bar">
+          <button type="button" class="pdf-trigger-btn" id="btn-pick-pdf">
+            <span class="pdf-badge-icon" aria-hidden="true">${SFSymbol.pdfDoc}</span>
+            <span class="pdf-small-text">
+              Attach PDF checklist
+              <span class="pdf-small-sub">Optional · tap to choose file</span>
+            </span>
+          </button>
+          <button type="button" class="pdf-sample-chip" id="btn-sample-pdf" aria-label="Attach sample PDF">+ Sample</button>
         </div>`}
       </div>
     </section>
 
-    <div class="info-note">
+    ${(!peer.instantConfirm || isResched) ? `<div class="info-note">
       ${SFSymbol.clock}
-      <span>${state.bookNow && !isResched ? `<strong>Instant booking:</strong> This slot confirms immediately and opens your chat with ${esc(peer.name.split(" ")[0])}.` : `<strong>1-hour reply window:</strong> ${esc(slotDeadlineText)}, so you can invite another classmate in time.`}</span>
-    </div>
+      <span><strong>1-hour reply window:</strong> ${esc(slotDeadlineText)}, so you can invite another classmate in time.</span>
+    </div>` : ""}
 
-    <button type="button" class="btn btn-primary" id="send-req-btn">${isResched ? "Send new time proposal" : state.bookNow ? "Book open slot now" : "Send study request"}</button>`;
+    <button type="button" class="btn btn-primary" id="send-req-btn">${isResched ? "Send new time proposal" : state.bookNow ? "Book session immediately" : "Send study request"}</button>`;
 
   const sync = () => {
     state.topic = $("inp-topic").value;
     state.note = $("inp-note").value;
     if ($("inp-book-now")) state.bookNow = $("inp-book-now").checked;
+    if ($("inp-custom-place")) state.customPlace = $("inp-custom-place").value;
   };
 
+  /* Radial slot toggle: clicking an active slot unchecks it */
   document.querySelectorAll("[data-slot]").forEach((b) => {
     b.onclick = () => {
       sync();
-      state.slot = b.dataset.slot;
+      const clicked = b.dataset.slot;
+      if (state.slot === clicked) {
+        state.slot = "";
+      } else {
+        state.slot = clicked;
+        const slotPlace = extractSlotPlace(clicked);
+        if (slotPlace) {
+          const isKnown = SIMPLE_PLACES.some((p) => p.id === slotPlace);
+          state.placeMode = isKnown ? slotPlace : "custom";
+          if (isKnown) state.customPlace = "";
+          else state.customPlace = slotPlace;
+        }
+      }
       state.composeError = null;
       render();
     };
   });
+
+  document.querySelectorAll("[data-compose-place]").forEach((b) => {
+    b.onclick = () => {
+      sync();
+      const mode = b.dataset.composePlace;
+      state.placeMode = mode;
+      state.composeError = null;
+      render();
+    };
+  });
+
+  const bindComposeSugs = () => {
+    document.querySelectorAll("[data-pick-compose-sug]").forEach((chip) => {
+      chip.onclick = () => {
+        sync();
+        state.customPlace = chip.dataset.pickComposeSug;
+        state.composeError = null;
+        render();
+      };
+    });
+  };
+  bindComposeSugs();
+
+  if ($("inp-custom-place")) {
+    $("inp-custom-place").oninput = (e) => {
+      state.customPlace = e.target.value;
+      const box = $("compose-place-suggestions");
+      if (box) {
+        box.innerHTML = suggestionsChipsHTML(state.customPlace, "data-pick-compose-sug");
+        bindComposeSugs();
+      }
+    };
+  }
 
   if ($("inp-book-now")) {
     $("inp-book-now").onchange = () => {
@@ -2907,6 +3605,11 @@ function renderCompose(vp, isResched) {
     $("compose-recover-btn").onclick = () => {
       if (state.composeError?.actionType === "pick-slot") {
         state.slot = peer.slots[0];
+        const sp = extractSlotPlace(state.slot);
+        if (sp && SIMPLE_PLACES.some((p) => p.id === sp)) state.placeMode = sp;
+      } else if (state.composeError?.actionType === "pick-place") {
+        state.placeMode = "Library";
+        state.customPlace = "";
       } else if (state.composeError?.actionType === "fill-topic") {
         state.topic = peer.topic;
       }
@@ -2923,9 +3626,20 @@ function renderCompose(vp, isResched) {
     if (!state.slot) {
       state.composeError = {
         what: "No time slot selected.",
-        why: `Select one of ${peer.name.split(" ")[0]}'s open slots above so the 1-hour reply window matches a real time.`,
+        why: `Select one of ${peer.name.split(" ")[0]}'s open slots above before continuing.`,
         actionLabel: "Select first open slot",
         actionType: "pick-slot"
+      };
+      render();
+      return;
+    }
+
+    if (state.placeMode === "custom" && !state.customPlace.trim()) {
+      state.composeError = {
+        what: "Custom meeting place is empty.",
+        why: "Type where you want to meet or tap one of the location suggestions.",
+        actionLabel: "Use Library instead",
+        actionType: "pick-place"
       };
       render();
       return;
@@ -2934,7 +3648,7 @@ function renderCompose(vp, isResched) {
     if (!state.topic) {
       state.composeError = {
         what: "Exam topic is missing.",
-        why: "Sharing what you want to cover helps your classmate prepare before the session starts.",
+        why: "Sharing what you want to cover helps your classmate prepare beforehand.",
         actionLabel: "Use suggested exam topic",
         actionType: "fill-topic"
       };
@@ -2943,20 +3657,23 @@ function renderCompose(vp, isResched) {
     }
 
     state.composeError = null;
+    const chosenPlace = resolvedComposePlace();
+    const finalSlotLabel = formatSlotWithPlace(state.slot, chosenPlace);
     const expiresAt = Date.now() + 60 * 60 * 1000;
 
     if (isResched && req) {
-      req.slot = state.slot;
+      req.slot = finalSlotLabel;
+      req.place = chosenPlace;
       req.topic = state.topic;
       req.note = state.note;
       req.attachedPdf = state.attachedPdf;
       req.status = "Pending";
       req.expiresAt = expiresAt;
-      req.chat.push({ mine: true, who: "Žan", text: `Proposed a new slot: ${state.slot} (${state.topic}).` });
-      state.toast = { text: `Waiting for ${peer.name} (1h window)...` };
+      req.chat.push({ mine: true, who: "Žan", text: `Proposed a new slot: ${finalSlotLabel} (${state.topic}).` });
+      state.toast = { text: `Sent new time to ${peer.name} (1h window).` };
       scheduleAutoReply(req.id);
       state.subview = null;
-      state.tab = "requests";
+      state.tab = "messages";
       render();
       return;
     }
@@ -2965,7 +3682,8 @@ function renderCompose(vp, isResched) {
     const created = {
       id: Date.now(),
       peer,
-      slot: state.slot,
+      slot: finalSlotLabel,
+      place: chosenPlace,
       topic: state.topic,
       note: state.note,
       attachedPdf: state.attachedPdf,
@@ -2976,7 +3694,7 @@ function renderCompose(vp, isResched) {
         ? [{
             mine: false,
             who: peer.name,
-            text: `Instant slot confirmed for ${state.slot}! Looking forward to quizzing ${state.topic} together.`
+            text: `Session booked for ${finalSlotLabel}! Looking forward to quizzing ${state.topic} together.`
           }]
         : []
     };
@@ -2985,98 +3703,121 @@ function renderCompose(vp, isResched) {
     state.reqId = created.id;
 
     if (isInstant) {
-      state.toast = { text: `Booked open slot with ${peer.name}.` };
+      state.toast = {
+        text: `Booked with ${peer.name} — added to Sessions.`,
+        actionLabel: "View booked",
+        actionFn: () => {
+          state.subview = null;
+          state.tab = "profile";
+        }
+      };
       state.subview = "chat";
       state.tab = "messages";
     } else {
-      state.toast = { text: `Waiting for ${peer.name} (1h window)...` };
+      state.toast = { text: `Request sent to ${peer.name} (1h window)...` };
       scheduleAutoReply(created.id);
       state.subview = null;
-      state.tab = "requests";
+      state.tab = "messages";
     }
     render();
   };
 }
 
-function renderRequests(vp) {
-  const list = state.requests.filter((r) => !state.blocked.has(r.peer.id) && r.status !== "Cancelled");
-  if (!list.length) {
-    vp.innerHTML = `${toastHTML()}
-      <h1 class="large-title">Requests</h1>
+/* Merged Requests + Messages Page */
+function renderMessages(vp) {
+  const allActive = state.requests.filter((r) => !state.blocked.has(r.peer.id) && r.status !== "Cancelled");
+  const pendingOrAlert = allActive.filter((r) => ["Pending", "Declined", "PartnerCancelled"].includes(r.status));
+  const threads = allActive.filter((r) => ["Accepted", "Confirmed", "Completed"].includes(r.status));
+
+  if (!allActive.length) {
+    vp.innerHTML = `<h1 class="large-title">Messages</h1>
       <section class="empty-box">
-        <h3>No active requests</h3>
-        <p class="body-text">Expand a classmate in Explore to pick a time slot and exam topic. Requests expire automatically after 1 hour if unanswered.</p>
-        <button type="button" class="btn btn-primary" id="req-go-explore">Browse classmates</button>
+        <h3>No requests or chats yet</h3>
+        <p class="secondary-text">Pending 1-hour requests and classmate conversations appear together here once you request or book a slot in Explore.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="msg-go-explore">Browse classmates</button>
       </section>`;
-    $("req-go-explore").onclick = () => { state.toast = null; state.tab = "explore"; render(); };
+    $("msg-go-explore").onclick = () => { state.toast = null; state.tab = "explore"; render(); };
     return;
   }
 
-  vp.innerHTML = `${toastHTML()}
-    <h1 class="large-title">Requests</h1>
-    ${list.map((r) => {
-      const rem = r.expiresAt ? formatRemaining(r.expiresAt) : { mins: 59, text: "59:59" };
-      const slotShort = formatSlotShort(r.slot);
+  vp.innerHTML = `<h1 class="large-title">Messages</h1>
 
-      let badgeHTML = `<span class="status-badge st-neutral">${SFSymbol.clock}<span>${esc(r.status)}</span></span>`;
-      if (r.status === "Pending") {
-        badgeHTML = `<span class="status-badge st-neutral" data-countdown-id="${r.id}">${SFSymbol.clock}<span>1h window · <span class="mono-timer">${rem.text}</span></span></span>`;
-      } else if (r.status === "Accepted") {
-        badgeHTML = `<span class="status-badge st-blue">${SFSymbol.check}<span>Accepted</span></span>`;
-      } else if (r.status === "Confirmed") {
-        badgeHTML = `<span class="status-badge st-ok">${SFSymbol.check}<span>Confirmed</span></span>`;
-      } else if (r.status === "Completed") {
-        badgeHTML = `<span class="status-badge st-ok">${SFSymbol.check}<span>Completed</span></span>`;
-      } else if (r.status === "Declined") {
-        badgeHTML = `<span class="status-badge st-warn">${SFSymbol.clock}<span>Expired (1h)</span></span>`;
-      } else if (r.status === "PartnerCancelled") {
-        badgeHTML = `<span class="status-badge st-warn">${SFSymbol.cloudRain}<span>Reschedule needed</span></span>`;
-      }
+    ${pendingOrAlert.length ? `<section class="inbox-section" aria-label="Requests and updates">
+      <span class="subhead" style="margin:0;">Requests &amp; updates (${pendingOrAlert.length})</span>
+      ${pendingOrAlert.map((r) => {
+        const rem = r.expiresAt ? formatRemaining(r.expiresAt) : { mins: 59, text: "59:59" };
+        const slotShort = formatSlotShort(r.slot);
+        let badgeHTML = `<span class="status-badge st-neutral" data-countdown-id="${r.id}">${SFSymbol.clock}<span><span class="mono-timer">${rem.text}</span></span></span>`;
+        if (r.status === "Declined") badgeHTML = `<span class="status-badge st-warn">${SFSymbol.clock}<span>Expired</span></span>`;
+        if (r.status === "PartnerCancelled") badgeHTML = `<span class="status-badge st-warn">${SFSymbol.cloudRain}<span>Rain update</span></span>`;
 
-      return `<article class="card" style="display:flex;flex-direction:column;gap:16px;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <div class="avatar-wrap">${avatarSVG(r.peer.avatar, 48)}</div>
-            <div style="min-width:0;">
-              <h2 class="card-title">${esc(r.peer.name)}</h2>
-              <div class="secondary-text">${esc(r.peer.subject)}</div>
+        return `<article class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="avatar-wrap" style="width:42px;height:42px;">${avatarSVG(r.peer.avatar, 42)}</div>
+              <div style="min-width:0;">
+                <h2 class="card-title">${esc(r.peer.name)}</h2>
+                <div class="secondary-text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.peer.subject)}</div>
+              </div>
             </div>
+            ${badgeHTML}
           </div>
-          ${badgeHTML}
-        </div>
 
-        <div class="body-text" style="font-size:15px;">
-          <strong>Slot:</strong> ${esc(r.slot)}<br>
-          <strong>Focus:</strong> ${esc(r.topic)}
-          ${r.attachedPdf ? `<div class="secondary-text" style="margin-top:8px;display:flex;align-items:center;gap:8px;">${SFSymbol.file}<span>${esc(r.attachedPdf.name)} (${esc(r.attachedPdf.size)})</span></div>` : ""}
-        </div>
-
-        ${r.status === "Pending" ? `
-          <div class="info-note" data-countdown-id="${r.id}">
-            ${SFSymbol.clock}
-            <span>Waiting for ${esc(r.peer.name)} (1h window)... Expires in <span data-mins-left>${rem.mins}</span> min — before ${esc(slotShort)}.</span>
+          <div class="secondary-text" style="color:var(--ink);">
+            <strong>${esc(r.slot)}</strong><br>
+            Focus: ${esc(r.topic)}
+            ${r.attachedPdf ? `<div style="margin-top:4px;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--secondary);">${SFSymbol.pdfDoc}<span>${esc(r.attachedPdf.name)}</span></div>` : ""}
           </div>
-          <button type="button" class="btn btn-secondary" data-withdraw="${r.id}">Withdraw request</button>
-        ` : ""}
 
-        ${r.status === "Declined" ? `<div class="banner banner-warn" role="alert">
-          <h3>No response within 1 hour</h3>
-          <p class="secondary-text">This request expired automatically so you can invite another classmate before your exam.</p>
-          <button type="button" class="btn btn-primary" data-back-explore="${r.id}">Find another classmate</button>
-        </div>` : ""}
+          ${r.status === "Pending" ? `
+            <div class="info-note" data-countdown-id="${r.id}" style="padding:9px 11px;font-size:12.5px;">
+              ${SFSymbol.clock}
+              <span>Waiting for reply — expires in <span data-mins-left>${rem.mins}</span> min (before ${esc(slotShort)}).</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-withdraw="${r.id}">Withdraw request</button>
+          ` : ""}
 
-        ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert">
-          <h3>${esc(r.peer.name)} asked to reschedule (rain)</h3>
-          <p class="secondary-text">“Heavy rain started in Ljubljana and I cannot bike to campus — can we switch to the online study room slot?”</p>
-          <button type="button" class="btn btn-primary" data-resched="${r.id}">Propose online time</button>
-          <button type="button" class="btn btn-secondary" data-drop="${r.id}">Cancel session</button>
-        </div>` : ""}
+          ${r.status === "Declined" ? `<div class="banner banner-warn" role="alert" style="padding:11px 12px;">
+            <div style="font-weight:600;font-size:14px;">No response within 1 hour</div>
+            <button type="button" class="btn btn-primary btn-sm" data-back-explore="${r.id}">Find another classmate</button>
+          </div>` : ""}
 
-        ${["Accepted", "Confirmed", "Completed"].includes(r.status) ? `
-          <button type="button" class="btn btn-primary" data-chat="${r.id}">${r.status === "Accepted" ? "Open chat to confirm" : "Open chat & details"}</button>
-        ` : ""}
-      </article>`;
-    }).join("")}`;
+          ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert" style="padding:11px 12px;">
+            <div style="font-weight:600;font-size:14px;">${esc(r.peer.name)} asked to switch online (rain)</div>
+            <p class="secondary-text">“Heavy rain started and I cannot bike to campus — can we switch to Online?”</p>
+            <div class="btn-split">
+              <button type="button" class="btn btn-primary btn-sm" data-resched="${r.id}">Propose Online</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-thread="${r.id}">Open chat</button>
+            </div>
+          </div>` : ""}
+        </article>`;
+      }).join("")}
+    </section>` : ""}
+
+    ${threads.length ? `<section class="inbox-section" aria-label="Conversations">
+      <span class="subhead" style="margin:0;">Conversations (${threads.length})</span>
+      ${threads.map((r) => {
+        const last = r.chat[r.chat.length - 1];
+        const statusBadge = r.status === "Confirmed"
+          ? `<span class="status-badge st-ok">${SFSymbol.check}<span>Booked</span></span>`
+          : r.status === "Completed"
+            ? `<span class="status-badge st-neutral">${SFSymbol.check}<span>Done</span></span>`
+            : `<span class="status-badge st-blue">${SFSymbol.clock}<span>Confirm</span></span>`;
+
+        return `<button type="button" class="thread-row-btn" data-open-thread="${r.id}">
+          <div class="avatar-wrap" style="width:46px;height:46px;">${avatarSVG(r.peer.avatar, 46)}</div>
+          <div class="thread-body">
+            <div class="thread-top">
+              <span class="card-title">${esc(r.peer.name)}</span>
+              ${statusBadge}
+            </div>
+            <div class="secondary-text" style="font-size:12.5px;color:var(--tint);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.slot)}</div>
+            <p class="thread-preview">${last ? esc(last.text) : "Tap to confirm meeting details."}</p>
+          </div>
+          <span style="color:var(--secondary);">${SFSymbol.chevronRight}</span>
+        </button>`;
+      }).join("")}
+    </section>` : ""}`;
 
   document.querySelectorAll("[data-withdraw]").forEach((b) => {
     b.onclick = () => {
@@ -3105,18 +3846,6 @@ function renderRequests(vp) {
     b.onclick = () => { state.toast = null; state.tab = "explore"; render(); };
   });
 
-  document.querySelectorAll("[data-chat]").forEach((b) => {
-    b.onclick = () => {
-      state.toast = null;
-      state.reqId = Number(b.dataset.chat);
-      const r = state.requests.find((x) => x.id === state.reqId);
-      if (r) r.unread = false;
-      state.tab = "messages";
-      state.subview = "chat";
-      render();
-    };
-  });
-
   document.querySelectorAll("[data-resched]").forEach((b) => {
     b.onclick = () => {
       const r = state.requests.find((x) => x.id === Number(b.dataset.resched));
@@ -3124,71 +3853,18 @@ function renderRequests(vp) {
       state.toast = null;
       state.reqId = r.id;
       state.peerId = r.peer.id;
-      state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
+      const onlineSlot = r.peer.slots.find((s) => s.toLowerCase().includes("online")) || r.peer.slots[0];
+      state.slot = onlineSlot;
+      state.placeMode = "Online";
+      state.customPlace = "";
       state.topic = r.topic;
       state.attachedPdf = r.attachedPdf || null;
-      state.note = "No problem, let us switch to the online room so we still cover everything.";
+      state.note = "No problem, let us switch to Online so we still cover everything.";
       state.composeError = null;
       state.subview = "reschedule";
       render();
     };
   });
-
-  document.querySelectorAll("[data-drop]").forEach((b) => {
-    b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.drop));
-      if (r) r.status = "Cancelled";
-      state.toast = {
-        text: "Session cancelled.",
-        actionLabel: r ? "Undo" : "",
-        actionFn: r ? () => { r.status = "PartnerCancelled"; } : null
-      };
-      state.tab = "explore";
-      state.subview = null;
-      render();
-    };
-  });
-}
-
-function renderMessages(vp) {
-  const threads = state.requests.filter(
-    (r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
-  );
-  if (!threads.length) {
-    vp.innerHTML = `${toastHTML()}
-      <h1 class="large-title">Messages</h1>
-      <section class="empty-box">
-        <h3>No conversations yet</h3>
-        <p class="body-text">Chats open automatically as soon as a classmate accepts your study request in Requests.</p>
-        <button type="button" class="btn btn-secondary" id="msg-go-req">View Requests</button>
-      </section>`;
-    $("msg-go-req").onclick = () => { state.toast = null; state.tab = "requests"; render(); };
-    return;
-  }
-
-  vp.innerHTML = `${toastHTML()}
-    <h1 class="large-title">Messages</h1>
-    ${threads.map((r) => {
-      const last = r.chat[r.chat.length - 1];
-      return `<article class="card" style="display:flex;flex-direction:column;gap:16px;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <div class="avatar-wrap">${avatarSVG(r.peer.avatar, 48)}</div>
-            <div style="min-width:0;">
-              <h2 class="card-title">${esc(r.peer.name)}</h2>
-              <div class="secondary-text">${esc(r.peer.subject)}</div>
-            </div>
-          </div>
-          ${r.status === "Confirmed"
-            ? `<span class="status-badge st-ok">${SFSymbol.check}<span>Confirmed</span></span>`
-            : r.status === "PartnerCancelled"
-              ? `<span class="status-badge st-warn">${SFSymbol.cloudRain}<span>Reschedule</span></span>`
-              : `<span class="status-badge st-blue">${SFSymbol.clock}<span>Confirm</span></span>`}
-        </div>
-        <p class="body-text" style="font-size:15px;">${last ? esc(last.text) : "Open chat to confirm your meeting spot."}</p>
-        <button type="button" class="btn btn-primary" data-open-thread="${r.id}">Open conversation</button>
-      </article>`;
-    }).join("")}`;
 
   document.querySelectorAll("[data-open-thread]").forEach((b) => {
     b.onclick = () => {
@@ -3208,50 +3884,61 @@ function renderChat(vp) {
   req.unread = false;
   updateTabs();
 
+  const spot = req.place || extractSlotPlace(req.slot) || "Library";
+
   const topActionHTML = req.status === "Accepted"
-    ? `<button type="button" class="btn btn-primary" id="confirm-btn">Confirm study session</button>`
+    ? `<button type="button" class="btn btn-primary btn-sm" id="confirm-btn">Confirm &amp; book study session</button>`
     : req.status === "Confirmed"
       ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="status-badge st-ok">${SFSymbol.check}<span>Session confirmed</span></span>
-          <button type="button" class="btn btn-secondary" id="complete-btn" style="width:auto;">Mark completed</button>
+          <span class="status-badge st-ok">${SFSymbol.check}<span>Booked in Upcoming sessions</span></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="complete-btn" style="width:auto;">Mark done</button>
         </div>`
       : req.status === "PartnerCancelled"
-        ? `<div class="banner banner-warn" role="alert" style="padding:8px 16px;">
+        ? `<div class="banner banner-warn" role="alert" style="padding:8px 12px;">
             <div class="secondary-text" style="font-weight:600;color:var(--orange);">Reschedule requested (rain)</div>
             <div class="btn-split">
-              <button type="button" class="btn btn-primary" id="chat-resched-btn">Propose online slot</button>
-              <button type="button" class="btn btn-secondary" id="chat-drop-btn">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm" id="chat-resched-btn">Switch Online</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="chat-drop-btn">Cancel</button>
             </div>
           </div>`
         : `<span class="status-badge st-ok">${SFSymbol.check}<span>Session completed</span></span>`;
 
+  /* Chat bubbles use peer avatar icon instead of repeating text names inside bubbles */
   vp.innerHTML = `<div class="chat-pinned-top">
       <div class="chat-summary-strip">
-        <div style="min-width:0;">
-          <div style="font-size:13px;font-weight:600;color:var(--tint);">${esc(req.peer.subject)}</div>
-          <div style="font-size:14px;font-weight:600;color:var(--ink);">${esc(req.slot)}</div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:12.5px;font-weight:600;color:var(--tint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(req.peer.subject)}</div>
+          <div style="font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;">
+            ${placeIcon(spot)}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(req.slot)}</span>
+          </div>
         </div>
-        <div class="avatar-wrap" style="width:40px;height:40px;">${avatarSVG(req.peer.avatar, 40)}</div>
+        ${req.attachedPdf ? `<span class="pdf-badge-icon" title="${esc(req.attachedPdf.name)}">${SFSymbol.pdfDoc}</span>` : ""}
       </div>
       ${topActionHTML}
     </div>
 
     <div class="chat-scroll-area" id="chat-scroll" aria-live="polite">
       <div class="chat-list">
-        ${req.chat.map((m) => `<div class="bubble ${m.mine ? "mine" : "theirs"}"><span class="bubble-who">${esc(m.mine ? "Žan" : m.who)}</span>${esc(m.text)}</div>`).join("")}
+        ${req.chat.map((m) => m.mine
+          ? `<div class="msg-row mine"><div class="bubble mine">${esc(m.text)}</div></div>`
+          : `<div class="msg-row">
+              <div class="avatar-wrap sm">${avatarSVG(req.peer.avatar, 30)}</div>
+              <div class="bubble theirs">${esc(m.text)}</div>
+            </div>`
+        ).join("")}
       </div>
 
       ${req.status === "Accepted" && !req.chat.some((m) => m.mine) ? `<div class="quick-list">
-        <button type="button" class="quick-btn" data-q="Sounds good — see you by the reading room desk, let us start with past exam questions.">“Sounds good — see you by the reading room desk, let us start with past exam questions.”</button>
-        <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1–8 summary notes so we can compare any gaps.">“Works for me. I brought my Weeks 1–8 summary notes so we can compare any gaps.”</button>
+        <button type="button" class="quick-btn" data-q="Sounds good — see you at ${esc(spot)}, let us start with past exam questions.">“Sounds good — see you at ${esc(spot)}, let us start with past exam questions.”</button>
+        <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1–8 summary notes so we can compare gaps.">“Works for me. I brought my Weeks 1–8 summary notes so we can compare gaps.”</button>
       </div>` : ""}
     </div>
 
     <div class="chat-pinned-bottom">
       <form class="composer" id="chat-form">
         <label class="sr-only" for="chat-inp">Message ${esc(req.peer.name)}</label>
-        <input type="text" id="chat-inp" placeholder="Message ${esc(req.peer.name.split(" ")[0])}...">
-        <button type="submit" class="send-btn">${SFSymbol.send}<span>Send</span></button>
+        <input type="text" id="chat-inp" placeholder="Message...">
+        <button type="submit" class="send-btn" aria-label="Send message">${SFSymbol.send}</button>
       </form>
     </div>`;
 
@@ -3260,8 +3947,8 @@ function renderChat(vp) {
 
   document.querySelectorAll("[data-q]").forEach((b) => {
     b.onclick = () => {
-      req.chat.push({ mine: true, who: "Žan", text: b.dataset.q });
-      req.chat.push({ mine: false, who: req.peer.name, text: "Great, tap Confirm study session above and see you then." });
+      req.chat.push({ mine: true, text: b.dataset.q });
+      req.chat.push({ mine: false, text: "Great, tap Confirm & book above and see you then." });
       render();
     };
   });
@@ -3270,27 +3957,40 @@ function renderChat(vp) {
     e.preventDefault();
     const val = $("chat-inp").value.trim();
     if (!val) return;
-    req.chat.push({ mine: true, who: "Žan", text: val });
+    req.chat.push({ mine: true, text: val });
     if (req.chat.filter((m) => m.mine).length === 1 && req.status === "Accepted") {
-      req.chat.push({ mine: false, who: req.peer.name, text: "Agreed, tap Confirm study session above to lock it in." });
+      req.chat.push({ mine: false, text: "Agreed, tap Confirm & book above to lock it in." });
     }
     render();
   };
 
   if ($("confirm-btn")) {
-    $("confirm-btn").onclick = () => { req.status = "Confirmed"; render(); };
+    $("confirm-btn").onclick = () => {
+      req.status = "Confirmed";
+      state.toast = {
+        text: "Session booked — added to Upcoming sessions.",
+        actionLabel: "View booked",
+        actionFn: () => {
+          state.subview = null;
+          state.tab = "profile";
+        }
+      };
+      render();
+    };
   }
   if ($("complete-btn")) {
     $("complete-btn").onclick = () => { req.status = "Completed"; state.subview = "completed"; render(); };
   }
   if ($("chat-resched-btn")) {
     $("chat-resched-btn").onclick = () => {
-      state.slot = req.peer.slots.find((s) => s !== req.slot) || req.peer.slots[0];
+      const onlineSlot = req.peer.slots.find((s) => s.toLowerCase().includes("online")) || req.peer.slots[0];
+      state.slot = onlineSlot;
+      state.placeMode = "Online";
+      state.customPlace = "";
       state.topic = req.topic;
       state.attachedPdf = req.attachedPdf || null;
-      state.note = "Online room works well — let us still go over the exam slides.";
+      state.note = "Online works well — let us still go over the exam slides.";
       state.composeError = null;
-      state.tab = "requests";
       state.subview = "reschedule";
       render();
     };
@@ -3347,15 +4047,15 @@ function renderCompleted(vp) {
 
 function resetAll() {
   clearAllTimers();
+  safeStorage.remove("sb_auth");
   state.auth = "signed_out";
   state.signupEmail = "";
   state.signupError = null;
   state.profileError = null;
-  state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", place: "Social Sciences Library" };
+  state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Library", customPlace: "" };
   state.user = defaultProfile();
   state.tab = "explore";
   state.subview = null;
-  state.backReturnTab = "explore";
   state.goal = "together";
   state.moreFiltersOpen = false;
   state.classmatesListOpen = true;
@@ -3364,6 +4064,8 @@ function resetAll() {
   state.peerId = null;
   state.reqId = null;
   state.slot = "";
+  state.placeMode = "Library";
+  state.customPlace = "";
   state.topic = "";
   state.note = "";
   state.bookNow = false;
@@ -3393,6 +4095,7 @@ $("hud-reset-btn").onclick = resetAll;
 
 $("hud-preview-out").onclick = () => {
   clearAllTimers();
+  safeStorage.remove("sb_auth");
   state.auth = "signed_out";
   state.signupError = null;
   state.subview = null;
@@ -3401,6 +4104,7 @@ $("hud-preview-out").onclick = () => {
 };
 
 $("hud-preview-in").onclick = () => {
+  safeStorage.set("sb_auth", "signed_in");
   state.auth = "signed_in";
   state.signupError = null;
   state.profileError = null;
@@ -3420,6 +4124,7 @@ $("hud-rain-btn").onclick = () => {
       id: Date.now(),
       peer: maja,
       slot: maja.slots[0],
+      place: "Library",
       topic: maja.topic,
       note: "Let us quiz Weeks 1–8 together.",
       attachedPdf: null,
@@ -3427,7 +4132,7 @@ $("hud-rain-btn").onclick = () => {
       status: "Confirmed",
       expiresAt: Date.now() + 60 * 60 * 1000,
       chat: [
-        { mine: false, who: maja.name, text: `Hi Žan, ${maja.slots[0]} works well for me.` }
+        { mine: false, text: `Hi! ${maja.slots[0]} works well for me.` }
       ]
     };
     state.requests.unshift(req);
@@ -3436,12 +4141,11 @@ $("hud-rain-btn").onclick = () => {
   req.status = "PartnerCancelled";
   req.chat.push({
     mine: false,
-    who: req.peer.name,
-    text: "Heavy rain just started in Ljubljana and I cannot bike to campus in time. Could we switch to the online study room slot?"
+    text: "Heavy rain just started in Ljubljana and I cannot bike to campus. Could we switch to Online?"
   });
-  state.toast = { text: `${req.peer.name} asked to reschedule due to rain.` };
+  state.toast = { text: `${req.peer.name} asked to switch Online due to rain.` };
   state.subview = null;
-  state.tab = "requests";
+  state.tab = "messages";
   render();
 };
 
