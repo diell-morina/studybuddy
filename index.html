@@ -14,11 +14,11 @@
   --ios-card: #FFFFFF;
   --ios-fill: rgba(118, 118, 128, 0.12);
   --ios-fill-soft: #EFEFF4;
-  --ios-sep: rgba(60, 60, 67, 0.16);
+  --ios-sep: rgba(60, 60, 67, 0.14);
   --ink: #1C1C1E;
   --secondary: #515158;
   --tint: #0F6FB8;
-  --tint-dark: #0B5894;
+  --tint-hover: #0B5894;
   --tint-soft: #E8F2FB;
   --green: #18794E;
   --green-soft: #E7F5EE;
@@ -31,383 +31,1313 @@
   --font-display: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
 html, body {
-  margin: 0; padding: 0; background: #DFE3EA; color: var(--ink);
-  font-family: var(--font-sans); font-size: 15px; line-height: 1.44;
-  letter-spacing: -0.011em; -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  background: #DFE3EA;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
 }
-button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
 button { cursor: pointer; }
+
 button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--tint); outline-offset: 2px;
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
 }
+
 .sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
+
 [hidden] { display: none !important; }
-.sf-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+.sf-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
 
 /* Desktop Device Presentation Stage */
 .stage {
-  min-height: 100dvh; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; padding: 18px 12px; gap: 10px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 8px;
 }
+
 .phone-frame {
-  width: 390px; height: 844px; max-width: 100%; background: var(--ios-bg);
-  border-radius: 48px; border: 11px solid #1C1C1E;
+  width: 390px;
+  height: 844px;
+  max-width: 100%;
+  background: var(--ios-bg);
+  border-radius: 48px;
+  border: 11px solid #1C1C1E;
   box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22), 0 0 0 1.5px #3A3A3C;
-  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
+
 .stage-footer {
-  width: 390px; max-width: 100%; display: flex; align-items: center;
-  justify-content: space-between; font-size: 12px; color: #4A505A; padding: 0 8px;
+  width: 390px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--secondary);
+  padding: 8px;
 }
+
+.stage-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stage-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stage-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .text-link {
-  border: 0; background: transparent; color: var(--tint-dark);
-  font-size: 12px; font-weight: 600; padding: 4px 6px; text-decoration: underline;
+  border: 0;
+  background: transparent;
+  color: var(--tint);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  text-decoration: underline;
 }
+
+.text-link:hover { color: var(--tint-hover); }
+
+.text-link.is-active {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
 @media (max-width: 440px) {
   html, body { background: var(--ios-bg); }
   .stage { padding: 0; gap: 0; }
-  .phone-frame { width: 100%; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  .phone-frame {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
   .stage-footer { display: none; }
 }
 
-/* iOS Status Bar & Frosted Navigation Bar */
+/* iOS Status Bar & Navigation Bar */
 .ios-status {
-  height: 44px; padding: 12px 26px 4px; background: rgba(249, 249, 251, 0.92);
-  display: flex; align-items: center; justify-content: space-between;
-  font-family: var(--font-display); font-size: 14px; font-weight: 600;
-  letter-spacing: -0.02em; flex-shrink: 0; position: relative; z-index: 10;
+  height: 44px;
+  padding: 12px 24px 4px;
+  background: rgba(249, 249, 251, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
 }
+
 .dynamic-island {
-  width: 106px; height: 27px; background: #000000; border-radius: 20px;
-  position: absolute; left: 50%; top: 9px; transform: translateX(-50%);
+  width: 106px;
+  height: 27px;
+  background: #000000;
+  border-radius: 20px;
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
 }
-.status-icons { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
 
 .ios-navbar {
-  min-height: 48px; padding: 4px 14px 8px;
-  background: rgba(249, 249, 251, 0.88);
-  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 0.5px solid var(--ios-sep);
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; z-index: 10;
+  min-height: 52px;
+  padding: 8px 16px;
+  background: rgba(249, 249, 251, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ios-sep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  z-index: 10;
 }
-.nav-side { min-width: 86px; display: flex; align-items: center; }
+
+.nav-side {
+  min-width: 84px;
+  display: flex;
+  align-items: center;
+}
+
 .nav-side.right { justify-content: flex-end; }
+
 .nav-title {
-  font-family: var(--font-display); font-size: 17px; font-weight: 600;
-  letter-spacing: -0.41px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
 .app-brand {
-  display: flex; align-items: center; gap: 7px;
-  font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.45px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
+
 .brand-glyph {
-  width: 28px; height: 28px; border-radius: 7px; background: var(--tint); color: #FFFFFF;
-  display: grid; place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
 }
+
 .account-chip {
-  min-height: 36px; padding: 4px 10px; border: 0.5px solid var(--ios-sep); border-radius: 999px;
-  background: var(--ios-card); color: var(--ink); font-size: 12.5px; font-weight: 600;
-  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ios-sep);
+  border-radius: 999px;
+  background: var(--ios-card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
+
 .account-chip .sf-icon { color: var(--tint); }
 
 .ios-back, .ios-nav-btn {
-  min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--tint);
-  font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: 2px;
+  min-height: 44px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--tint);
+  font-size: 17px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
-.ios-nav-btn.danger { color: var(--red); font-size: 14px; font-weight: 600; }
 
-/* Scrollable iOS Inset Grouped Viewport */
+.ios-nav-btn.right-icon {
+  padding: 0 0 0 8px;
+  justify-content: flex-end;
+}
+
+.ios-nav-btn.danger { color: var(--red); }
+
+/* Scrollable Viewport */
 .viewport {
-  flex: 1; overflow-y: auto; padding: 12px 15px 20px;
-  display: flex; flex-direction: column; gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+
+/* Fixed Flex-Column Chat Viewport */
+.viewport.chat-mode {
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+
+.large-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .card {
-  background: var(--ios-card); border-radius: 13px; padding: 12px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); border: 0.5px solid rgba(60, 60, 67, 0.1);
+  background: var(--ios-card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(60, 60, 67, 0.12);
 }
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
 .subhead {
-  font-size: 12px; font-weight: 600; color: var(--secondary);
-  text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 7px; display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+  display: block;
 }
 
-/* iOS Segmented Control */
+.body-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.secondary-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+
+/* Welcome / Onboarding */
+.welcome-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.hero-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--tint);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(15, 111, 184, 0.22);
+}
+
+.trust-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.trust-row .sf-icon {
+  color: var(--tint);
+  margin-top: 2px;
+}
+
+/* Segmented Control */
 .segmented {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
-  background: var(--ios-fill); padding: 2.5px; border-radius: 9px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--ios-fill);
+  padding: 4px;
+  border-radius: 12px;
 }
+
 .seg-btn {
-  min-height: 36px; border: 0; border-radius: 7px; background: transparent;
-  font-size: 13px; font-weight: 500; color: var(--ink); padding: 5px 4px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 8px;
 }
+
 .seg-btn[aria-pressed="true"] {
-  background: var(--ios-card); color: var(--ink); font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.08);
+  background: var(--ios-card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
-.mode-hint { margin: 6px 0 0; font-size: 12.5px; color: var(--secondary); }
 
-/* Filter Controls */
-.filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.field { display: flex; flex-direction: column; gap: 3px; }
+.mode-hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+/* Form Controls */
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .field.full { grid-column: 1 / -1; }
-.field label, .form-label { font-size: 12px; font-weight: 600; color: var(--secondary); }
-select, input[type="text"], input[type="date"], input[type="time"], textarea {
-  width: 100%; min-height: 42px; padding: 6px 10px;
-  border: 0.5px solid rgba(60, 60, 67, 0.26); border-radius: 9px;
-  background: var(--ios-bg); font-size: 14px; color: var(--ink);
+
+.field label, .form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary);
 }
-textarea { min-height: 76px; resize: vertical; }
+
+select, input[type="text"], input[type="email"], input[type="date"], input[type="time"], textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid rgba(60, 60, 67, 0.24);
+  border-radius: 12px;
+  background: var(--ios-bg);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 88px;
+  padding: 12px 16px;
+  resize: vertical;
+}
+
 .more-bar {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 8px; padding-top: 7px; border-top: 0.5px solid var(--ios-sep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ios-sep);
 }
+
 .more-toggle {
-  min-height: 34px; border: 0; background: transparent; padding: 2px 0;
-  color: var(--tint-dark); font-size: 13px; font-weight: 600;
-  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  color: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
+
 .reset-inline {
-  min-height: 34px; border: 0; background: transparent; padding: 2px 6px;
-  color: var(--secondary); font-size: 12.5px; font-weight: 500;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* iOS Filled & Tinted Buttons (>= 44px) */
+/* Course & Topic Toggle Chips */
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(60, 60, 67, 0.22);
+  background: var(--ios-bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-chip[aria-pressed="true"] {
+  background: var(--tint-soft);
+  border-color: var(--tint);
+  color: var(--tint);
+  font-weight: 600;
+}
+
+/* Free Time Slot Rows in Setup / Profile */
+.free-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.free-slot-item {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--ios-bg);
+  border: 1px solid var(--ios-sep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.icon-remove-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+/* Buttons (Strict 2-style primary/secondary + action-sheet destructive) */
 .btn {
-  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 11px;
-  font-size: 15px; font-weight: 600; display: inline-flex; align-items: center;
-  justify-content: center; gap: 6px; text-align: center; border: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  border: 0;
 }
-.btn-compact { min-height: 44px; padding: 8px 12px; font-size: 14px; border-radius: 10px; }
-.btn-primary { background: var(--tint); color: #FFFFFF; }
-.btn-primary:hover { background: var(--tint-dark); }
-.btn-secondary { background: var(--tint-soft); color: var(--tint-dark); }
-.btn-warning { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-line); }
-.btn-danger { background: var(--red-soft); color: var(--red); }
-.btn-stack { display: flex; flex-direction: column; gap: 8px; }
-.btn-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; }
 
-/* Expandable Section Header & Expandable Student Cards */
+.btn-primary {
+  background: var(--tint);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover { background: var(--tint-hover); }
+
+.btn-secondary {
+  background: var(--tint-soft);
+  color: var(--tint);
+}
+
+.btn-secondary:hover { background: #D8E9F8; }
+
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-split {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+}
+
+/* Section Header & Expandable Student Cards */
 .list-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 2px 2px 0; gap: 8px;
-}
-.section-toggle {
-  min-height: 36px; border: 0; background: transparent; padding: 2px 4px 2px 0;
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 12.5px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.03em; color: var(--secondary);
-}
-.list-actions { display: flex; align-items: center; gap: 8px; }
-.expand-all-btn {
-  min-height: 36px; border: 0; background: transparent; padding: 2px 4px;
-  color: var(--tint-dark); font-size: 12.5px; font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.peer-list { display: flex; flex-direction: column; gap: 8px; }
-.peer-card {
-  background: var(--ios-card); border-radius: 13px;
-  border: 0.5px solid rgba(60, 60, 67, 0.12);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  overflow: hidden; transition: border-color 0.15s;
+.section-toggle {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--secondary);
 }
-.peer-card.expanded { border-color: rgba(15, 111, 184, 0.42); }
+
+.expand-all-btn {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  color: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.peer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.peer-card {
+  background: var(--ios-card);
+  border-radius: 16px;
+  border: 1px solid rgba(60, 60, 67, 0.12);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.peer-card.expanded {
+  border-color: var(--tint);
+}
 
 .peer-summary {
-  width: 100%; border: 0; background: transparent; text-align: left;
-  padding: 11px 12px; display: flex; align-items: center; gap: 10px; min-height: 68px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
 }
+
 .peer-summary:hover { background: rgba(15, 111, 184, 0.03); }
-.avatar {
-  width: 40px; height: 40px; border-radius: 50%; background: var(--tint-soft);
-  color: var(--tint-dark); font-family: var(--font-display); font-weight: 700; font-size: 13.5px;
-  display: grid; place-items: center; flex-shrink: 0;
+
+.avatar-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(60, 60, 67, 0.12);
+  display: grid;
+  place-items: center;
 }
-.peer-summary-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.peer-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+.avatar-wrap.lg {
+  width: 56px;
+  height: 56px;
+}
+
+.peer-summary-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.peer-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .peer-name {
-  margin: 0; font-family: var(--font-display); font-size: 15.5px;
-  font-weight: 600; letter-spacing: -0.3px; color: var(--ink);
-  display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
+
 .peer-summary-course {
-  font-size: 13px; font-weight: 600; color: var(--tint-dark);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
 .peer-summary-slot {
-  font-size: 12px; color: var(--secondary);
-  display: flex; align-items: center; gap: 4px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+
 .chevron-pill {
-  width: 26px; height: 26px; border-radius: 50%; background: var(--ios-fill-soft);
-  color: var(--secondary); display: grid; place-items: center; flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ios-fill-soft);
+  color: var(--secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
+
 .peer-card.expanded .chevron-pill {
-  transform: rotate(180deg); background: var(--tint-soft); color: var(--tint-dark);
+  transform: rotate(180deg);
+  background: var(--tint-soft);
+  color: var(--tint);
 }
 
 .peer-details {
-  padding: 0 12px 12px; border-top: 0.5px solid var(--ios-sep);
-  display: flex; flex-direction: column; gap: 9px; background: #FAFBFD;
-}
-.peer-prog-line {
-  padding-top: 9px; font-size: 12.5px; color: var(--secondary);
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
-}
-.peer-focus { margin: 0; font-size: 14px; color: var(--ink); font-weight: 500; }
-.meta-table {
-  display: grid; gap: 5px; font-size: 12.5px; color: var(--secondary);
-  background: var(--ios-card); border: 0.5px solid var(--ios-sep);
-  border-radius: 9px; padding: 8px 10px;
-}
-.meta-row { display: flex; align-items: flex-start; gap: 6px; }
-.meta-row .sf-icon { margin-top: 2px; }
-.meta-row strong { color: var(--ink); font-weight: 600; }
-.peer-quote {
-  margin: 0; font-size: 12.5px; color: var(--secondary); font-style: italic; line-height: 1.4;
+  padding: 16px;
+  border-top: 1px solid var(--ios-sep);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #FAFBFD;
 }
 
-/* Status Pills */
-.status-badge {
-  font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
-  white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+.peer-prog-line {
+  font-size: 14px;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-.mono-timer { font-family: var(--font-mono); font-size: 11px; }
-.st-blue { background: var(--tint-soft); color: var(--tint-dark); }
+
+.peer-focus {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.meta-table {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--secondary);
+  background: var(--ios-card);
+  border: 1px solid var(--ios-sep);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.meta-row .sf-icon {
+  margin-top: 3px;
+  color: var(--tint);
+}
+
+.meta-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.peer-quote {
+  margin: 0;
+  font-size: 15px;
+  color: var(--secondary);
+  font-style: italic;
+  line-height: 1.42;
+}
+
+/* Status Badges (Never color alone: always icon + text, >= 13px) */
+.status-badge {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mono-timer {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.st-blue { background: var(--tint-soft); color: var(--tint); }
 .st-neutral { background: var(--ios-fill-soft); color: var(--secondary); }
 .st-ok { background: var(--green-soft); color: var(--green); }
 .st-warn { background: var(--orange-soft); color: var(--orange); }
 
-/* Empty, Error, Notice States */
+/* Empty, 3-Part Error, Notice States */
 .empty-box {
-  background: var(--ios-card); border: 0.5px solid var(--ios-sep); border-radius: 13px;
-  padding: 18px 14px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--ios-card);
+  border: 1px solid rgba(60, 60, 67, 0.12);
+  border-radius: 16px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
-.empty-box h3, .banner h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
-.empty-box p, .banner p { margin: 0; font-size: 13.5px; color: var(--secondary); }
+
+.empty-box h3, .banner h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .error-box {
-  background: var(--red-soft); border: 1px solid #F3B7B7; color: var(--red);
-  border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 600;
-  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--red-soft);
+  border: 1px solid #F3B7B7;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.banner { border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
-.banner-warn { background: var(--orange-soft); border: 1px solid var(--orange-line); color: var(--orange); }
-.banner-warn p { color: var(--orange); }
-.banner-ok { background: var(--green-soft); border: 1px solid #A8DEC0; color: var(--ink); }
+
+.error-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--red);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.error-head .sf-icon { margin-top: 3px; }
+
+.error-why {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.banner {
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banner-warn {
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-line);
+  color: var(--orange);
+}
+
+.banner-warn h3, .banner-warn p { color: var(--orange); }
+
+.banner-ok {
+  background: var(--green-soft);
+  border: 1px solid #A8DEC0;
+  color: var(--ink);
+}
+
 .banner-ok h3 { color: var(--green); }
-.banner-ok p { color: var(--ink); }
 
 .toast-bar {
-  background: rgba(28, 28, 30, 0.94); color: #FFFFFF; border-radius: 11px; padding: 10px 12px;
-  font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-}
-.toast-undo {
-  min-height: 32px; padding: 3px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.3);
-  background: transparent; color: #7CC4FA; font-weight: 600; font-size: 12.5px;
+  background: rgba(28, 28, 30, 0.94);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-/* Request Form & Slots */
-.slots { display: flex; flex-direction: column; gap: 7px; }
+.toast-action {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: transparent;
+  color: #7CC4FA;
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Interactive Time Slot Cards (48pt+ with left radio & right checkmark) */
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .slot-btn {
-  min-height: 46px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--ios-sep);
-  background: var(--ios-bg); text-align: left; font-size: 13.5px; font-weight: 500;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(60, 60, 67, 0.22);
+  background: var(--ios-card);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
+
+.slot-btn:hover {
+  border-color: var(--tint);
+}
+
 .slot-btn[aria-pressed="true"] {
-  border-color: var(--tint); background: var(--tint-soft);
-  color: var(--tint-dark); font-weight: 600;
+  border-color: var(--tint);
+  background: var(--tint-soft);
+  color: var(--ink);
+  font-weight: 600;
 }
-.check-row {
-  display: flex; align-items: flex-start; gap: 9px; padding: 10px;
-  background: var(--ios-bg); border-radius: 9px; font-size: 13px; color: var(--secondary); cursor: pointer;
+
+.slot-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(60, 60, 67, 0.38);
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
-.check-row input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--tint); flex-shrink: 0; }
+
+.slot-btn[aria-pressed="true"] .slot-radio {
+  border-color: var(--tint);
+  background: var(--tint);
+  color: #FFFFFF;
+}
+
+.slot-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.slot-check-pill {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tint);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Toggle Switch Row (Instant Book) */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background: var(--tint-soft);
+  border: 1px solid #B9D7F2;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.switch-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tint);
+  flex-shrink: 0;
+}
+
+/* Optional PDF Attachment Field */
+.pdf-drop-card {
+  background: var(--ios-bg);
+  border: 1px dashed rgba(60, 60, 67, 0.34);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdf-attached-card {
+  background: var(--tint-soft);
+  border: 1px solid var(--tint);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pdf-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pdf-file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-file-size {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
 .info-note {
-  background: var(--tint-soft); border-radius: 10px;
-  padding: 10px 12px; font-size: 12.5px; color: var(--ink);
-  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--tint-soft);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
-.info-note .sf-icon { color: var(--tint-dark); margin-top: 1px; }
 
-/* Single-User Preview Controls */
-.demo-row {
-  border-top: 0.5px solid var(--ios-sep); padding-top: 8px; margin-top: 2px;
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+.info-note .sf-icon {
+  color: var(--tint);
+  margin-top: 2px;
 }
-.demo-caption { font-size: 11.5px; color: var(--secondary); }
-.demo-actions { display: flex; gap: 6px; }
-.demo-pill {
-  min-height: 36px; padding: 4px 10px; border-radius: 8px; border: 0.5px solid var(--ios-sep);
-  background: var(--ios-bg); font-size: 12px; font-weight: 600; color: var(--ink);
-}
-.demo-pill.primary { color: var(--tint-dark); background: var(--tint-soft); border-color: #B9D7F2; }
 
-/* Messages & Chat */
-.chat-list { display: flex; flex-direction: column; gap: 8px; }
-.bubble { max-width: 84%; padding: 9px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; }
-.bubble.theirs { background: #E9E9EB; color: var(--ink); align-self: flex-start; border-bottom-left-radius: 5px; }
-.bubble.mine { background: var(--tint); color: #FFFFFF; align-self: flex-end; border-bottom-right-radius: 5px; }
-.bubble-who { display: block; font-size: 11px; font-weight: 600; opacity: 0.8; margin-bottom: 2px; }
-.quick-list { display: flex; flex-direction: column; gap: 6px; }
+/* Chat Fixed Flex-Column Layout */
+.chat-pinned-top {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: var(--ios-bg);
+  border-bottom: 1px solid var(--ios-sep);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-summary-strip {
+  background: var(--ios-card);
+  border: 1px solid rgba(60, 60, 67, 0.12);
+  border-radius: 12px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chat-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.bubble.theirs {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid rgba(60, 60, 67, 0.12);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.bubble.mine {
+  background: var(--tint);
+  color: #FFFFFF;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-who {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.82;
+  margin-bottom: 4px;
+}
+
+.quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .quick-btn {
-  min-height: 44px; padding: 8px 11px; border-radius: 10px; border: 0.5px solid #B9D7F2;
-  background: var(--tint-soft); color: var(--tint-dark); font-size: 13px; text-align: left;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid #B9D7F2;
+  background: var(--tint-soft);
+  color: var(--tint);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
 }
-.composer { display: flex; gap: 7px; align-items: center; }
-.composer input { flex: 1; background: var(--ios-card); border-radius: 999px; padding: 8px 14px; }
+
+.chat-pinned-bottom {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: rgba(249, 249, 251, 0.96);
+  border-top: 1px solid var(--ios-sep);
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.composer input {
+  flex: 1;
+  min-height: 48px;
+  background: var(--ios-card);
+  border-radius: 24px;
+  padding: 8px 16px;
+  font-size: 17px;
+}
+
 .send-btn {
-  min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 999px;
-  background: var(--tint); color: #FFFFFF; font-weight: 600; font-size: 14px;
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 48px;
+  min-width: 84px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--tint);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
+
+.send-btn:hover { background: var(--tint-hover); }
 
 /* Profile Details */
-.kv-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
-.kv-list li { padding-bottom: 9px; border-bottom: 0.5px solid var(--ios-sep); font-size: 14px; }
-.kv-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-.kv-key { display: block; font-size: 11.5px; font-weight: 600; color: var(--secondary); margin-bottom: 2px; }
+.kv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kv-list li {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ios-sep);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.kv-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.kv-key {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
 
 /* Frosted iOS Tab Bar + Home Indicator */
 .ios-tabs {
-  height: 78px; padding: 6px 10px 18px;
-  background: rgba(249, 249, 251, 0.9);
-  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-top: 0.5px solid var(--ios-sep);
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0; position: relative;
+  height: 80px;
+  padding: 8px 16px 20px;
+  background: rgba(249, 249, 251, 0.94);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--ios-sep);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+  position: relative;
 }
+
 .ios-tabs::after {
-  content: ""; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-  width: 132px; height: 4.5px; border-radius: 999px; background: rgba(28, 28, 30, 0.24);
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 132px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(28, 28, 30, 0.24);
 }
+
 .tab-btn {
-  min-height: 48px; border: 0; background: transparent; color: #63636A;
-  font-size: 11px; font-weight: 500; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 3px; border-radius: 8px; position: relative;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 8px;
+  position: relative;
 }
-.tab-btn[aria-current="page"] { color: var(--tint); font-weight: 600; }
+
+.tab-btn[aria-current="page"] {
+  color: var(--tint);
+  font-weight: 600;
+}
+
 .tab-badge {
-  position: absolute; top: 1px; right: calc(50% - 22px); min-width: 17px; height: 17px;
-  padding: 0 5px; border-radius: 999px; background: #FF3B30; color: #FFFFFF;
-  font-size: 10.5px; font-weight: 700; display: grid; place-items: center;
+  position: absolute;
+  top: 0;
+  right: calc(50% - 24px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #C41E1E;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
 }
 
 /* iOS Action Sheet */
 .sheet-mask {
-  position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4);
-  display: flex; align-items: flex-end; padding: 12px; z-index: 30;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  z-index: 30;
 }
+
 .ios-sheet {
-  width: 100%; background: var(--ios-card); border-radius: 18px; padding: 16px;
-  display: flex; flex-direction: column; gap: 9px; box-shadow: 0 -8px 28px rgba(0,0,0,0.18);
+  width: 100%;
+  background: var(--ios-card);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.18);
 }
-.ios-sheet h3 { margin: 0; font-size: 16.5px; font-weight: 600; letter-spacing: -0.3px; }
-.ios-sheet p { margin: 0; font-size: 13.5px; color: var(--secondary); }
+
+.ios-sheet h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ios-sheet p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--secondary);
+  line-height: 1.4;
+}
 </style>
 </head>
 <body>
@@ -418,17 +1348,17 @@ textarea { min-height: 76px; resize: vertical; }
       <div class="dynamic-island"></div>
       <div class="status-icons">
         <svg class="sf-icon" width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="1" y="8" width="2.4" height="3.2" rx="0.7"/><rect x="4.8" y="5.8" width="2.4" height="5.4" rx="0.7"/><rect x="8.6" y="3.4" width="2.4" height="7.8" rx="0.7"/><rect x="12.4" y="1" width="2.4" height="10.2" rx="0.7"/></svg>
-        <svg class="sf-icon" width="15" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a10.5 10.5 0 0 1 13 0"/><path d="M4.2 7a6.6 6.6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
-        <svg class="sf-icon" width="23" height="12" viewBox="0 0 23 12" fill="none"><rect x="1" y="1.5" width="18.5" height="9" rx="2.4" stroke="currentColor" stroke-width="1.2" opacity="0.45"/><rect x="2.8" y="3.2" width="14.9" height="5.6" rx="1.2" fill="currentColor"/><path d="M20.8 4.2v3.6a1.6 1.6 0 0 0 0-3.6Z" fill="currentColor" opacity="0.5"/></svg>
+        <svg class="sf-icon" width="15" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.5 4.2a10.5 10.5 0 0 1 13 0"/><path d="M4.2 7a6.6 6.6 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <svg class="sf-icon" width="23" height="12" viewBox="0 0 23 12" fill="none"><rect x="1" y="1.5" width="18.5" height="9" rx="2.4" stroke="currentColor" stroke-width="1.4" opacity="0.5"/><rect x="2.8" y="3.2" width="14.9" height="5.6" rx="1.2" fill="currentColor"/><path d="M20.8 4.2v3.6a1.6 1.6 0 0 0 0-3.6Z" fill="currentColor" opacity="0.5"/></svg>
       </div>
     </div>
 
     <header class="ios-navbar" id="navbar"></header>
     <main class="viewport" id="viewport" tabindex="-1"></main>
 
-    <nav class="ios-tabs" aria-label="Primary tabs">
+    <nav class="ios-tabs" id="tabbar" aria-label="Primary tabs">
       <button type="button" class="tab-btn" data-tab="explore" aria-current="page">
-        <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></svg>
+        <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></svg>
         <span>Explore</span>
       </button>
       <button type="button" class="tab-btn" data-tab="requests">
@@ -447,43 +1377,50 @@ textarea { min-height: 76px; resize: vertical; }
       <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="safety-title">
         <h3 id="safety-title">Cancel session or block student</h3>
         <p>You can cancel this study session or block and report this student. Blocked students are immediately hidden from your search results.</p>
-        <button type="button" class="btn btn-warning" id="act-cancel-req">Cancel session and return to Explore</button>
+        <button type="button" class="btn btn-secondary" id="act-cancel-req">Cancel session and return to Explore</button>
         <button type="button" class="btn btn-danger" id="act-block-peer">Block and report student</button>
-        <button type="button" class="btn btn-secondary" id="act-close-safety">Keep chat open</button>
-      </div>
-    </div>
-
-    <div class="sheet-mask" id="verify-sheet" hidden>
-      <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="verify-title">
-        <h3 id="verify-title">Žan · Master of Social Informatics</h3>
-        <p>Student email verified (@student.uni-lj.si). Phone numbers and home addresses are never displayed, and shared PDF topic checklists remain private between matched peers.</p>
-        <p style="font-size:12px;">Independent student course prototype — not an official university website or service.</p>
-        <button type="button" class="btn btn-primary" id="act-close-verify">Done</button>
+        <button type="button" class="btn btn-primary" id="act-close-safety">Keep chat open</button>
       </div>
     </div>
   </div>
 
-  <div class="stage-footer">
-    <span>Study Buddy · Student Prototype (Group 6)</span>
-    <button type="button" class="text-link" id="hud-reset-btn">Reset session</button>
-  </div>
+  <footer class="stage-footer">
+    <div class="stage-top-line">
+      <span>Study Buddy · Student Prototype (Group 6)</span>
+      <button type="button" class="text-link" id="hud-reset-btn">Reset prototype</button>
+    </div>
+    <div class="stage-controls" aria-label="Prototype tester controls">
+      <span class="stage-group">
+        <span>Preview:</span>
+        <button type="button" class="text-link is-active" id="hud-preview-out">Signed out</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="text-link" id="hud-preview-in">Signed in</button>
+      </span>
+      <button type="button" class="text-link" id="hud-rain-btn">Trigger rain cancel</button>
+    </div>
+  </footer>
 </div>
 
 <script>
-/* SF Symbols-aligned vector glyph helper */
+/* Consistent 1.9-stroke SF Symbols style vector icons (no emojis) */
 const SFSymbol = {
-  books: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  seal: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.3 1.1 2.8 2.8 1.1-.3 3L22.8 12 21 14.4l.3 3-2.8 1.1-1.1 2.8-3-.3L12 22.8 9.6 21l-3 .3-1.1-2.8-2.8-1.1.3-3L1.2 12 3 9.6l-.3-3 2.8-1.1 1.1-2.8 3 .3L12 2zm-1.1 13.4l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg>',
-  back: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
-  chevronDown: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
-  chevronRight: '<svg class="sf-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>',
-  sliders: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="10" cy="18" r="2" fill="#FFFFFF"/></svg>',
-  clock: '<svg class="sf-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
-  pin: '<svg class="sf-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
-  alert: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>',
-  send: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
-  ellipsis: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="8.5" cy="12" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="15.5" cy="12" r="1.1" fill="currentColor"/></svg>',
-  bookmark: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
+  books: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  booksLg: '<svg class="sf-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  shieldCheck: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  back: '<svg class="sf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevronDown: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+  chevronRight: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>',
+  sliders: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="10" cy="18" r="2" fill="#FFFFFF"/></svg>',
+  clock: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  pin: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+  alert: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>',
+  send: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  ellipsis: '<svg class="sf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="8.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/></svg>',
+  bookmark: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  check: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  bolt: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  file: '<svg class="sf-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  cloudRain: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>'
 };
 
 const pad2 = (n) => String(n).padStart(2, "0");
@@ -510,10 +1447,55 @@ const TOMORROW_LBL = `Tomorrow (${shortDate(D_TOMORROW)})`;
 const DAY2_LBL = shortDate(D_DAY2);
 
 const makeSlot = (dateISO, dayLbl, start, end, place) => ({
-  date: dateISO, start, end,
-  startMins: toMins(start), endMins: toMins(end),
+  date: dateISO,
+  start,
+  end,
+  startMins: toMins(start),
+  endMins: toMins(end),
   label: `${dayLbl}, ${start}–${end} · ${place}`
 });
+
+function formatSlotShort(slotLabel) {
+  if (!slotLabel) return "";
+  if (slotLabel.startsWith("Tomorrow")) {
+    const timePart = slotLabel.split(", ")[1]?.split(" · ")[0] || "";
+    const startTime = timePart.split("–")[0] || "14:00";
+    return `tomorrow's ${startTime} slot`;
+  }
+  if (slotLabel.startsWith("Today")) {
+    const timePart = slotLabel.split(", ")[1]?.split(" · ")[0] || "";
+    const startTime = timePart.split("–")[0] || "today";
+    return `today's ${startTime} slot`;
+  }
+  return "your selected slot";
+}
+
+/* Distinct illustrated colour-coded vector student avatars */
+function avatarSVG(cfg, size = 48) {
+  const hairPaths = {
+    bob: `<path d="M12 24c0-9 5.5-14 12-14s12 5 12 14v5c0 1.5-1 2.5-2.5 2.5H14.5C13 31.5 12 30.5 12 29v-5z" fill="${cfg.hair}"/>`,
+    short: `<path d="M13.5 22c0-7.5 4.8-12 10.5-12s10.5 4.5 10.5 12c-1.5-2.8-4.5-4.5-10.5-4.5S15 19.2 13.5 22z" fill="${cfg.hair}"/>`,
+    curly: `<path d="M12 23c-1-3 1-6 3-7 1-3 4-5 9-5s8 2 9 5c2 1 4 4 3 7 0 2-1.5 3.5-3 3.5V22c0-4-3.5-6.5-9-6.5S15 18 15 22v4.5c-1.5 0-3-1.5-3-3.5z" fill="${cfg.hair}"/>`,
+    bun: `<circle cx="24" cy="9.5" r="4.5" fill="${cfg.hair}"/><path d="M13.5 23c0-7 4.5-11.5 10.5-11.5S34.5 16 34.5 23c-2-2.5-5-4-10.5-4s-8.5 1.5-10.5 4z" fill="${cfg.hair}"/>`,
+    part: `<path d="M13 23c0-7.5 4.8-12.5 11-12.5s11 5 11 12.5c-2.2-3.2-6-4.5-11.5-4.5-3.5 0-7.5 1.2-10.5 4.5z" fill="${cfg.hair}"/>`
+  };
+  const glassesSVG = cfg.glasses
+    ? `<rect x="17.2" y="21.2" width="5.2" height="4" rx="1.2" fill="none" stroke="#1C1C1E" stroke-width="1.3"/><rect x="25.6" y="21.2" width="5.2" height="4" rx="1.2" fill="none" stroke="#1C1C1E" stroke-width="1.3"/><line x1="22.4" y1="23" x2="25.6" y2="23" stroke="#1C1C1E" stroke-width="1.3"/>`
+    : `<circle cx="20.4" cy="23.2" r="1.2" fill="#1C1C1E"/><circle cx="27.6" cy="23.2" r="1.2" fill="#1C1C1E"/>`;
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+    <rect width="48" height="48" fill="${cfg.bg}"/>
+    <path d="M9 48c1.5-8.5 7.5-12.5 15-12.5S37.5 39.5 39 48H9z" fill="${cfg.shirt}"/>
+    <rect x="20.5" y="30" width="7" height="7" rx="3" fill="${cfg.skin}"/>
+    ${hairPaths[cfg.style] || hairPaths.short}
+    <circle cx="24" cy="23.5" r="8.6" fill="${cfg.skin}"/>
+    ${cfg.style === "bob" || cfg.style === "part" ? `<path d="M15.4 22c1.8-4 5.2-5.5 8.6-5.5s6.8 1.5 8.6 5.5c-2-1.8-5.2-2.6-8.6-2.6S17.4 20.2 15.4 22z" fill="${cfg.hair}"/>` : ""}
+    ${glassesSVG}
+    <path d="M21.2 27.6c1.5 1.3 4.1 1.3 5.6 0" fill="none" stroke="#7A4B3A" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>`;
+}
+
+const ZAN_AVATAR = { bg: "#DCEEFF", shirt: "#0F6FB8", skin: "#F3C9A8", hair: "#4A3525", style: "short", glasses: true };
 
 const MASTER_COURSES = [
   "Social Sciences Research Methods",
@@ -550,8 +1532,9 @@ const MASTER_PROGRAMMES = [
 const PEERS = [
   {
     id: 1, name: "Maja K.", initials: "MK",
+    avatar: { bg: "#E0F2FE", shirt: "#0F6FB8", skin: "#F5CEB0", hair: "#5B3A29", style: "bob", glasses: false },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "together", examNote: "Exam tomorrow",
+    goal: "together", examNote: "Exam tomorrow", instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Sampling designs, linear regression outputs & lecture PDFs",
     availability: `${TOMORROW_LBL}, 14:00–15:30`,
@@ -568,8 +1551,9 @@ const PEERS = [
   },
   {
     id: 2, name: "Tilen R.", initials: "TR",
+    avatar: { bg: "#E7F5EE", shirt: "#18794E", skin: "#EBBF9E", hair: "#2C221E", style: "short", glasses: true },
     programme: "Master of Social Informatics", year: "Year 1",
-    goal: "together", examNote: "1h check today",
+    goal: "together", examNote: "1h check today", instantConfirm: true,
     subject: "Analysis of Large Networks",
     topic: "1-hour pre-exam check on centrality metrics & Pajek outputs",
     availability: `${TODAY_LBL}, 16:00–17:00`,
@@ -585,8 +1569,9 @@ const PEERS = [
   },
   {
     id: 3, name: "Anže P.", initials: "AP",
+    avatar: { bg: "#FFF3E6", shirt: "#A85B00", skin: "#F2C7A6", hair: "#7A5438", style: "part", glasses: false },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "together", examNote: "Exam tomorrow",
+    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
     subject: "Statistical Programming",
     topic: "R vectorization, simulation loops & past exam scripts",
     availability: `${TOMORROW_LBL}, 13:30–15:00`,
@@ -602,8 +1587,9 @@ const PEERS = [
   },
   {
     id: 4, name: "Elena V.", initials: "EV",
+    avatar: { bg: "#EDE7FB", shirt: "#5E46B8", skin: "#F4CEB2", hair: "#3B2820", style: "bun", glasses: true },
     programme: "Master of European Studies", year: "Year 1",
-    goal: "together", examNote: "Written exam in 2d",
+    goal: "together", examNote: "Written exam in 2d", instantConfirm: true,
     subject: "Theories of European Integration",
     topic: "Neofunctionalism vs. liberal intergovernmentalism essay cases",
     availability: `${TOMORROW_LBL}, 15:00–16:30`,
@@ -619,8 +1605,9 @@ const PEERS = [
   },
   {
     id: 5, name: "Nejc B.", initials: "NB",
+    avatar: { bg: "#E0F4F6", shirt: "#0E7480", skin: "#E7B792", hair: "#2B221E", style: "curly", glasses: false },
     programme: "Sociology – Management of Human Resources, Knowledge and Organizations", year: "Year 1",
-    goal: "together", examNote: "Exam tomorrow",
+    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
     subject: "Social Sciences Research Methods",
     topic: "1-hour pre-exam check on factor analysis & survey validity",
     availability: `${TODAY_LBL}, 17:00–18:00`,
@@ -636,8 +1623,9 @@ const PEERS = [
   },
   {
     id: 6, name: "Sara M.", initials: "SM",
+    avatar: { bg: "#FDE8F3", shirt: "#A83874", skin: "#B87C56", hair: "#1F1A18", style: "curly", glasses: false },
     programme: "Journalism", year: "Year 1",
-    goal: "together", examNote: "Exam this week",
+    goal: "together", examNote: "Exam this week", instantConfirm: true,
     subject: "Foundations of Data Analytics",
     topic: "Exploratory data cleaning, tidyverse joins & summary tables",
     availability: `${TODAY_LBL}, 19:00–20:30`,
@@ -653,8 +1641,9 @@ const PEERS = [
   },
   {
     id: 7, name: "David H.", initials: "DH",
+    avatar: { bg: "#EEF2D9", shirt: "#5E6B1F", skin: "#F1C5A2", hair: "#8B5E3C", style: "short", glasses: false },
     programme: "Marketing Communication and Public Relations", year: "Year 1",
-    goal: "together", examNote: "Exam tomorrow",
+    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
     subject: "Microeconomics for Marketing and Public Relations",
     topic: "Price elasticity problems, market structures & consumer choice",
     availability: `${TOMORROW_LBL}, 13:00–14:30`,
@@ -670,8 +1659,9 @@ const PEERS = [
   },
   {
     id: 8, name: "Lara G.", initials: "LG",
+    avatar: { bg: "#FCE8E6", shirt: "#B43C3C", skin: "#F6D4B8", hair: "#9C6B3B", style: "bob", glasses: true },
     programme: "Joint Master's Degree Programme in Digital Linguistics", year: "Year 1 (Exchange)",
-    goal: "together", examNote: "Exam tomorrow",
+    goal: "together", examNote: "Exam tomorrow", instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Silent focus block on R data frames & custom functions",
     availability: `${TODAY_LBL}, 18:30–20:00`,
@@ -687,8 +1677,9 @@ const PEERS = [
   },
   {
     id: 9, name: "Petra N.", initials: "PN",
+    avatar: { bg: "#E0F2FE", shirt: "#0B5894", skin: "#E9BA96", hair: "#4A2F24", style: "bun", glasses: false },
     programme: "Defence and Security Studies", year: "Year 1",
-    goal: "together", examNote: "Colloquium in 2d",
+    goal: "together", examNote: "Colloquium in 2d", instantConfirm: false,
     subject: "Terrorism and Counter-Terrorism",
     topic: "Radicalization frameworks, EU counter-terrorism strategy & cases",
     availability: `${DAY2_LBL}, 11:00–12:30`,
@@ -704,8 +1695,9 @@ const PEERS = [
   },
   {
     id: 10, name: "Nina V.", initials: "NV",
+    avatar: { bg: "#E7F5EE", shirt: "#18794E", skin: "#F3CCB0", hair: "#6E4730", style: "bob", glasses: true },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter",
+    goal: "offer", examNote: "Passed last winter", instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Explaining regression outputs, sampling & hypothesis tests",
     availability: `${TOMORROW_LBL}, 15:00–16:15`,
@@ -721,8 +1713,9 @@ const PEERS = [
   },
   {
     id: 11, name: "Gregor M.", initials: "GM",
+    avatar: { bg: "#FFF3E6", shirt: "#A85B00", skin: "#E5B48F", hair: "#2B211B", style: "part", glasses: true },
     programme: "Master of Social Informatics", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter",
+    goal: "offer", examNote: "Passed last winter", instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Debugging R functions, apply() families & Monte Carlo tasks",
     availability: `${TOMORROW_LBL}, 14:00–15:15`,
@@ -738,8 +1731,9 @@ const PEERS = [
   },
   {
     id: 12, name: "Luka K.", initials: "LK",
+    avatar: { bg: "#EDE7FB", shirt: "#5E46B8", skin: "#F1C6A5", hair: "#593E2B", style: "short", glasses: false },
     programme: "Master of International Relations", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter",
+    goal: "offer", examNote: "Passed last winter", instantConfirm: true,
     subject: "Global Governance",
     topic: "Multilateral regime complexes, UN reform & exam essay structure",
     availability: `${TODAY_LBL}, 18:00–19:15`,
@@ -755,8 +1749,9 @@ const PEERS = [
   },
   {
     id: 13, name: "Matej S.", initials: "MS",
+    avatar: { bg: "#E0F4F6", shirt: "#0E7480", skin: "#E7B996", hair: "#3A2B22", style: "curly", glasses: false },
     programme: "Sociology", year: "Year 2",
-    goal: "offer", examNote: "Passed last winter",
+    goal: "offer", examNote: "Passed last winter", instantConfirm: false,
     subject: "Economic Sociology",
     topic: "Embeddedness, Polanyi & institutional political economy readings",
     availability: `${TOMORROW_LBL}, 12:00–13:15`,
@@ -771,8 +1766,9 @@ const PEERS = [
   },
   {
     id: 14, name: "Marco B.", initials: "MB",
+    avatar: { bg: "#FCE8E6", shirt: "#B43C3C", skin: "#E5B38D", hair: "#1F1916", style: "short", glasses: false },
     programme: "Defence and Security Studies", year: "Year 1 (Exchange)",
-    goal: "ask", examNote: "Exam in 2 days",
+    goal: "ask", examNote: "Exam in 2 days", instantConfirm: false,
     subject: "Analysis of Contemporary Conflicts",
     topic: "Conflict escalation models, asymmetric warfare & regional cases",
     availability: `${TOMORROW_LBL}, 14:30–16:00`,
@@ -788,8 +1784,9 @@ const PEERS = [
   },
   {
     id: 15, name: "Klara Z.", initials: "KZ",
+    avatar: { bg: "#FDE8F3", shirt: "#A83874", skin: "#F5D0B5", hair: "#875938", style: "bob", glasses: false },
     programme: "Media and Communication Studies", year: "Year 1",
-    goal: "ask", examNote: "Exam this week",
+    goal: "ask", examNote: "Exam this week", instantConfirm: false,
     subject: "Ethnography of Digital Media",
     topic: "Need help structuring digital fieldwork & coding observation notes",
     availability: `${TOMORROW_LBL}, 12:30–14:00`,
@@ -804,8 +1801,9 @@ const PEERS = [
   },
   {
     id: 16, name: "Jan P.", initials: "JP",
+    avatar: { bg: "#EEF2D9", shirt: "#5E6B1F", skin: "#EEC19E", hair: "#473326", style: "part", glasses: true },
     programme: "Journalism", year: "Year 1",
-    goal: "ask", examNote: "Practical exam",
+    goal: "ask", examNote: "Practical exam", instantConfirm: false,
     subject: "Data Journalism",
     topic: "Scraping public procurement tables & cleaning messy CSVs",
     availability: `${TODAY_LBL}, 17:30–18:45`,
@@ -822,35 +1820,122 @@ const PEERS = [
 
 const GOALS = {
   together: {
-    label: "Study together", target: "together",
+    label: "Study together",
+    target: "together",
     hint: "Co-study as equals for an upcoming exam or colloquium."
   },
   ask: {
-    label: "Ask for help", target: "offer",
+    label: "Ask for help",
+    target: "offer",
     hint: "Match with peers who already passed the exam and opted in."
   },
   offer: {
-    label: "Offer help", target: "ask",
+    label: "Offer help",
+    target: "ask",
     hint: "Optional: explain topics to classmates looking for support."
   }
 };
 
 const defaultFilters = () => ({
   subject: "",
-  programme: "", freeDate: "", freeTime: "",
-  language: "", style: "", level: "", format: ""
+  programme: "",
+  freeDate: "",
+  freeTime: "",
+  language: "",
+  style: "",
+  level: "",
+  format: ""
+});
+
+const defaultProfile = () => ({
+  name: "Žan K.",
+  email: "zan.k@student.uni-lj.si",
+  programme: "Master of Social Informatics",
+  year: "Year 2",
+  courses: ["Social Sciences Research Methods", "Statistical Programming"],
+  freeSlots: [
+    `${TOMORROW_LBL}, 14:00–15:30 · Social Sciences Library`,
+    `${TOMORROW_LBL}, 17:30–19:00 · Online study room`
+  ],
+  canHelpWith: ["Analysis of Large Networks"]
 });
 
 const state = {
-  tab: "explore", subview: null, goal: "together",
+  auth: "signed_out", // "signed_out" | "profile_setup" | "signed_in"
+  signupEmail: "",
+  signupError: null, // { what, why, actionLabel, actionType }
+  profileError: null,
+  newSlotDraft: { date: TOMORROW_ISO, start: "16:00", end: "17:30", place: "Social Sciences Library" },
+  user: defaultProfile(),
+  tab: "explore",
+  subview: null, // null | "profile" | "compose" | "reschedule" | "chat" | "completed" | "my-profile"
+  backReturnTab: "explore",
+  goal: "together",
   moreFiltersOpen: false,
   classmatesListOpen: true,
-  expandedPeers: new Set([1]), // First card expanded by default as visual affordance; others compact & expandable
-  filters: defaultFilters(), peerId: null, reqId: null,
-  slot: "", topic: "", note: "", sharePdf: true, errorMsg: "", toast: null,
-  requests: [], blocked: new Set(), savedPeers: new Set(),
-  lastRoute: "explore:"
+  expandedPeers: new Set([1]),
+  filters: defaultFilters(),
+  peerId: null,
+  reqId: null,
+  slot: "",
+  topic: "",
+  note: "",
+  bookNow: false,
+  attachedPdf: null, // { name, size } | null
+  composeError: null, // { what, why, actionLabel, actionType }
+  toast: null,
+  requests: [],
+  blocked: new Set(),
+  savedPeers: new Set(),
+  fromExplore: false,
+  lastRoute: ""
 };
+
+const pendingTimers = new Map();
+let countdownInterval = null;
+
+function clearAllTimers() {
+  pendingTimers.forEach((t) => clearTimeout(t));
+  pendingTimers.clear();
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+}
+
+function ensureCountdownTicker() {
+  const hasWaiting = state.requests.some((r) => r.status === "Pending" && !state.blocked.has(r.peer.id));
+  if (hasWaiting && !countdownInterval) {
+    countdownInterval = setInterval(() => {
+      if (state.auth === "signed_in" && state.tab === "requests" && !state.subview) {
+        updateWaitingCountdowns();
+      }
+    }, 1000);
+  } else if (!hasWaiting && countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+}
+
+function formatRemaining(expiresAt) {
+  const secs = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+  const mins = Math.floor(secs / 60);
+  const rem = secs % 60;
+  return { mins, text: `${pad2(mins)}:${pad2(rem)}` };
+}
+
+function updateWaitingCountdowns() {
+  document.querySelectorAll("[data-countdown-id]").forEach((el) => {
+    const id = Number(el.dataset.countdownId);
+    const req = state.requests.find((r) => r.id === id);
+    if (!req || !req.expiresAt) return;
+    const { mins, text } = formatRemaining(req.expiresAt);
+    const timerSpan = el.querySelector(".mono-timer");
+    const minsSpan = el.querySelector("[data-mins-left]");
+    if (timerSpan) timerSpan.textContent = text;
+    if (minsSpan) minsSpan.textContent = String(mins);
+  });
+}
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -866,9 +1951,11 @@ function slotMatchesDateTime(peer, freeDate, freeTime) {
 }
 
 function matchingPeers() {
-  const target = GOALS[state.goal].target, f = state.filters;
+  const target = GOALS[state.goal].target;
+  const f = state.filters;
   return PEERS.filter((p) =>
-    !state.blocked.has(p.id) && p.goal === target &&
+    !state.blocked.has(p.id) &&
+    p.goal === target &&
     (!f.subject || p.subject === f.subject) &&
     (!f.programme || p.programme === f.programme) &&
     slotMatchesDateTime(p, f.freeDate, f.freeTime) &&
@@ -892,32 +1979,85 @@ function hasNonDefaultFilters() {
   return Object.values(state.filters).some(Boolean);
 }
 
+function scheduleAutoReply(reqId) {
+  if (pendingTimers.has(reqId)) clearTimeout(pendingTimers.get(reqId));
+  const timer = setTimeout(() => {
+    pendingTimers.delete(reqId);
+    const r = state.requests.find((x) => x.id === reqId);
+    if (!r || r.status !== "Pending" || state.blocked.has(r.peer.id)) return;
+    r.status = "Accepted";
+    r.unread = true;
+    r.chat.push({
+      mine: false,
+      who: r.peer.name,
+      text: r.chat.length
+        ? `Updated slot (${r.slot}) works for me. Ready to confirm whenever you are.`
+        : `Hi Žan, ${r.slot} works well for me. Want to meet by the 2nd-floor reading room desks and start by quizzing the hardest topics?`
+    });
+    if (!(state.subview === "chat" && state.reqId === r.id)) {
+      state.toast = {
+        text: `${r.peer.name} accepted your request — message ready.`,
+        actionLabel: "Open chat",
+        actionFn: () => {
+          state.reqId = r.id;
+          state.tab = "messages";
+          state.subview = "chat";
+          r.unread = false;
+        }
+      };
+    }
+    ensureCountdownTicker();
+    render();
+  }, 3500);
+  pendingTimers.set(reqId, timer);
+}
+
 function openComposeForPeer(peer) {
   const existing = activeReqForPeer(peer.id);
   if (existing) {
     state.reqId = existing.id;
     state.subview = null;
     state.tab = "requests";
-    state.toast = { text: "Showing your active request with " + peer.name + ".", undoFn: null };
+    state.toast = { text: `Showing your active request with ${peer.name}.` };
     render();
     return;
   }
   state.peerId = peer.id;
   state.slot = "";
   state.topic = peer.topic;
-  state.sharePdf = true;
-  state.errorMsg = "";
-  state.note = "Hi " + peer.name.split(" ")[0] + ", want to go through the lecture PDFs and quiz each other on missing parts before the exam?";
+  state.attachedPdf = null;
+  state.bookNow = false;
+  state.composeError = null;
+  state.note = `Hi ${peer.name.split(" ")[0]}, want to go through the lecture PDFs and quiz each other on missing parts before the exam?`;
   state.subview = "compose";
   render();
 }
 
+function updateStageFooterPreview() {
+  const outBtn = $("hud-preview-out");
+  const inBtn = $("hud-preview-in");
+  if (!outBtn || !inBtn) return;
+  outBtn.classList.toggle("is-active", state.auth !== "signed_in");
+  inBtn.classList.toggle("is-active", state.auth === "signed_in");
+}
+
 function updateTabs() {
+  const tabbar = $("tabbar");
+  const showTabs = state.auth === "signed_in";
+  tabbar.hidden = !showTabs;
+  if (!showTabs) return;
+
   const reqCount = state.requests.filter((r) => r.status !== "Cancelled" && !state.blocked.has(r.peer.id)).length;
-  const chatCount = state.requests.filter((r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)).length;
-  const bReq = $("badge-requests"), bMsg = $("badge-messages");
-  bReq.hidden = reqCount === 0; bReq.textContent = String(reqCount);
-  bMsg.hidden = chatCount === 0; bMsg.textContent = String(chatCount);
+  const chatCount = state.requests.filter(
+    (r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
+  ).length;
+  const bReq = $("badge-requests");
+  const bMsg = $("badge-messages");
+  bReq.hidden = reqCount === 0;
+  bReq.textContent = String(reqCount);
+  bMsg.hidden = chatCount === 0;
+  bMsg.textContent = String(chatCount);
+
   document.querySelectorAll(".tab-btn").forEach((b) => {
     if (b.dataset.tab === state.tab) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -926,74 +2066,419 @@ function updateTabs() {
 
 function renderNavbar() {
   const nav = $("navbar");
-  if (!state.subview && state.tab === "explore") {
+  if (state.auth === "signed_out") {
+    nav.innerHTML = `<div class="app-brand">
+      <span class="brand-glyph">${SFSymbol.books}</span>
+      <span>Study Buddy</span>
+    </div>
+    <div class="nav-side right"></div>`;
+    return;
+  }
+
+  if (state.auth === "profile_setup") {
+    nav.innerHTML = `<div class="nav-side">
+      <button type="button" class="ios-back" id="setup-back-btn">${SFSymbol.back}<span>Sign up</span></button>
+    </div>
+    <div class="nav-title">Profile Setup</div>
+    <div class="nav-side right"></div>`;
+    $("setup-back-btn").onclick = () => {
+      state.profileError = null;
+      state.auth = "signed_out";
+      render();
+    };
+    return;
+  }
+
+  if (!state.subview) {
+    const firstName = esc(state.user.name.split(" ")[0]);
     nav.innerHTML = `<div class="app-brand">
         <span class="brand-glyph">${SFSymbol.books}</span>
         <span>Study Buddy</span>
       </div>
-      <button type="button" class="account-chip" id="open-verify-btn" aria-label="Verified student account">
-        ${SFSymbol.seal}
-        <span>Žan</span>
+      <button type="button" class="account-chip" id="open-my-profile-btn" aria-label="Open your profile">
+        ${SFSymbol.shieldCheck}
+        <span>${firstName}</span>
       </button>`;
-    $("open-verify-btn").onclick = () => { $("verify-sheet").hidden = false; };
+    $("open-my-profile-btn").onclick = () => {
+      state.backReturnTab = state.tab;
+      state.profileError = null;
+      state.subview = "my-profile";
+      render();
+    };
     return;
   }
-  if (!state.subview) {
-    nav.innerHTML = `<div class="nav-side"></div><div class="nav-title">${state.tab === "requests" ? "Requests" : "Messages"}</div><div class="nav-side right"></div>`;
-    return;
-  }
-  let back = "Explore", title = "Student Profile", right = "";
-  if (state.subview === "compose") { back = state.fromExplore ? "Explore" : "Profile"; title = "New Request"; }
-  else if (state.subview === "reschedule") { back = "Requests"; title = "Reschedule"; }
-  else if (state.subview === "chat") {
-    const req = state.requests.find((r) => r.id === state.reqId);
-    back = "Messages"; title = req ? req.peer.name : "Chat";
-    right = `<button type="button" class="ios-nav-btn danger" id="open-safety-btn" aria-label="Session options">${SFSymbol.ellipsis}</button>`;
-  } else if (state.subview === "completed") { back = "Chat"; title = "Summary"; }
 
-  nav.innerHTML = `<div class="nav-side"><button type="button" class="ios-back" id="back-btn">
-    ${SFSymbol.back}<span>${esc(back)}</span></button></div><div class="nav-title">${esc(title)}</div><div class="nav-side right">${right}</div>`;
+  let back = "Explore";
+  let title = "Student Profile";
+  let right = "";
+
+  if (state.subview === "my-profile") {
+    back = state.backReturnTab === "requests" ? "Requests" : state.backReturnTab === "messages" ? "Messages" : "Explore";
+    title = "My Profile";
+  } else if (state.subview === "compose") {
+    back = state.fromExplore ? "Explore" : "Profile";
+    title = "New Request";
+  } else if (state.subview === "reschedule") {
+    back = "Requests";
+    title = "Reschedule";
+  } else if (state.subview === "chat") {
+    const req = state.requests.find((r) => r.id === state.reqId);
+    back = "Messages";
+    title = req ? req.peer.name : "Chat";
+    right = `<button type="button" class="ios-nav-btn right-icon danger" id="open-safety-btn" aria-label="Session safety options">${SFSymbol.ellipsis}</button>`;
+  } else if (state.subview === "completed") {
+    back = "Chat";
+    title = "Summary";
+  }
+
+  nav.innerHTML = `<div class="nav-side">
+      <button type="button" class="ios-back" id="back-btn">${SFSymbol.back}<span>${esc(back)}</span></button>
+    </div>
+    <div class="nav-title">${esc(title)}</div>
+    <div class="nav-side right">${right}</div>`;
+
   $("back-btn").onclick = () => {
-    state.errorMsg = "";
-    if (state.subview === "compose") {
+    state.composeError = null;
+    state.profileError = null;
+    if (state.subview === "my-profile") {
+      state.subview = null;
+      state.tab = state.backReturnTab || "explore";
+    } else if (state.subview === "compose") {
       if (state.fromExplore) { state.subview = null; state.tab = "explore"; }
       else { state.subview = "profile"; }
+    } else if (state.subview === "profile") {
+      state.subview = null;
+      state.tab = "explore";
+    } else if (state.subview === "reschedule") {
+      state.subview = null;
+      state.tab = "requests";
+    } else if (state.subview === "chat") {
+      state.subview = null;
+      state.tab = "messages";
+    } else if (state.subview === "completed") {
+      state.subview = "chat";
+      state.tab = "messages";
     }
-    else if (state.subview === "profile") { state.subview = null; state.tab = "explore"; }
-    else if (state.subview === "reschedule") { state.subview = null; state.tab = "requests"; }
-    else if (state.subview === "chat") { state.subview = null; state.tab = "messages"; }
-    else if (state.subview === "completed") { state.subview = "chat"; state.tab = "messages"; }
     render();
   };
-  if ($("open-safety-btn")) $("open-safety-btn").onclick = () => { $("safety-sheet").hidden = false; };
+
+  if ($("open-safety-btn")) {
+    $("open-safety-btn").onclick = () => { $("safety-sheet").hidden = false; };
+  }
 }
 
-const toastHTML = () => !state.toast ? "" : `<div class="toast-bar" role="status"><span>${esc(state.toast.text)}</span>${state.toast.undoFn ? `<button type="button" class="toast-undo" id="toast-undo-btn">Undo</button>` : ""}</div>`;
+function toastHTML() {
+  if (!state.toast) return "";
+  return `<div class="toast-bar" role="status">
+    <span>${esc(state.toast.text)}</span>
+    ${state.toast.actionLabel ? `<button type="button" class="toast-action" id="toast-action-btn">${esc(state.toast.actionLabel)}</button>` : ""}
+  </div>`;
+}
+
+function errorBoxHTML(err, btnId) {
+  if (!err) return "";
+  return `<div class="error-box" role="alert">
+    <div class="error-head">${SFSymbol.alert}<span>${esc(err.what)}</span></div>
+    <p class="error-why">${esc(err.why)}</p>
+    <button type="button" class="btn btn-secondary" id="${esc(btnId)}">${esc(err.actionLabel)}</button>
+  </div>`;
+}
 
 function render() {
-  const matches = matchingPeers();
-  updateTabs(); renderNavbar();
+  updateStageFooterPreview();
+  updateTabs();
+  renderNavbar();
+  ensureCountdownTicker();
+
   const vp = $("viewport");
   const prevScroll = vp.scrollTop;
-  const currentRoute = `${state.tab}:${state.subview || ""}:${state.peerId || ""}`;
+  const currentRoute = `${state.auth}:${state.tab}:${state.subview || ""}:${state.peerId || ""}:${state.reqId || ""}`;
   const routeChanged = currentRoute !== state.lastRoute;
   state.lastRoute = currentRoute;
 
-  if (state.subview === "profile") renderProfile(vp);
+  const isChat = state.auth === "signed_in" && state.subview === "chat";
+  vp.classList.toggle("chat-mode", isChat);
+
+  if (state.auth === "signed_out") renderWelcome(vp);
+  else if (state.auth === "profile_setup") renderProfileForm(vp, true);
+  else if (state.subview === "my-profile") renderProfileForm(vp, false);
+  else if (state.subview === "profile") renderProfile(vp);
   else if (state.subview === "compose") renderCompose(vp, false);
   else if (state.subview === "reschedule") renderCompose(vp, true);
   else if (state.subview === "chat") renderChat(vp);
   else if (state.subview === "completed") renderCompleted(vp);
-  else if (state.tab === "explore") renderExplore(vp, matches);
+  else if (state.tab === "explore") renderExplore(vp, matchingPeers());
   else if (state.tab === "requests") renderRequests(vp);
   else if (state.tab === "messages") renderMessages(vp);
 
-  const undoBtn = $("toast-undo-btn");
-  if (undoBtn && state.toast && state.toast.undoFn) {
-    const fn = state.toast.undoFn;
-    undoBtn.onclick = () => { state.toast = null; fn(); render(); };
+  const toastBtn = $("toast-action-btn");
+  if (toastBtn && state.toast && state.toast.actionFn) {
+    const fn = state.toast.actionFn;
+    toastBtn.onclick = () => {
+      state.toast = null;
+      fn();
+      render();
+    };
   }
-  vp.scrollTop = routeChanged ? 0 : prevScroll;
+
+  if (!isChat) {
+    vp.scrollTop = routeChanged ? 0 : prevScroll;
+  }
+}
+
+function renderWelcome(vp) {
+  vp.innerHTML = `${toastHTML()}
+    <section class="welcome-hero">
+      <div class="hero-badge" aria-hidden="true">${SFSymbol.booksLg}</div>
+      <h1 class="large-title">Study Buddy</h1>
+      <p class="body-text">Find verified Master's classmates in Ljubljana for focused, low-ego exam prep and 1-hour study sessions.</p>
+    </section>
+
+    ${errorBoxHTML(state.signupError, "signup-recover-btn")}
+
+    <section class="card" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="field">
+        <label for="inp-signup-email">Student email</label>
+        <input type="email" id="inp-signup-email" value="${esc(state.signupEmail)}" placeholder="name@student.uni-lj.si" autocomplete="email">
+        <span class="secondary-text">Requires a valid @student.uni-lj.si address.</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-signup-continue">Verify student email</button>
+    </section>
+
+    <section class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="trust-row">${SFSymbol.shieldCheck}<span>Only verified university students can browse or request sessions.</span></div>
+      <div class="trust-row">${SFSymbol.clock}<span>1-hour reply window so you never lose prep time before an exam.</span></div>
+      <div class="trust-row">${SFSymbol.pin}<span>Meet in public campus libraries, cafes, or online study rooms.</span></div>
+    </section>
+
+    <p class="secondary-text" style="text-align:center;">Independent student prototype — no phone numbers, star ratings, or built-in video calls.</p>`;
+
+  const emailInp = $("inp-signup-email");
+  emailInp.oninput = (e) => {
+    state.signupEmail = e.target.value;
+    if (state.signupError) {
+      state.signupError = null;
+    }
+  };
+
+  if ($("signup-recover-btn")) {
+    $("signup-recover-btn").onclick = () => {
+      state.signupEmail = "zan.k@student.uni-lj.si";
+      state.signupError = null;
+      render();
+    };
+  }
+
+  $("btn-signup-continue").onclick = () => {
+    const email = emailInp.value.trim().toLowerCase();
+    state.signupEmail = email;
+    if (!email || !/^[^\s@]+@student\.uni-lj\.si$/.test(email)) {
+      state.signupError = {
+        what: "Cannot verify that email address.",
+        why: "Study Buddy is restricted to @student.uni-lj.si student addresses so classmates know every match is an active student.",
+        actionLabel: "Use Žan's @student.uni-lj.si email"
+      };
+      render();
+      return;
+    }
+    state.signupError = null;
+    state.user.email = email;
+    state.auth = "profile_setup";
+    render();
+  };
+}
+
+function renderProfileForm(vp, isSetup) {
+  const u = state.user;
+  const draft = state.newSlotDraft;
+
+  vp.innerHTML = `${toastHTML()}
+    <div class="page-header">
+      <h1 class="large-title">${isSetup ? "Set up your profile" : "Žan's profile"}</h1>
+      <p class="secondary-text">${isSetup ? "Pick your Master's courses, add free study times, and choose topics you can help with." : "Update your courses, free study times, or topics you can help classmates with."}</p>
+    </div>
+
+    ${errorBoxHTML(state.profileError, "profile-recover-btn")}
+
+    <section class="card" style="display:flex;align-items:center;gap:16px;">
+      <div class="avatar-wrap lg">${avatarSVG(ZAN_AVATAR, 56)}</div>
+      <div style="min-width:0;flex:1;">
+        <h2 class="card-title">${esc(u.name)}</h2>
+        <div class="secondary-text">${esc(u.programme)} · ${esc(u.year)}</div>
+        <div style="margin-top:8px;">
+          <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>${esc(u.email)}</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <span class="subhead">Your Master's courses</span>
+      <div class="chip-grid" role="group" aria-label="Select your Master's courses">
+        ${MASTER_COURSES.slice(0, 8).map((c) => {
+          const active = u.courses.includes(c);
+          return `<button type="button" class="choice-chip" data-toggle-course="${esc(c)}" aria-pressed="${active}">
+            ${active ? SFSymbol.check : ""}<span>${esc(c)}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <span class="subhead">Your free study times</span>
+      ${u.freeSlots.length ? `<div class="free-slot-list">
+        ${u.freeSlots.map((slot, i) => `<div class="free-slot-item">
+          <span>${esc(slot)}</span>
+          <button type="button" class="icon-remove-btn" data-remove-free-slot="${i}" aria-label="Remove slot ${esc(slot)}">Remove</button>
+        </div>`).join("")}
+      </div>` : `<p class="secondary-text">No free study times added yet.</p>`}
+
+      <div class="filter-grid" style="margin-top:8px;">
+        <div class="field full">
+          <label for="slot-add-date">Add date</label>
+          <input type="date" id="slot-add-date" min="${TODAY_ISO}" value="${esc(draft.date)}">
+        </div>
+        <div class="field">
+          <label for="slot-add-start">From</label>
+          <input type="time" id="slot-add-start" value="${esc(draft.start)}">
+        </div>
+        <div class="field">
+          <label for="slot-add-end">Until</label>
+          <input type="time" id="slot-add-end" value="${esc(draft.end)}">
+        </div>
+        <div class="field full">
+          <label for="slot-add-place">Preferred spot</label>
+          <select id="slot-add-place">
+            <option value="Social Sciences Library">Social Sciences Library</option>
+            <option value="Campus Cafe tables">Campus Cafe tables</option>
+            <option value="Online study room">Online study room</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-add-free-slot">Add free time slot</button>
+    </section>
+
+    <section class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <span class="subhead">Topics you can help classmates with (optional)</span>
+      <p class="secondary-text">Toggle any courses you already feel confident explaining.</p>
+      <div class="chip-grid" role="group" aria-label="Courses you can help with">
+        ${MASTER_COURSES.slice(0, 6).map((c) => {
+          const active = u.canHelpWith.includes(c);
+          return `<button type="button" class="choice-chip" data-toggle-help="${esc(c)}" aria-pressed="${active}">
+            ${active ? SFSymbol.check : ""}<span>${esc(c)}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <div class="btn-stack">
+      <button type="button" class="btn btn-primary" id="btn-save-profile">${isSetup ? "Save profile & find classmates" : "Save profile changes"}</button>
+      ${!isSetup ? `<button type="button" class="btn btn-danger" id="btn-signout">Sign out</button>` : ""}
+    </div>`;
+
+  const placeSel = $("slot-add-place");
+  placeSel.value = draft.place;
+
+  const syncDraft = () => {
+    draft.date = $("slot-add-date").value;
+    draft.start = $("slot-add-start").value;
+    draft.end = $("slot-add-end").value;
+    draft.place = $("slot-add-place").value;
+  };
+
+  document.querySelectorAll("[data-toggle-course]").forEach((b) => {
+    b.onclick = () => {
+      const course = b.dataset.toggleCourse;
+      if (u.courses.includes(course)) u.courses = u.courses.filter((c) => c !== course);
+      else u.courses.push(course);
+      state.profileError = null;
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-toggle-help]").forEach((b) => {
+    b.onclick = () => {
+      const course = b.dataset.toggleHelp;
+      if (u.canHelpWith.includes(course)) u.canHelpWith = u.canHelpWith.filter((c) => c !== course);
+      else u.canHelpWith.push(course);
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-remove-free-slot]").forEach((b) => {
+    b.onclick = () => {
+      const idx = Number(b.dataset.removeFreeSlot);
+      u.freeSlots.splice(idx, 1);
+      render();
+    };
+  });
+
+  $("btn-add-free-slot").onclick = () => {
+    syncDraft();
+    if (!draft.date || !draft.start || !draft.end || toMins(draft.end) <= toMins(draft.start)) {
+      state.profileError = {
+        what: "Could not add that time slot.",
+        why: "A free study slot needs a valid date and an end time later than the start time.",
+        actionLabel: "Use tomorrow 16:00–17:30",
+        actionType: "fix-slot"
+      };
+      render();
+      return;
+    }
+    const dayLbl = draft.date === TODAY_ISO ? TODAY_LBL : draft.date === TOMORROW_ISO ? TOMORROW_LBL : draft.date;
+    const label = `${dayLbl}, ${draft.start}–${draft.end} · ${draft.place}`;
+    if (!u.freeSlots.includes(label)) u.freeSlots.push(label);
+    state.profileError = null;
+    render();
+  };
+
+  if ($("profile-recover-btn")) {
+    $("profile-recover-btn").onclick = () => {
+      if (state.profileError?.actionType === "fix-slot") {
+        state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", place: "Social Sciences Library" };
+      } else {
+        if (!u.courses.includes("Social Sciences Research Methods")) {
+          u.courses.push("Social Sciences Research Methods");
+        }
+      }
+      state.profileError = null;
+      render();
+    };
+  }
+
+  $("btn-save-profile").onclick = () => {
+    if (!u.courses.length) {
+      state.profileError = {
+        what: "No Master's course selected.",
+        why: "Selecting at least one course helps Study Buddy prioritize classmates studying for the same exams.",
+        actionLabel: "Select Research Methods",
+        actionType: "fix-course"
+      };
+      render();
+      return;
+    }
+    state.profileError = null;
+    if (isSetup) {
+      state.auth = "signed_in";
+      state.tab = "explore";
+      state.subview = null;
+      state.toast = { text: "Signed in as Žan. Browse matching classmates below." };
+    } else {
+      state.subview = null;
+      state.tab = state.backReturnTab || "explore";
+      state.toast = { text: "Profile updated." };
+    }
+    render();
+  };
+
+  if ($("btn-signout")) {
+    $("btn-signout").onclick = () => {
+      clearAllTimers();
+      state.auth = "signed_out";
+      state.subview = null;
+      state.toast = { text: "Signed out of Study Buddy." };
+      render();
+    };
+  }
 }
 
 function renderExplore(vp, matches) {
@@ -1001,6 +2486,8 @@ function renderExplore(vp, matches) {
   const allExpanded = matches.length > 0 && matches.every((p) => state.expandedPeers.has(p.id));
 
   vp.innerHTML = `${toastHTML()}
+    <h1 class="large-title">Explore</h1>
+
     <section class="card" aria-label="Study mode">
       <div class="segmented" role="group" aria-label="Study goal">
         ${Object.entries(GOALS).map(([k, g]) => `<button type="button" class="seg-btn" data-goal="${k}" aria-pressed="${state.goal === k}">${esc(g.label)}</button>`).join("")}
@@ -1084,14 +2571,12 @@ function renderExplore(vp, matches) {
         ${state.classmatesListOpen ? SFSymbol.chevronDown : SFSymbol.chevronRight}
         <span>Available classmates (${matches.length})</span>
       </button>
-      <div class="list-actions">
-        ${matches.length && state.classmatesListOpen ? `<button type="button" class="expand-all-btn" id="expand-all-btn">${allExpanded ? "Collapse cards" : "Expand all"}</button>` : ""}
-      </div>
+      ${matches.length && state.classmatesListOpen ? `<button type="button" class="expand-all-btn" id="expand-all-btn">${allExpanded ? "Collapse cards" : "Expand all"}</button>` : ""}
     </div>
 
     ${!state.classmatesListOpen ? `
-      <section class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;">
-        <span style="font-size:13.5px;color:var(--secondary);">${matches.length} matching ${matches.length === 1 ? "classmate" : "classmates"} hidden</span>
+      <section class="card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="secondary-text">${matches.length} matching ${matches.length === 1 ? "classmate" : "classmates"} hidden</span>
         <button type="button" class="expand-all-btn" id="reopen-classmates-btn">Show list</button>
       </section>
     ` : matches.length ? `<div class="peer-list">
@@ -1100,15 +2585,15 @@ function renderExplore(vp, matches) {
         const activeReq = activeReqForPeer(p.id);
         return `<article class="peer-card ${isOpen ? "expanded" : ""}">
           <button type="button" class="peer-summary" data-toggle-peer="${p.id}" aria-expanded="${isOpen}">
-            <div class="avatar" aria-hidden="true">${esc(p.initials)}</div>
+            <div class="avatar-wrap">${avatarSVG(p.avatar, 48)}</div>
             <div class="peer-summary-body">
               <div class="peer-name-row">
                 <span class="peer-name">
                   ${esc(p.name)}
-                  ${state.savedPeers.has(p.id) ? '<span class="status-badge st-blue">Saved</span>' : ""}
-                  ${activeReq ? '<span class="status-badge st-ok">Requested</span>' : ""}
+                  ${state.savedPeers.has(p.id) ? `<span class="status-badge st-blue">${SFSymbol.bookmark}<span>Saved</span></span>` : ""}
+                  ${activeReq ? `<span class="status-badge st-ok">${SFSymbol.check}<span>Requested</span></span>` : ""}
                 </span>
-                <span class="status-badge st-neutral">${esc(p.examNote)}</span>
+                <span class="status-badge st-neutral">${SFSymbol.clock}<span>${esc(p.examNote)}</span></span>
               </div>
               <div class="peer-summary-course">${esc(p.subject)}</div>
               <div class="peer-summary-slot">${SFSymbol.clock}<span>${esc(p.availability)} · ${esc(p.language)}</span></div>
@@ -1119,33 +2604,38 @@ function renderExplore(vp, matches) {
           ${isOpen ? `<div class="peer-details">
             <div class="peer-prog-line">
               <span>${esc(p.programme)} · ${esc(p.year)}</span>
-              <span class="status-badge st-blue">${SFSymbol.seal}<span>Verified</span></span>
+              <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>Verified</span></span>
             </div>
             <p class="peer-focus">${esc(p.topic)}</p>
             <div class="meta-table">
               <div class="meta-row">${SFSymbol.pin}<span><strong>${esc(p.style)}</strong> · ${esc(p.level)} · ${esc(p.spot)}</span></div>
               <div class="meta-row">${SFSymbol.clock}<span>Slots: ${p.slots.map(esc).join(" | ")}</span></div>
+              ${p.instantConfirm ? `<div class="meta-row">${SFSymbol.bolt}<span><strong>Instant slot</strong> · Open slot can be booked immediately</span></div>` : ""}
             </div>
             <p class="peer-quote">“${esc(p.attitude)}”</p>
             <div class="btn-split">
-              <button type="button" class="btn btn-primary btn-compact" data-quick-req="${p.id}">${activeReq ? "View active request" : "Request session"}</button>
-              <button type="button" class="btn btn-secondary btn-compact" data-peer="${p.id}">Full profile</button>
+              <button type="button" class="btn btn-primary" data-quick-req="${p.id}">${activeReq ? "View request" : "Request session"}</button>
+              <button type="button" class="btn btn-secondary" data-peer="${p.id}">Full profile</button>
             </div>
           </div>` : ""}
         </article>`;
       }).join("")}
     </div>` : `<section class="empty-box" role="region" aria-label="No matching students">
-      <h3>No classmates match these filters</h3>
-      <p>No active study listings match ${esc([state.filters.subject || "this mode", state.filters.programme, state.filters.freeDate ? "date " + state.filters.freeDate : "", state.filters.freeTime ? "around " + state.filters.freeTime : "", state.filters.style].filter(Boolean).join(", "))}. Try ${esc(TODAY_LBL)} or ${esc(TOMORROW_LBL)}, or clear one filter.</p>
-      <button type="button" class="btn btn-secondary btn-compact" id="recover-empty-btn">Clear search filters</button>
+      <div class="error-head" style="color:var(--ink);">${SFSymbol.alert}<span>No classmates match these filters</span></div>
+      <p class="secondary-text">No active study listings match ${esc([state.filters.subject || "this mode", state.filters.programme, state.filters.freeDate ? "date " + state.filters.freeDate : "", state.filters.freeTime ? "around " + state.filters.freeTime : "", state.filters.style].filter(Boolean).join(", "))}. Try ${esc(TODAY_LBL)} or ${esc(TOMORROW_LBL)}, or clear one filter.</p>
+      <button type="button" class="btn btn-secondary" id="recover-empty-btn">Clear search filters</button>
     </section>`}`;
 
-  document.querySelectorAll("[data-goal]").forEach((b) => { b.onclick = () => { state.toast = null; state.goal = b.dataset.goal; render(); }; });
+  document.querySelectorAll("[data-goal]").forEach((b) => {
+    b.onclick = () => { state.toast = null; state.goal = b.dataset.goal; render(); };
+  });
+
   const subjSel = $("f-subject");
   subjSel.value = state.filters.subject;
   subjSel.onchange = (e) => { state.toast = null; state.filters.subject = e.target.value; render(); };
 
-  const dateInp = $("f-freeDate"), timeInp = $("f-freeTime");
+  const dateInp = $("f-freeDate");
+  const timeInp = $("f-freeTime");
   dateInp.value = state.filters.freeDate || "";
   dateInp.onchange = (e) => { state.toast = null; state.filters.freeDate = e.target.value; render(); };
   timeInp.value = state.filters.freeTime || "";
@@ -1155,19 +2645,27 @@ function renderExplore(vp, matches) {
 
   if (state.moreFiltersOpen) {
     ["programme", "style", "language", "level", "format"].forEach((k) => {
-      const sel = $("f-" + k); sel.value = state.filters[k];
+      const sel = $("f-" + k);
+      sel.value = state.filters[k];
       sel.onchange = (e) => { state.toast = null; state.filters[k] = e.target.value; render(); };
     });
   }
-  if ($("reset-filters-btn")) $("reset-filters-btn").onclick = () => { state.toast = null; state.filters = defaultFilters(); render(); };
-  if ($("recover-empty-btn")) $("recover-empty-btn").onclick = () => {
-    state.filters = defaultFilters();
-    state.toast = { text: "Showing all available Master's study listings.", undoFn: null };
-    render();
-  };
+
+  if ($("reset-filters-btn")) {
+    $("reset-filters-btn").onclick = () => { state.toast = null; state.filters = defaultFilters(); render(); };
+  }
+  if ($("recover-empty-btn")) {
+    $("recover-empty-btn").onclick = () => {
+      state.filters = defaultFilters();
+      state.toast = { text: "Showing all available Master's study listings." };
+      render();
+    };
+  }
 
   $("toggle-classmates-btn").onclick = () => { state.classmatesListOpen = !state.classmatesListOpen; render(); };
-  if ($("reopen-classmates-btn")) $("reopen-classmates-btn").onclick = () => { state.classmatesListOpen = true; render(); };
+  if ($("reopen-classmates-btn")) {
+    $("reopen-classmates-btn").onclick = () => { state.classmatesListOpen = true; render(); };
+  }
 
   if ($("expand-all-btn")) {
     $("expand-all-btn").onclick = () => {
@@ -1209,19 +2707,20 @@ function renderExplore(vp, matches) {
 function renderProfile(vp) {
   const peer = PEERS.find((p) => p.id === state.peerId);
   if (!peer) { state.subview = null; render(); return; }
-  const list = matchingPeers(), idx = list.findIndex((x) => x.id === peer.id);
+  const list = matchingPeers();
+  const idx = list.findIndex((x) => x.id === peer.id);
   const next = list.length > 1 ? list[(idx + 1) % list.length] : null;
   const activeReq = activeReqForPeer(peer.id);
 
   vp.innerHTML = `<section class="card">
-      <div style="display:flex;align-items:flex-start;gap:10px;">
-        <div class="avatar" aria-hidden="true">${esc(peer.initials)}</div>
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <div class="avatar-wrap lg">${avatarSVG(peer.avatar, 56)}</div>
         <div style="flex:1;min-width:0;">
-          <h1 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-0.35px;">${esc(peer.name)}</h1>
-          <div style="font-size:12.5px;color:var(--secondary);margin-top:1px;">${esc(peer.programme)} · ${esc(peer.year)}</div>
-          <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="status-badge st-blue">${SFSymbol.seal}<span>Student email verified</span></span>
-            <span class="status-badge st-neutral">${esc(peer.examNote)}</span>
+          <h1 class="large-title" style="font-size:22px;">${esc(peer.name)}</h1>
+          <div class="secondary-text" style="margin-top:4px;">${esc(peer.programme)} · ${esc(peer.year)}</div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>Student email verified</span></span>
+            <span class="status-badge st-neutral">${SFSymbol.clock}<span>${esc(peer.examNote)}</span></span>
           </div>
         </div>
       </div>
@@ -1240,7 +2739,7 @@ function renderProfile(vp) {
 
     <div class="btn-stack">
       <button type="button" class="btn btn-primary" id="go-compose-btn">${activeReq ? "View active request" : "Request study session"}</button>
-      ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">Not a fit — next match (${esc(next.name)})</button>`
+      ${next ? `<button type="button" class="btn btn-secondary" id="skip-peer-btn">See next match (${esc(next.name)})</button>`
              : `<button type="button" class="btn btn-secondary" id="back-filters-btn">Back to search results</button>`}
     </div>`;
 
@@ -1256,68 +2755,229 @@ function renderCompose(vp, isResched) {
   const req = isResched ? state.requests.find((r) => r.id === state.reqId) : null;
   const peer = isResched && req ? req.peer : PEERS.find((p) => p.id === state.peerId);
   if (!peer) { state.subview = null; render(); return; }
-  vp.innerHTML = `<section class="card" style="padding:11px 13px;">
-      <div style="font-size:15px;font-weight:600;">${isResched ? "Propose new time to " : "To: "}${esc(peer.name)}</div>
-      <div style="font-size:12.5px;color:var(--secondary);">${esc(peer.subject)} · ${esc(peer.programme)}</div>
+
+  const slotDeadlineText = state.slot
+    ? `Expires in 59 min — before ${formatSlotShort(state.slot)}`
+    : "Expires in 1 hour — well before your exam slot";
+
+  const samplePdfName = peer.subject === "Social Sciences Research Methods"
+    ? "Research_Methods_Weeks1-8.pdf"
+    : `${peer.subject.split(" ").slice(0, 2).join("_")}_Notes.pdf`;
+
+  vp.innerHTML = `<section class="card" style="display:flex;align-items:center;gap:16px;">
+      <div class="avatar-wrap">${avatarSVG(peer.avatar, 48)}</div>
+      <div style="min-width:0;flex:1;">
+        <h2 class="card-title">${isResched ? "Propose new time to " : "To: "}${esc(peer.name)}</h2>
+        <div class="secondary-text">${esc(peer.subject)} · ${esc(peer.programme)}</div>
+      </div>
     </section>
 
-    ${state.errorMsg ? `<div class="error-box" role="alert">${SFSymbol.alert}<span>${esc(state.errorMsg)}</span></div>` : ""}
+    ${errorBoxHTML(state.composeError, "compose-recover-btn")}
 
     <section class="card">
       <span class="subhead">Available slots (required)</span>
       <div class="slots" role="group" aria-label="Available time slots">
-        ${peer.slots.map((s) => `<button type="button" class="slot-btn" data-slot="${esc(s)}" aria-pressed="${state.slot === s}">
-          <span>${esc(s)}</span><span>${state.slot === s ? "Selected" : "Choose"}</span></button>`).join("")}
+        ${peer.slots.map((s) => {
+          const isSel = state.slot === s;
+          return `<button type="button" class="slot-btn" data-slot="${esc(s)}" aria-pressed="${isSel}">
+            <span class="slot-radio" aria-hidden="true">${isSel ? SFSymbol.check : ""}</span>
+            <span class="slot-label">${esc(s)}</span>
+            ${isSel ? `<span class="slot-check-pill">${SFSymbol.check}<span>Selected</span></span>` : ""}
+          </button>`;
+        }).join("")}
       </div>
     </section>
 
-    <section class="card" style="display:flex;flex-direction:column;gap:10px;">
+    ${!isResched && peer.instantConfirm ? `<label class="switch-row" for="inp-book-now">
+      <div>
+        <div class="card-title" style="display:flex;align-items:center;gap:8px;">${SFSymbol.bolt}<span>Book open slot now</span></div>
+        <div class="secondary-text">${esc(peer.name.split(" ")[0])} allows instant confirmation on open slots — skip the 1-hour wait.</div>
+      </div>
+      <input type="checkbox" id="inp-book-now" ${state.bookNow ? "checked" : ""}>
+    </label>` : ""}
+
+    <section class="card" style="display:flex;flex-direction:column;gap:16px;">
       <div class="field">
         <label class="form-label" for="inp-topic">Exam topics or materials to cover (required)</label>
         <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1–8 slides &amp; past exam problems">
       </div>
+
       <div class="field">
         <label class="form-label" for="inp-note">Message</label>
         <textarea id="inp-note" placeholder="How would you like to structure the session?">${esc(state.note)}</textarea>
       </div>
-      <label class="check-row" for="inp-pdf">
-        <input type="checkbox" id="inp-pdf" ${state.sharePdf ? "checked" : ""}>
-        <span>Attach my lecture PDF topic checklist privately so ${esc(peer.name.split(" ")[0])} can prepare beforehand (never used for AI training).</span>
-      </label>
+
+      <div class="field">
+        <label class="form-label" for="inp-pdf-file">Lecture PDF topic checklist (optional)</label>
+        ${state.attachedPdf ? `<div class="pdf-attached-card">
+          <div class="pdf-file-meta">
+            ${SFSymbol.file}
+            <div style="min-width:0;">
+              <div class="pdf-file-name">${esc(state.attachedPdf.name)}</div>
+              <div class="pdf-file-size">${esc(state.attachedPdf.size)} · Shared privately</div>
+            </div>
+          </div>
+          <button type="button" class="icon-remove-btn" id="btn-remove-pdf">Remove</button>
+        </div>` : `<div class="pdf-drop-card">
+          <span class="secondary-text">Leave empty to skip, or attach a checklist so ${esc(peer.name.split(" ")[0])} can prepare beforehand.</span>
+          <input type="file" id="inp-pdf-file" accept=".pdf,application/pdf" class="sr-only">
+          <div class="btn-stack">
+            <button type="button" class="btn btn-secondary" id="btn-pick-pdf">${SFSymbol.file}<span>Choose PDF file</span></button>
+            <button type="button" class="btn btn-secondary" id="btn-sample-pdf">Attach ${esc(samplePdfName)} (420 KB)</button>
+          </div>
+        </div>`}
+      </div>
     </section>
 
-    <div class="info-note">${SFSymbol.clock}<span>Requests expire automatically if unanswered after <strong>24 hours</strong>, so you can invite another classmate before your exam.</span></div>
+    <div class="info-note">
+      ${SFSymbol.clock}
+      <span>${state.bookNow && !isResched ? `<strong>Instant booking:</strong> This slot confirms immediately and opens your chat with ${esc(peer.name.split(" ")[0])}.` : `<strong>1-hour reply window:</strong> ${esc(slotDeadlineText)}, so you can invite another classmate in time.`}</span>
+    </div>
 
-    <button type="button" class="btn btn-primary" id="send-req-btn">${isResched ? "Send new time proposal" : "Send study request"}</button>`;
+    <button type="button" class="btn btn-primary" id="send-req-btn">${isResched ? "Send new time proposal" : state.bookNow ? "Book open slot now" : "Send study request"}</button>`;
 
-  const sync = () => { state.topic = $("inp-topic").value; state.note = $("inp-note").value; state.sharePdf = $("inp-pdf").checked; };
+  const sync = () => {
+    state.topic = $("inp-topic").value;
+    state.note = $("inp-note").value;
+    if ($("inp-book-now")) state.bookNow = $("inp-book-now").checked;
+  };
+
   document.querySelectorAll("[data-slot]").forEach((b) => {
-    b.onclick = () => { sync(); state.slot = b.dataset.slot; state.errorMsg = ""; render(); };
+    b.onclick = () => {
+      sync();
+      state.slot = b.dataset.slot;
+      state.composeError = null;
+      render();
+    };
   });
+
+  if ($("inp-book-now")) {
+    $("inp-book-now").onchange = () => {
+      sync();
+      render();
+    };
+  }
+
+  if ($("btn-pick-pdf")) {
+    $("btn-pick-pdf").onclick = () => { $("inp-pdf-file").click(); };
+  }
+  if ($("inp-pdf-file")) {
+    $("inp-pdf-file").onchange = (e) => {
+      sync();
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const kb = Math.max(1, Math.round(file.size / 1024));
+      state.attachedPdf = { name: file.name, size: `${kb} KB` };
+      render();
+    };
+  }
+  if ($("btn-sample-pdf")) {
+    $("btn-sample-pdf").onclick = () => {
+      sync();
+      state.attachedPdf = { name: samplePdfName, size: "420 KB" };
+      render();
+    };
+  }
+  if ($("btn-remove-pdf")) {
+    $("btn-remove-pdf").onclick = () => {
+      sync();
+      state.attachedPdf = null;
+      render();
+    };
+  }
+
+  if ($("compose-recover-btn")) {
+    $("compose-recover-btn").onclick = () => {
+      if (state.composeError?.actionType === "pick-slot") {
+        state.slot = peer.slots[0];
+      } else if (state.composeError?.actionType === "fill-topic") {
+        state.topic = peer.topic;
+      }
+      state.composeError = null;
+      render();
+    };
+  }
+
   $("send-req-btn").onclick = () => {
-    sync(); state.topic = state.topic.trim(); state.note = state.note.trim();
+    sync();
+    state.topic = state.topic.trim();
+    state.note = state.note.trim();
+
     if (!state.slot) {
-      state.errorMsg = "Select one of " + peer.name.split(" ")[0] + "'s open time slots above before sending the request.";
-      render(); return;
-    }
-    if (!state.topic) {
-      state.errorMsg = "Enter the exam topics or lecture materials you plan to cover.";
-      render(); return;
-    }
-    state.errorMsg = "";
-    if (isResched && req) {
-      req.slot = state.slot; req.topic = state.topic; req.note = state.note; req.status = "Pending";
-      req.chat.push({ mine: true, who: "Žan", text: "Proposed a new slot: " + state.slot + " (" + state.topic + ")." });
-      state.toast = { text: "Updated time sent to " + peer.name + ".", undoFn: null };
-    } else {
-      const created = {
-        id: Date.now(), peer, slot: state.slot, topic: state.topic, note: state.note,
-        sharePdf: state.sharePdf, goalLabel: GOALS[state.goal].label, status: "Pending", chat: []
+      state.composeError = {
+        what: "No time slot selected.",
+        why: `Select one of ${peer.name.split(" ")[0]}'s open slots above so the 1-hour reply window matches a real time.`,
+        actionLabel: "Select first open slot",
+        actionType: "pick-slot"
       };
-      state.requests.unshift(created); state.reqId = created.id;
-      state.toast = { text: "Request sent to " + peer.name + " (24h response window).", undoFn: null };
+      render();
+      return;
     }
-    state.subview = null; state.tab = "requests"; render();
+
+    if (!state.topic) {
+      state.composeError = {
+        what: "Exam topic is missing.",
+        why: "Sharing what you want to cover helps your classmate prepare before the session starts.",
+        actionLabel: "Use suggested exam topic",
+        actionType: "fill-topic"
+      };
+      render();
+      return;
+    }
+
+    state.composeError = null;
+    const expiresAt = Date.now() + 60 * 60 * 1000;
+
+    if (isResched && req) {
+      req.slot = state.slot;
+      req.topic = state.topic;
+      req.note = state.note;
+      req.attachedPdf = state.attachedPdf;
+      req.status = "Pending";
+      req.expiresAt = expiresAt;
+      req.chat.push({ mine: true, who: "Žan", text: `Proposed a new slot: ${state.slot} (${state.topic}).` });
+      state.toast = { text: `Waiting for ${peer.name} (1h window)...` };
+      scheduleAutoReply(req.id);
+      state.subview = null;
+      state.tab = "requests";
+      render();
+      return;
+    }
+
+    const isInstant = Boolean(peer.instantConfirm && state.bookNow);
+    const created = {
+      id: Date.now(),
+      peer,
+      slot: state.slot,
+      topic: state.topic,
+      note: state.note,
+      attachedPdf: state.attachedPdf,
+      goalLabel: GOALS[state.goal].label,
+      status: isInstant ? "Confirmed" : "Pending",
+      expiresAt,
+      chat: isInstant
+        ? [{
+            mine: false,
+            who: peer.name,
+            text: `Instant slot confirmed for ${state.slot}! Looking forward to quizzing ${state.topic} together.`
+          }]
+        : []
+    };
+
+    state.requests.unshift(created);
+    state.reqId = created.id;
+
+    if (isInstant) {
+      state.toast = { text: `Booked open slot with ${peer.name}.` };
+      state.subview = "chat";
+      state.tab = "messages";
+    } else {
+      state.toast = { text: `Waiting for ${peer.name} (1h window)...` };
+      scheduleAutoReply(created.id);
+      state.subview = null;
+      state.tab = "requests";
+    }
+    render();
   };
 }
 
@@ -1325,246 +2985,321 @@ function renderRequests(vp) {
   const list = state.requests.filter((r) => !state.blocked.has(r.peer.id) && r.status !== "Cancelled");
   if (!list.length) {
     vp.innerHTML = `${toastHTML()}
+      <h1 class="large-title">Requests</h1>
       <section class="empty-box">
         <h3>No active requests</h3>
-        <p>Expand a classmate in Explore to propose a time slot and exam topic. Unanswered requests expire after 24 hours.</p>
-        <button type="button" class="btn btn-primary btn-compact" id="req-go-explore">Browse classmates</button>
+        <p class="body-text">Expand a classmate in Explore to pick a time slot and exam topic. Requests expire automatically after 1 hour if unanswered.</p>
+        <button type="button" class="btn btn-primary" id="req-go-explore">Browse classmates</button>
       </section>`;
     $("req-go-explore").onclick = () => { state.toast = null; state.tab = "explore"; render(); };
     return;
   }
-  const pillMap = {
-    Pending: ["st-neutral", 'Pending · <span class="mono-timer">23:59</span>'],
-    Accepted: ["st-blue", "Accepted"],
-    Confirmed: ["st-ok", "Confirmed"],
-    Completed: ["st-ok", "Completed"],
-    Declined: ["st-warn", "Expired (24h)"],
-    PartnerCancelled: ["st-warn", "Reschedule needed"]
-  };
+
   vp.innerHTML = `${toastHTML()}
+    <h1 class="large-title">Requests</h1>
     ${list.map((r) => {
-      const [pCls, pHtml] = pillMap[r.status] || ["st-neutral", esc(r.status)];
-      return `<article class="card" style="display:flex;flex-direction:column;gap:9px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <div>
-            <h2 style="margin:0;font-size:16px;font-weight:600;">${esc(r.peer.name)}</h2>
-            <div style="font-size:12.5px;color:var(--secondary);">${esc(r.peer.subject)}</div>
+      const rem = r.expiresAt ? formatRemaining(r.expiresAt) : { mins: 59, text: "59:59" };
+      const slotShort = formatSlotShort(r.slot);
+
+      let badgeHTML = `<span class="status-badge st-neutral">${SFSymbol.clock}<span>${esc(r.status)}</span></span>`;
+      if (r.status === "Pending") {
+        badgeHTML = `<span class="status-badge st-neutral" data-countdown-id="${r.id}">${SFSymbol.clock}<span>1h window · <span class="mono-timer">${rem.text}</span></span></span>`;
+      } else if (r.status === "Accepted") {
+        badgeHTML = `<span class="status-badge st-blue">${SFSymbol.check}<span>Accepted</span></span>`;
+      } else if (r.status === "Confirmed") {
+        badgeHTML = `<span class="status-badge st-ok">${SFSymbol.check}<span>Confirmed</span></span>`;
+      } else if (r.status === "Completed") {
+        badgeHTML = `<span class="status-badge st-ok">${SFSymbol.check}<span>Completed</span></span>`;
+      } else if (r.status === "Declined") {
+        badgeHTML = `<span class="status-badge st-warn">${SFSymbol.clock}<span>Expired (1h)</span></span>`;
+      } else if (r.status === "PartnerCancelled") {
+        badgeHTML = `<span class="status-badge st-warn">${SFSymbol.cloudRain}<span>Reschedule needed</span></span>`;
+      }
+
+      return `<article class="card" style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <div class="avatar-wrap">${avatarSVG(r.peer.avatar, 48)}</div>
+            <div style="min-width:0;">
+              <h2 class="card-title">${esc(r.peer.name)}</h2>
+              <div class="secondary-text">${esc(r.peer.subject)}</div>
+            </div>
           </div>
-          <span class="status-badge ${pCls}">${pHtml}</span>
+          ${badgeHTML}
         </div>
-        <div style="font-size:13.5px;color:var(--ink);">
+
+        <div class="body-text" style="font-size:15px;">
           <strong>Slot:</strong> ${esc(r.slot)}<br>
           <strong>Focus:</strong> ${esc(r.topic)}
-          ${r.sharePdf ? `<div style="color:var(--secondary);font-size:12px;margin-top:2px;">Lecture PDF checklist attached privately</div>` : ""}
+          ${r.attachedPdf ? `<div class="secondary-text" style="margin-top:8px;display:flex;align-items:center;gap:8px;">${SFSymbol.file}<span>${esc(r.attachedPdf.name)} (${esc(r.attachedPdf.size)})</span></div>` : ""}
         </div>
 
         ${r.status === "Pending" ? `
-          <button type="button" class="btn btn-secondary btn-compact" data-withdraw="${r.id}">Withdraw request</button>
-          <div class="demo-row">
-            <span class="demo-caption">Simulate reply:</span>
-            <div class="demo-actions">
-              <button type="button" class="demo-pill primary" data-accept="${r.id}">Partner accepts</button>
-              <button type="button" class="demo-pill" data-decline="${r.id}">24h no reply</button>
-            </div>
-          </div>` : ""}
+          <div class="info-note" data-countdown-id="${r.id}">
+            ${SFSymbol.clock}
+            <span>Waiting for ${esc(r.peer.name)} (1h window)... Expires in <span data-mins-left>${rem.mins}</span> min — before ${esc(slotShort)}.</span>
+          </div>
+          <button type="button" class="btn btn-secondary" data-withdraw="${r.id}">Withdraw request</button>
+        ` : ""}
 
         ${r.status === "Declined" ? `<div class="banner banner-warn" role="alert">
-          <h3>No response within 24 hours</h3>
-          <p>This request expired automatically so you can contact another match in time for your exam.</p>
-          <button type="button" class="btn btn-warning btn-compact" data-back-explore="${r.id}">Find another classmate</button>
+          <h3>No response within 1 hour</h3>
+          <p class="secondary-text">This request expired automatically so you can invite another classmate before your exam.</p>
+          <button type="button" class="btn btn-primary" data-back-explore="${r.id}">Find another classmate</button>
         </div>` : ""}
 
         ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert">
           <h3>${esc(r.peer.name)} asked to reschedule (rain)</h3>
-          <p>“Heavy rain started in Ljubljana and I cannot bike to campus — can we switch to the online study room slot?”</p>
-          <button type="button" class="btn btn-primary btn-compact" data-resched="${r.id}">Propose online time</button>
-          <button type="button" class="btn btn-secondary btn-compact" data-drop="${r.id}">Cancel session</button>
+          <p class="secondary-text">“Heavy rain started in Ljubljana and I cannot bike to campus — can we switch to the online study room slot?”</p>
+          <button type="button" class="btn btn-primary" data-resched="${r.id}">Propose online time</button>
+          <button type="button" class="btn btn-secondary" data-drop="${r.id}">Cancel session</button>
         </div>` : ""}
 
-        ${["Accepted", "Confirmed", "Completed"].includes(r.status) ? `<div class="btn-stack">
-          <button type="button" class="btn btn-primary btn-compact" data-chat="${r.id}">${r.status === "Accepted" ? "Open chat to confirm" : "Open chat &amp; details"}</button>
-          ${r.status === "Confirmed" ? `<div class="demo-row">
-            <span class="demo-caption">Simulate change:</span>
-            <button type="button" class="demo-pill" data-rain="${r.id}">Partner cancels (rain)</button>
-          </div>` : ""}
-        </div>` : ""}
+        ${["Accepted", "Confirmed", "Completed"].includes(r.status) ? `
+          <button type="button" class="btn btn-primary" data-chat="${r.id}">${r.status === "Accepted" ? "Open chat to confirm" : "Open chat & details"}</button>
+        ` : ""}
       </article>`;
     }).join("")}`;
 
-  document.querySelectorAll("[data-accept]").forEach((b) => {
-    b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.accept)); if (!r) return;
-      state.toast = null; r.status = "Accepted";
-      r.chat.push({
-        mine: false, who: r.peer.name,
-        text: r.chat.length ? "That updated time (" + r.slot + ") works for me. Ready to confirm."
-          : "Hi Žan, " + r.slot + " works well. Want to meet by the reading room entrance and start by quizzing the hardest problems?"
-      });
-      render();
-    };
-  });
-  document.querySelectorAll("[data-decline]").forEach((b) => {
-    b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.decline)); if (!r) return;
-      state.toast = null; r.status = "Declined"; render();
-    };
-  });
   document.querySelectorAll("[data-withdraw]").forEach((b) => {
     b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.withdraw)); if (!r) return;
+      const id = Number(b.dataset.withdraw);
+      const r = state.requests.find((x) => x.id === id);
+      if (!r) return;
+      if (pendingTimers.has(id)) {
+        clearTimeout(pendingTimers.get(id));
+        pendingTimers.delete(id);
+      }
       r.status = "Cancelled";
-      state.toast = { text: "Request to " + r.peer.name + " withdrawn.", undoFn: () => { r.status = "Pending"; } };
+      state.toast = {
+        text: `Request to ${r.peer.name} withdrawn.`,
+        actionLabel: "Undo",
+        actionFn: () => {
+          r.status = "Pending";
+          r.expiresAt = Date.now() + 60 * 60 * 1000;
+          scheduleAutoReply(r.id);
+        }
+      };
       render();
     };
   });
-  document.querySelectorAll("[data-back-explore]").forEach((b) => { b.onclick = () => { state.toast = null; state.tab = "explore"; render(); }; });
+
+  document.querySelectorAll("[data-back-explore]").forEach((b) => {
+    b.onclick = () => { state.toast = null; state.tab = "explore"; render(); };
+  });
+
   document.querySelectorAll("[data-chat]").forEach((b) => {
-    b.onclick = () => { state.toast = null; state.reqId = Number(b.dataset.chat); state.tab = "messages"; state.subview = "chat"; render(); };
-  });
-  document.querySelectorAll("[data-rain]").forEach((b) => {
     b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.rain)); if (!r) return;
-      state.toast = null; r.status = "PartnerCancelled";
-      r.chat.push({ mine: false, who: r.peer.name, text: "Heavy rain just started and I cannot bike to campus in time. Could we move to the online study room slot?" });
+      state.toast = null;
+      state.reqId = Number(b.dataset.chat);
+      const r = state.requests.find((x) => x.id === state.reqId);
+      if (r) r.unread = false;
+      state.tab = "messages";
+      state.subview = "chat";
       render();
     };
   });
+
   document.querySelectorAll("[data-resched]").forEach((b) => {
     b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.resched)); if (!r) return;
-      state.toast = null; state.reqId = r.id; state.peerId = r.peer.id;
+      const r = state.requests.find((x) => x.id === Number(b.dataset.resched));
+      if (!r) return;
+      state.toast = null;
+      state.reqId = r.id;
+      state.peerId = r.peer.id;
       state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
-      state.topic = r.topic; state.note = "No problem, let us switch to the online room so we still cover everything.";
-      state.errorMsg = ""; state.subview = "reschedule"; render();
+      state.topic = r.topic;
+      state.attachedPdf = r.attachedPdf || null;
+      state.note = "No problem, let us switch to the online room so we still cover everything.";
+      state.composeError = null;
+      state.subview = "reschedule";
+      render();
     };
   });
+
   document.querySelectorAll("[data-drop]").forEach((b) => {
     b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.drop)); if (r) r.status = "Cancelled";
-      state.toast = { text: "Session cancelled.", undoFn: r ? () => { r.status = "PartnerCancelled"; } : null };
-      state.tab = "explore"; state.subview = null; render();
+      const r = state.requests.find((x) => x.id === Number(b.dataset.drop));
+      if (r) r.status = "Cancelled";
+      state.toast = {
+        text: "Session cancelled.",
+        actionLabel: r ? "Undo" : "",
+        actionFn: r ? () => { r.status = "PartnerCancelled"; } : null
+      };
+      state.tab = "explore";
+      state.subview = null;
+      render();
     };
   });
 }
 
 function renderMessages(vp) {
-  const threads = state.requests.filter((r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id));
+  const threads = state.requests.filter(
+    (r) => ["Accepted", "Confirmed", "PartnerCancelled", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
+  );
   if (!threads.length) {
     vp.innerHTML = `${toastHTML()}
+      <h1 class="large-title">Messages</h1>
       <section class="empty-box">
         <h3>No conversations yet</h3>
-        <p>Chats open automatically once a classmate accepts your study request in Requests.</p>
-        <button type="button" class="btn btn-secondary btn-compact" id="msg-go-req">View Requests</button>
+        <p class="body-text">Chats open automatically as soon as a classmate accepts your study request in Requests.</p>
+        <button type="button" class="btn btn-secondary" id="msg-go-req">View Requests</button>
       </section>`;
     $("msg-go-req").onclick = () => { state.toast = null; state.tab = "requests"; render(); };
     return;
   }
+
   vp.innerHTML = `${toastHTML()}
+    <h1 class="large-title">Messages</h1>
     ${threads.map((r) => {
       const last = r.chat[r.chat.length - 1];
-      return `<article class="card" style="display:flex;flex-direction:column;gap:9px;">
-        <div style="display:flex;align-items:flex-start;gap:10px;">
-          <div class="avatar" aria-hidden="true">${esc(r.peer.initials)}</div>
-          <div style="flex:1;min-width:0;">
-            <h2 style="margin:0;font-size:15.5px;font-weight:600;">${esc(r.peer.name)}</h2>
-            <div style="font-size:12.5px;color:var(--secondary);">${esc(r.peer.subject)} · ${esc(r.slot)}</div>
+      return `<article class="card" style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <div class="avatar-wrap">${avatarSVG(r.peer.avatar, 48)}</div>
+            <div style="min-width:0;">
+              <h2 class="card-title">${esc(r.peer.name)}</h2>
+              <div class="secondary-text">${esc(r.peer.subject)}</div>
+            </div>
           </div>
+          ${r.status === "Confirmed"
+            ? `<span class="status-badge st-ok">${SFSymbol.check}<span>Confirmed</span></span>`
+            : r.status === "PartnerCancelled"
+              ? `<span class="status-badge st-warn">${SFSymbol.cloudRain}<span>Reschedule</span></span>`
+              : `<span class="status-badge st-blue">${SFSymbol.clock}<span>Confirm</span></span>`}
         </div>
-        <p style="margin:0;font-size:13.5px;color:var(--secondary);">${last ? esc(last.text) : "Open chat to confirm meeting spot."}</p>
-        <button type="button" class="btn btn-primary btn-compact" data-open-thread="${r.id}">Open conversation</button>
+        <p class="body-text" style="font-size:15px;">${last ? esc(last.text) : "Open chat to confirm your meeting spot."}</p>
+        <button type="button" class="btn btn-primary" data-open-thread="${r.id}">Open conversation</button>
       </article>`;
     }).join("")}`;
+
   document.querySelectorAll("[data-open-thread]").forEach((b) => {
-    b.onclick = () => { state.toast = null; state.reqId = Number(b.dataset.openThread); state.subview = "chat"; render(); };
+    b.onclick = () => {
+      state.toast = null;
+      state.reqId = Number(b.dataset.openThread);
+      const r = state.requests.find((x) => x.id === state.reqId);
+      if (r) r.unread = false;
+      state.subview = "chat";
+      render();
+    };
   });
 }
 
 function renderChat(vp) {
   const req = state.requests.find((r) => r.id === state.reqId);
   if (!req) { state.subview = null; render(); return; }
-  vp.innerHTML = `<section class="card" style="padding:10px 12px;">
-      <div style="font-size:12px;font-weight:600;color:var(--tint-dark);">${esc(req.peer.subject)}</div>
-      <div style="font-size:14px;font-weight:600;">${esc(req.slot)}</div>
-    </section>
+  req.unread = false;
 
-    <div class="chat-list" aria-live="polite">
-      ${req.chat.map((m) => `<div class="bubble ${m.mine ? "mine" : "theirs"}"><span class="bubble-who">${esc(m.mine ? "Žan" : m.who)}</span>${esc(m.text)}</div>`).join("")}
+  const topActionHTML = req.status === "Accepted"
+    ? `<button type="button" class="btn btn-primary" id="confirm-btn">Confirm study session</button>`
+    : req.status === "Confirmed"
+      ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="status-badge st-ok">${SFSymbol.check}<span>Session confirmed</span></span>
+          <button type="button" class="btn btn-secondary" id="complete-btn" style="width:auto;">Mark completed</button>
+        </div>`
+      : req.status === "PartnerCancelled"
+        ? `<div class="banner banner-warn" role="alert" style="padding:8px 16px;">
+            <div class="secondary-text" style="font-weight:600;color:var(--orange);">Reschedule requested (rain)</div>
+            <div class="btn-split">
+              <button type="button" class="btn btn-primary" id="chat-resched-btn">Propose online slot</button>
+              <button type="button" class="btn btn-secondary" id="chat-drop-btn">Cancel</button>
+            </div>
+          </div>`
+        : `<span class="status-badge st-ok">${SFSymbol.check}<span>Session completed</span></span>`;
+
+  vp.innerHTML = `<div class="chat-pinned-top">
+      <div class="chat-summary-strip">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:600;color:var(--tint);">${esc(req.peer.subject)}</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);">${esc(req.slot)}</div>
+        </div>
+        <div class="avatar-wrap" style="width:40px;height:40px;">${avatarSVG(req.peer.avatar, 40)}</div>
+      </div>
+      ${topActionHTML}
     </div>
 
-    ${req.status === "Accepted" ? `<div class="quick-list">
-      <button type="button" class="quick-btn" data-q="Sounds good — see you by the reading room desk, let us start by quizzing the past exam questions.">“Sounds good — see you by the reading room desk, let us start with past exam questions.”</button>
-      <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1–8 summary notes so we can compare any gaps.">“Works for me. I brought my Weeks 1–8 summary notes so we can compare any gaps.”</button>
-    </div>` : ""}
-
-    <form class="composer" id="chat-form">
-      <label class="sr-only" for="chat-inp">Message ${esc(req.peer.name)}</label>
-      <input type="text" id="chat-inp" placeholder="Message ${esc(req.peer.name.split(" ")[0])}...">
-      <button type="submit" class="send-btn">${SFSymbol.send}<span>Send</span></button>
-    </form>
-
-    ${req.status === "Accepted" ? `<section class="card" style="background:var(--tint-soft);border-color:#B9D7F2;">
-      <div style="font-size:14px;font-weight:600;margin-bottom:3px;">Lock in study session</div>
-      <p style="margin:0 0 9px;font-size:12.5px;color:var(--secondary);">Confirming sets a 1-hour reminder for both students.</p>
-      <button type="button" class="btn btn-primary btn-compact" id="confirm-btn">Confirm study session</button>
-    </section>` : ""}
-
-    ${req.status === "Confirmed" ? `<section class="banner banner-ok" role="status">
-      <h3>Session confirmed</h3>
-      <p><strong>${esc(req.slot)}</strong><br>Focus: ${esc(req.topic)}</p>
-      <button type="button" class="btn btn-primary btn-compact" id="complete-btn">Mark session completed</button>
-      <div class="demo-row" style="border-color:#BCE0CA;">
-        <span class="demo-caption">Simulate change:</span>
-        <button type="button" class="demo-pill" id="chat-rain-btn">Partner cancels (rain)</button>
+    <div class="chat-scroll-area" id="chat-scroll" aria-live="polite">
+      <div class="chat-list">
+        ${req.chat.map((m) => `<div class="bubble ${m.mine ? "mine" : "theirs"}"><span class="bubble-who">${esc(m.mine ? "Žan" : m.who)}</span>${esc(m.text)}</div>`).join("")}
       </div>
-    </section>` : ""}
 
-    ${req.status === "PartnerCancelled" ? `<section class="banner banner-warn" role="alert">
-      <h3>Reschedule requested (rain)</h3>
-      <p>Move to ${esc(req.peer.name.split(" ")[0])}'s online study room slot or cancel and return to Explore?</p>
-      <button type="button" class="btn btn-primary btn-compact" id="chat-resched-btn">Propose online slot</button>
-      <button type="button" class="btn btn-secondary btn-compact" id="chat-drop-btn">Cancel session</button>
-    </section>` : ""}`;
+      ${req.status === "Accepted" && !req.chat.some((m) => m.mine) ? `<div class="quick-list">
+        <button type="button" class="quick-btn" data-q="Sounds good — see you by the reading room desk, let us start with past exam questions.">“Sounds good — see you by the reading room desk, let us start with past exam questions.”</button>
+        <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1–8 summary notes so we can compare any gaps.">“Works for me. I brought my Weeks 1–8 summary notes so we can compare any gaps.”</button>
+      </div>` : ""}
+    </div>
+
+    <div class="chat-pinned-bottom">
+      <form class="composer" id="chat-form">
+        <label class="sr-only" for="chat-inp">Message ${esc(req.peer.name)}</label>
+        <input type="text" id="chat-inp" placeholder="Message ${esc(req.peer.name.split(" ")[0])}...">
+        <button type="submit" class="send-btn">${SFSymbol.send}<span>Send</span></button>
+      </form>
+    </div>`;
+
+  const scrollArea = $("chat-scroll");
+  if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
 
   document.querySelectorAll("[data-q]").forEach((b) => {
     b.onclick = () => {
       req.chat.push({ mine: true, who: "Žan", text: b.dataset.q });
-      req.chat.push({ mine: false, who: req.peer.name, text: "Great, tap confirm below and see you then." });
+      req.chat.push({ mine: false, who: req.peer.name, text: "Great, tap Confirm study session above and see you then." });
       render();
     };
   });
+
   $("chat-form").onsubmit = (e) => {
     e.preventDefault();
-    const val = $("chat-inp").value.trim(); if (!val) return;
+    const val = $("chat-inp").value.trim();
+    if (!val) return;
     req.chat.push({ mine: true, who: "Žan", text: val });
-    if (req.chat.filter((m) => m.mine).length === 1) req.chat.push({ mine: false, who: req.peer.name, text: "Agreed, go ahead and confirm the session below." });
+    if (req.chat.filter((m) => m.mine).length === 1 && req.status === "Accepted") {
+      req.chat.push({ mine: false, who: req.peer.name, text: "Agreed, tap Confirm study session above to lock it in." });
+    }
     render();
   };
-  if ($("confirm-btn")) $("confirm-btn").onclick = () => { req.status = "Confirmed"; render(); };
-  if ($("complete-btn")) $("complete-btn").onclick = () => { req.status = "Completed"; state.subview = "completed"; render(); };
-  if ($("chat-rain-btn")) $("chat-rain-btn").onclick = () => {
-    req.status = "PartnerCancelled";
-    req.chat.push({ mine: false, who: req.peer.name, text: "Heavy rain started in Ljubljana and my bike is soaked — can we switch to the online slot?" });
-    render();
-  };
-  if ($("chat-resched-btn")) $("chat-resched-btn").onclick = () => {
-    state.slot = req.peer.slots.find((s) => s !== req.slot) || req.peer.slots[0];
-    state.topic = req.topic; state.note = "Online room works well — let us still go over the exam slides.";
-    state.errorMsg = ""; state.tab = "requests"; state.subview = "reschedule"; render();
-  };
-  if ($("chat-drop-btn")) $("chat-drop-btn").onclick = () => {
-    req.status = "Cancelled";
-    state.toast = { text: "Session cancelled.", undoFn: () => { req.status = "PartnerCancelled"; } };
-    state.subview = null; state.tab = "explore"; render();
-  };
+
+  if ($("confirm-btn")) {
+    $("confirm-btn").onclick = () => { req.status = "Confirmed"; render(); };
+  }
+  if ($("complete-btn")) {
+    $("complete-btn").onclick = () => { req.status = "Completed"; state.subview = "completed"; render(); };
+  }
+  if ($("chat-resched-btn")) {
+    $("chat-resched-btn").onclick = () => {
+      state.slot = req.peer.slots.find((s) => s !== req.slot) || req.peer.slots[0];
+      state.topic = req.topic;
+      state.attachedPdf = req.attachedPdf || null;
+      state.note = "Online room works well — let us still go over the exam slides.";
+      state.composeError = null;
+      state.tab = "requests";
+      state.subview = "reschedule";
+      render();
+    };
+  }
+  if ($("chat-drop-btn")) {
+    $("chat-drop-btn").onclick = () => {
+      req.status = "Cancelled";
+      state.toast = {
+        text: "Session cancelled.",
+        actionLabel: "Undo",
+        actionFn: () => { req.status = "PartnerCancelled"; }
+      };
+      state.subview = null;
+      state.tab = "explore";
+      render();
+    };
+  }
 }
 
 function renderCompleted(vp) {
   const req = state.requests.find((r) => r.id === state.reqId);
   if (!req) { state.subview = null; render(); return; }
   const saved = state.savedPeers.has(req.peer.id);
-  vp.innerHTML = `<section class="banner banner-ok" style="padding:14px;">
+
+  vp.innerHTML = `<section class="banner banner-ok">
       <h3>Study session completed</h3>
-      <p>You and ${esc(req.peer.name)} covered <strong>${esc(req.topic)}</strong> (${esc(req.slot)}).</p>
+      <p class="body-text">You and ${esc(req.peer.name)} covered <strong>${esc(req.topic)}</strong> (${esc(req.slot)}).</p>
     </section>
 
     <section class="card">
@@ -1579,42 +3314,154 @@ function renderCompleted(vp) {
       <button type="button" class="btn btn-secondary" id="save-buddy-btn">${SFSymbol.bookmark}<span>${saved ? "Saved to study partners" : "Save " + esc(req.peer.name.split(" ")[0]) + " for future exams"}</span></button>
       <button type="button" class="btn btn-primary" id="done-explore-btn">Back to Explore</button>
     </div>`;
-  $("save-buddy-btn").onclick = () => { if (saved) state.savedPeers.delete(req.peer.id); else state.savedPeers.add(req.peer.id); render(); };
-  $("done-explore-btn").onclick = () => { state.subview = null; state.tab = "explore"; render(); };
+
+  $("save-buddy-btn").onclick = () => {
+    if (saved) state.savedPeers.delete(req.peer.id);
+    else state.savedPeers.add(req.peer.id);
+    render();
+  };
+  $("done-explore-btn").onclick = () => {
+    state.subview = null;
+    state.tab = "explore";
+    render();
+  };
 }
 
 function resetAll() {
-  state.tab = "explore"; state.subview = null; state.goal = "together";
-  state.moreFiltersOpen = false; state.classmatesListOpen = true;
+  clearAllTimers();
+  state.auth = "signed_out";
+  state.signupEmail = "";
+  state.signupError = null;
+  state.profileError = null;
+  state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", place: "Social Sciences Library" };
+  state.user = defaultProfile();
+  state.tab = "explore";
+  state.subview = null;
+  state.backReturnTab = "explore";
+  state.goal = "together";
+  state.moreFiltersOpen = false;
+  state.classmatesListOpen = true;
   state.expandedPeers = new Set([1]);
   state.filters = defaultFilters();
-  state.peerId = null; state.reqId = null; state.slot = ""; state.topic = ""; state.note = "";
-  state.sharePdf = true; state.errorMsg = ""; state.toast = null; state.fromExplore = false;
-  state.requests = []; state.blocked.clear(); state.savedPeers.clear();
+  state.peerId = null;
+  state.reqId = null;
+  state.slot = "";
+  state.topic = "";
+  state.note = "";
+  state.bookNow = false;
+  state.attachedPdf = null;
+  state.composeError = null;
+  state.toast = null;
+  state.fromExplore = false;
+  state.requests = [];
+  state.blocked.clear();
+  state.savedPeers.clear();
   render();
 }
 
 document.querySelectorAll(".tab-btn").forEach((b) => {
-  b.onclick = () => { state.toast = null; state.errorMsg = ""; state.tab = b.dataset.tab; state.subview = null; render(); };
+  b.onclick = () => {
+    state.toast = null;
+    state.composeError = null;
+    state.profileError = null;
+    state.tab = b.dataset.tab;
+    state.subview = null;
+    render();
+  };
 });
+
+/* Desktop Stage Tester Controls (outside phone frame) */
 $("hud-reset-btn").onclick = resetAll;
-$("act-close-verify").onclick = () => { $("verify-sheet").hidden = true; };
+
+$("hud-preview-out").onclick = () => {
+  clearAllTimers();
+  state.auth = "signed_out";
+  state.signupError = null;
+  state.subview = null;
+  state.toast = null;
+  render();
+};
+
+$("hud-preview-in").onclick = () => {
+  state.auth = "signed_in";
+  state.signupError = null;
+  state.profileError = null;
+  state.subview = null;
+  state.tab = "explore";
+  state.toast = null;
+  render();
+};
+
+$("hud-rain-btn").onclick = () => {
+  clearAllTimers();
+  state.auth = "signed_in";
+  let req = state.requests.find((r) => ["Accepted", "Confirmed", "Pending"].includes(r.status) && !state.blocked.has(r.peer.id));
+  if (!req) {
+    const maja = PEERS[0];
+    req = {
+      id: Date.now(),
+      peer: maja,
+      slot: maja.slots[0],
+      topic: maja.topic,
+      note: "Let us quiz Weeks 1–8 together.",
+      attachedPdf: null,
+      goalLabel: GOALS.together.label,
+      status: "Confirmed",
+      expiresAt: Date.now() + 60 * 60 * 1000,
+      chat: [
+        { mine: false, who: maja.name, text: `Hi Žan, ${maja.slots[0]} works well for me.` }
+      ]
+    };
+    state.requests.unshift(req);
+  }
+  state.reqId = req.id;
+  req.status = "PartnerCancelled";
+  req.chat.push({
+    mine: false,
+    who: req.peer.name,
+    text: "Heavy rain just started in Ljubljana and I cannot bike to campus in time. Could we switch to the online study room slot?"
+  });
+  state.toast = { text: `${req.peer.name} asked to reschedule due to rain.` };
+  state.subview = null;
+  state.tab = "requests";
+  render();
+};
+
+/* Safety Sheet Controls */
 $("act-close-safety").onclick = () => { $("safety-sheet").hidden = true; };
+
 $("act-cancel-req").onclick = () => {
-  const req = state.requests.find((r) => r.id === state.reqId), prev = req ? req.status : null;
+  const req = state.requests.find((r) => r.id === state.reqId);
+  const prev = req ? req.status : null;
   if (req) req.status = "Cancelled";
   $("safety-sheet").hidden = true;
-  state.toast = { text: "Session cancelled.", undoFn: req ? () => { req.status = prev; } : null };
-  state.subview = null; state.tab = "explore"; render();
+  state.toast = {
+    text: "Session cancelled.",
+    actionLabel: req ? "Undo" : "",
+    actionFn: req ? () => { req.status = prev; } : null
+  };
+  state.subview = null;
+  state.tab = "explore";
+  render();
 };
+
 $("act-block-peer").onclick = () => {
-  const req = state.requests.find((r) => r.id === state.reqId), peer = req ? req.peer : null, prev = req ? req.status : null;
+  const req = state.requests.find((r) => r.id === state.reqId);
+  const peer = req ? req.peer : null;
+  const prev = req ? req.status : null;
   if (peer) state.blocked.add(peer.id);
   if (req) req.status = "Cancelled";
   $("safety-sheet").hidden = true;
-  state.toast = { text: (peer ? peer.name : "Student") + " blocked.", undoFn: peer ? () => { state.blocked.delete(peer.id); if (req) req.status = prev; } : null };
-  state.subview = null; state.tab = "explore"; render();
+  state.toast = {
+    text: `${peer ? peer.name : "Student"} blocked and hidden.`,
+    actionLabel: peer ? "Undo" : "",
+    actionFn: peer ? () => { state.blocked.delete(peer.id); if (req) req.status = prev; } : null
+  };
+  state.subview = null;
+  state.tab = "explore";
+  render();
 };
+
 render();
 </script>
 </body>
