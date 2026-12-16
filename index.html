@@ -12,7 +12,7 @@
 :root {
   --ios-bg: #F2F2F7;
   --ios-card: #FFFFFF;
-  --ios-fill: rgba(118, 118, 128, 0.12);
+  --ios-fill: rgba(118, 118, 128, 0.14);
   --ios-fill-soft: #EFEFF4;
   --ios-sep: rgba(60, 60, 67, 0.14);
   --ink: #1C1C1E;
@@ -254,7 +254,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   flex-shrink: 0;
 }
 
-/* Avatar-only top-right profile button (no text name) */
+/* Avatar-only top-right profile button */
 .avatar-nav-btn {
   width: 44px;
   height: 44px;
@@ -304,7 +304,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 .ios-nav-btn.danger { color: var(--red); }
 
-/* Dedicated Floating Toast Overlay inside Phone Frame */
+/* Floating Toast Overlay */
 .toast-layer {
   position: absolute;
   top: 102px;
@@ -341,16 +341,16 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   flex-shrink: 0;
 }
 
-/* Scrollable Viewport */
+/* Scrollable Viewport with slim scrollbar so 390px frame is never squeezed */
 .viewport {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 16px 16px 24px;
+  padding: 14px 14px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   scrollbar-width: thin;
   scrollbar-color: rgba(60, 60, 67, 0.22) transparent;
 }
@@ -368,7 +368,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 
 .viewport:not(.chat-mode) > * { flex-shrink: 0; }
 
-/* Fixed Flex-Column Chat Viewport */
 .viewport.chat-mode {
   overflow: hidden;
   padding: 0;
@@ -391,7 +390,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   gap: 4px;
 }
 
-/* Clean Cardless User Header ("remove card of user, leave avatar and name") */
+/* Clean Cardless User Header */
 .user-inline-header {
   display: flex;
   align-items: center;
@@ -420,7 +419,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .card {
   background: var(--ios-card);
   border-radius: 16px;
-  padding: 15px;
+  padding: 14px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(60, 60, 67, 0.11);
 }
@@ -436,18 +435,18 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 }
 
 .subhead {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--secondary);
   text-transform: uppercase;
   letter-spacing: 0.035em;
-  margin: 0 0 8px;
+  margin: 0 0 7px;
   display: block;
 }
 
 .body-text {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.42;
   color: var(--ink);
 }
@@ -491,32 +490,26 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   margin-top: 2px;
 }
 
-/* Segmented Control (Full-width proportional sizing with >=44px tap targets) */
-.mode-section {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
+/* Segmented Control inside white card with balanced proportional padding */
 .segmented {
   display: flex;
   align-items: stretch;
   gap: 4px;
-  background: rgba(118, 118, 128, 0.15);
+  background: var(--ios-fill);
   padding: 4px;
-  border-radius: 13px;
+  border-radius: 11px;
 }
 
 .seg-btn {
   flex: 1 1 auto;
-  min-height: 44px;
+  min-height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
-  font-size: 14px;
+  font-size: 13.2px;
   font-weight: 500;
   color: var(--ink);
-  padding: 8px 10px;
+  padding: 7px 8px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -528,18 +521,16 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   background: var(--ios-card);
   color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 }
 
 .mode-hint {
-  margin: 0;
-  padding: 0 2px;
+  margin: 8px 0 0;
   font-size: 13.5px;
-  line-height: 1.38;
   color: var(--secondary);
 }
 
-/* Form Controls & Custom iOS Select Arrow (Fixes clipping bug) */
+/* Compact Form Controls (Sized so ZERO dropdown options ever clip with "...") */
 .filter-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -549,49 +540,50 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
 .field.full { grid-column: 1 / -1; }
 
 .field label, .form-label {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--secondary);
 }
 
 select, input[type="text"], input[type="email"], input[type="date"], input[type="time"], textarea {
   width: 100%;
-  min-height: 46px;
-  padding: 8px 11px;
+  min-height: 42px;
+  padding: 6px 10px;
   border: 1px solid rgba(60, 60, 67, 0.22);
-  border-radius: 11px;
+  border-radius: 10px;
   background-color: var(--ios-bg);
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--ink);
 }
 
-input[type="date"], input[type="time"] {
-  padding: 8px 10px;
-  font-size: 14px;
+.filter-grid select,
+.filter-grid input[type="text"],
+.filter-grid input[type="date"],
+.filter-grid input[type="time"] {
+  font-size: 13px;
+  min-height: 41px;
 }
 
 select {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 30px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23515158' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23515158' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 8px center;
 }
 
 textarea {
-  min-height: 78px;
+  min-height: 76px;
   padding: 10px 12px;
+  font-size: 14.5px;
   resize: vertical;
 }
 
@@ -599,18 +591,18 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 10px;
-  padding-top: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
   border-top: 1px solid var(--ios-sep);
 }
 
 .more-toggle {
-  min-height: 40px;
+  min-height: 38px;
   border: 0;
   background: transparent;
   padding: 4px 0;
   color: var(--tint);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -618,39 +610,23 @@ textarea {
 }
 
 .reset-inline {
-  min-height: 40px;
+  min-height: 38px;
   border: 0;
   background: transparent;
-  padding: 4px 8px;
-  color: var(--tint);
-  font-size: 13.5px;
+  padding: 4px 6px;
+  color: var(--secondary);
+  font-size: 13px;
   font-weight: 600;
 }
 
-/* Active filter summary bar ("clear feature - what has been done") */
-.active-filter-bar {
+.filter-actions {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 7px;
   margin-top: 8px;
 }
 
-.filter-tag {
-  min-height: 30px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid #B9D7F2;
-  background: var(--tint-soft);
-  color: var(--tint-hover);
-  font-size: 12.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-/* Meeting Place Pills + Custom Input -> Live Suggestions */
+/* Meeting Place & Study Style Pills + Custom Input -> Live Suggestions */
 .place-pills {
   display: flex;
   flex-wrap: wrap;
@@ -658,17 +634,17 @@ textarea {
 }
 
 .place-pill {
-  min-height: 40px;
-  padding: 6px 11px;
+  min-height: 38px;
+  padding: 6px 10px;
   border-radius: 10px;
   border: 1px solid rgba(60, 60, 67, 0.2);
   background: var(--ios-bg);
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .place-pill[aria-pressed="true"] {
@@ -678,27 +654,37 @@ textarea {
   font-weight: 600;
 }
 
-.custom-place-box {
-  margin-top: 8px;
+.custom-input-box {
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+.custom-inline-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.custom-inline-row input {
+  flex: 1;
+}
+
 .suggest-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .suggest-chip {
-  min-height: 32px;
-  padding: 4px 10px;
+  min-height: 30px;
+  padding: 4px 9px;
   border-radius: 999px;
   border: 1px solid rgba(60, 60, 67, 0.18);
   background: #FFFFFF;
   color: var(--secondary);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -715,22 +701,22 @@ textarea {
 .chip-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .choice-chip {
-  min-height: 38px;
-  padding: 6px 12px;
+  min-height: 36px;
+  padding: 5px 11px;
   border-radius: 10px;
   border: 1px solid rgba(60, 60, 67, 0.2);
   background: var(--ios-bg);
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   text-align: left;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .choice-chip[aria-pressed="true"] {
@@ -748,7 +734,7 @@ textarea {
 }
 
 .free-slot-item {
-  min-height: 46px;
+  min-height: 44px;
   padding: 8px 10px 8px 12px;
   border-radius: 11px;
   background: var(--ios-bg);
@@ -757,12 +743,12 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .icon-btn-remove {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   border: 0;
   background: rgba(196, 30, 30, 0.1);
@@ -779,15 +765,15 @@ textarea {
 /* Buttons */
 .btn {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 16px;
+  min-height: 46px;
+  padding: 9px 14px;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   text-align: center;
   border: 0;
 }
@@ -795,7 +781,7 @@ textarea {
 .btn-sm {
   min-height: 40px;
   padding: 6px 12px;
-  font-size: 14px;
+  font-size: 13.5px;
   border-radius: 10px;
 }
 
@@ -830,7 +816,7 @@ textarea {
   gap: 8px;
 }
 
-/* Section Header & Expandable Student Cards */
+/* Section Header & Expandable Student Cards (Restored clean horizontal layout, zero text clipping) */
 .list-head {
   display: flex;
   align-items: center;
@@ -839,7 +825,7 @@ textarea {
 }
 
 .section-toggle {
-  min-height: 38px;
+  min-height: 36px;
   border: 0;
   background: transparent;
   padding: 4px 0;
@@ -854,7 +840,7 @@ textarea {
 }
 
 .expand-all-btn {
-  min-height: 38px;
+  min-height: 36px;
   border: 0;
   background: transparent;
   padding: 4px 0;
@@ -886,15 +872,14 @@ textarea {
   border: 0;
   background: transparent;
   text-align: left;
-  padding: 11px 14px 13px;
+  padding: 12px 14px 13px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .peer-summary:hover { background: rgba(15, 111, 184, 0.025); }
 
-/* Dedicated top line for Exam Urgency badge aligned top-right */
 .peer-card-topline {
   width: 100%;
   display: flex;
@@ -906,23 +891,16 @@ textarea {
 .peer-top-left-tags {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
-.peer-summary-main {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.peer-name-row {
+.peer-summary-row {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 11px;
 }
 
 .avatar-wrap {
@@ -951,7 +929,7 @@ textarea {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .peer-name {
@@ -967,28 +945,34 @@ textarea {
 .peer-summary-course {
   font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.32;
+  line-height: 1.3;
   color: var(--tint);
   word-break: break-word;
 }
 
 .peer-summary-slot {
-  width: 100%;
-  margin-top: 2px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: var(--ios-bg);
-  font-size: 13px;
-  line-height: 1.35;
+  font-size: 12.5px;
+  line-height: 1.34;
   color: var(--secondary);
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
 }
 
 .peer-summary-slot .sf-icon {
   margin-top: 2px;
-  color: var(--tint);
+}
+
+.peer-pref-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tint-hover);
+  background: var(--tint-soft);
+  border-radius: 8px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .chevron-pill {
@@ -1014,7 +998,7 @@ textarea {
   border-top: 1px solid var(--ios-sep);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   background: #FAFBFD;
 }
 
@@ -1030,21 +1014,21 @@ textarea {
 
 .peer-focus {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 14.5px;
+  line-height: 1.38;
   color: var(--ink);
   font-weight: 500;
 }
 
 .meta-table {
   display: grid;
-  gap: 7px;
-  font-size: 13.5px;
+  gap: 6px;
+  font-size: 13px;
   color: var(--secondary);
   background: var(--ios-card);
   border: 1px solid var(--ios-sep);
   border-radius: 12px;
-  padding: 11px 12px;
+  padding: 10px 12px;
 }
 
 .meta-row {
@@ -1065,15 +1049,15 @@ textarea {
 
 .peer-quote {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--secondary);
   font-style: italic;
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
-/* Status Badges (Red if exam soon, Blue if not, Green for booked) */
+/* Status Badges */
 .status-badge {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
@@ -1085,7 +1069,7 @@ textarea {
 
 .mono-timer {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .st-urgent {
@@ -1122,7 +1106,7 @@ textarea {
   background: var(--ios-card);
   border: 1px solid rgba(60, 60, 67, 0.11);
   border-radius: 16px;
-  padding: 18px 16px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1131,7 +1115,7 @@ textarea {
 
 .empty-box h3, .banner h3 {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -1141,7 +1125,7 @@ textarea {
   border: 1px solid #F3B7B7;
   color: var(--ink);
   border-radius: 14px;
-  padding: 14px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1152,7 +1136,7 @@ textarea {
   align-items: flex-start;
   gap: 8px;
   color: var(--red);
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -1160,14 +1144,14 @@ textarea {
 
 .error-why {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink);
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
 .banner {
   border-radius: 14px;
-  padding: 14px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1189,7 +1173,7 @@ textarea {
 
 .banner-ok h3 { color: var(--green); }
 
-/* Interactive Time Slot Cards (Uncheckable radio, checkmark only without "Selected" text) */
+/* Interactive Time Slot Cards */
 .slots {
   display: flex;
   flex-direction: column;
@@ -1198,17 +1182,17 @@ textarea {
 
 .slot-btn {
   width: 100%;
-  min-height: 50px;
-  padding: 9px 14px;
+  min-height: 48px;
+  padding: 8px 12px;
   border-radius: 12px;
   border: 1.5px solid rgba(60, 60, 67, 0.2);
   background: var(--ios-bg);
   text-align: left;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -1224,8 +1208,8 @@ textarea {
 }
 
 .slot-radio {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
   border: 2px solid rgba(60, 60, 67, 0.36);
   background: #FFFFFF;
@@ -1243,6 +1227,7 @@ textarea {
 .slot-label {
   flex: 1;
   min-width: 0;
+  line-height: 1.32;
 }
 
 .slot-only-check {
@@ -1252,15 +1237,15 @@ textarea {
   flex-shrink: 0;
 }
 
-/* Clear Instant-Book Feature Card (Shows explicitly what checking it did) */
+/* Instant-Book Feature Card */
 .instant-box {
   border-radius: 14px;
-  padding: 13px 14px;
+  padding: 12px 14px;
   border: 1.5px solid rgba(60, 60, 67, 0.16);
   background: var(--ios-card);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -1278,17 +1263,17 @@ textarea {
 }
 
 .instant-top input[type="checkbox"] {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   accent-color: var(--green);
   flex-shrink: 0;
 }
 
 .instant-effect {
-  font-size: 13px;
-  line-height: 1.38;
-  padding: 7px 10px;
-  border-radius: 9px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  padding: 6px 9px;
+  border-radius: 8px;
   background: var(--ios-bg);
   color: var(--secondary);
   display: flex;
@@ -1302,12 +1287,12 @@ textarea {
   font-weight: 600;
 }
 
-/* Compact PDF Attachment Bar ("only icon for pdf, small text, different background") */
+/* Compact PDF Attachment Bar */
 .pdf-compact-bar {
   background: var(--pdf-bg);
   border: 1px solid var(--pdf-border);
   border-radius: 11px;
-  padding: 9px 11px;
+  padding: 8px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1327,8 +1312,8 @@ textarea {
 }
 
 .pdf-badge-icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
   background: #FFFFFF;
   border: 1px solid var(--pdf-border);
@@ -1367,8 +1352,9 @@ textarea {
 .info-note {
   background: var(--tint-soft);
   border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 13.5px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.36;
   color: var(--ink);
   display: flex;
   align-items: flex-start;
@@ -1392,11 +1378,11 @@ textarea {
   border: 1px solid rgba(60, 60, 67, 0.11);
   background: var(--ios-card);
   border-radius: 16px;
-  padding: 13px 14px;
+  padding: 12px 14px;
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
@@ -1421,7 +1407,7 @@ textarea {
 
 .thread-preview {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -1440,10 +1426,10 @@ textarea {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-/* Chat Fixed Flex-Column Layout (Bottom-Pinned Composer, Avatar instead of Name) */
+/* Chat Fixed Flex-Column Layout */
 .chat-pinned-top {
   flex-shrink: 0;
-  padding: 8px 16px 10px;
+  padding: 8px 14px 10px;
   background: var(--ios-bg);
   border-bottom: 1px solid var(--ios-sep);
   display: flex;
@@ -1455,7 +1441,7 @@ textarea {
   background: var(--ios-card);
   border: 1px solid rgba(60, 60, 67, 0.11);
   border-radius: 12px;
-  padding: 8px 12px;
+  padding: 8px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1466,10 +1452,12 @@ textarea {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 14px 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 67, 0.22) transparent;
 }
 
 .chat-list {
@@ -1490,9 +1478,9 @@ textarea {
 
 .bubble {
   max-width: 80%;
-  padding: 10px 14px;
+  padding: 10px 13px;
   border-radius: 17px;
-  font-size: 15.5px;
+  font-size: 15px;
   line-height: 1.38;
 }
 
@@ -1548,7 +1536,7 @@ textarea {
   background: var(--ios-card);
   border-radius: 22px;
   padding: 8px 14px;
-  font-size: 15.5px;
+  font-size: 15px;
 }
 
 .send-btn {
@@ -1573,13 +1561,13 @@ textarea {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .kv-list li {
-  padding-bottom: 12px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--ios-sep);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.4;
 }
 
@@ -1590,13 +1578,13 @@ textarea {
 
 .kv-key {
   display: block;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--secondary);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
-/* Frosted iOS Tab Bar (Explore, Messages [Merged], Profile [Booked Sessions]) */
+/* Frosted iOS Tab Bar */
 .ios-tabs {
   height: 78px;
   padding: 6px 16px 18px;
@@ -1764,60 +1752,73 @@ textarea {
 </div>
 
 <script>
-/* Consistent 1.9-stroke SF Symbols style vector icons (no emojis) */
 const SFSymbol = {
-  books: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  books: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
   booksLg: '<svg class="sf-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
   shieldCheck: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
   back: '<svg class="sf-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
   chevronDown: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
   chevronRight: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>',
   sliders: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--ios-card)"/><circle cx="15" cy="12" r="2" fill="var(--ios-card)"/><circle cx="10" cy="18" r="2" fill="var(--ios-card)"/></svg>',
+  search: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/></svg>',
   clock: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
   calendar: '<svg class="sf-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><line x1="8" y1="2.8" x2="8" y2="6.2"/><line x1="16" y1="2.8" x2="16" y2="6.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/></svg>',
   pin: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
   cafe: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="5"/><line x1="10" y1="2" x2="10" y2="5"/><line x1="14" y1="2" x2="14" y2="5"/></svg>',
-  room: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>',
   globe: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18"/></svg>',
   editPin: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  sparkles: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg>',
   alert: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="7.5" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>',
-  send: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  send: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
   ellipsis: '<svg class="sf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="8.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/></svg>',
   bookmark: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
   check: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
   close: '<svg class="sf-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   bolt: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-  pdfDoc: '<svg class="sf-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+  pdfDoc: '<svg class="sf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
   cloudRain: '<svg class="sf-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>'
 };
 
-const SIMPLE_PLACES = [
-  { id: "Library", label: "Library", icon: "books" },
-  { id: "Campus café", label: "Campus café", icon: "cafe" },
-  { id: "Study room", label: "Study room", icon: "room" },
-  { id: "Online", label: "Online", icon: "globe" }
+/* Restored original library & venue choices + Custom support */
+const BASE_PLACES = [
+  "Social Sciences Library",
+  "Campus cafe",
+  "Online study room"
 ];
 
 const PLACE_SUGGESTIONS = [
-  "Library",
-  "Reading room",
-  "Study room",
-  "Campus café",
   "Central Library (CTK)",
   "National Library (NUK)",
-  "Lobby tables",
-  "Dorm study room",
+  "Rosa Slon",
+  "Library reading room",
   "Online (Zoom)",
-  "Online (Discord)",
-  "Online (Teams)"
+  "Online (Discord)"
+];
+
+/* Expanded, concise Study Styles (all fit cleanly with zero "..." + Custom support) */
+const BASE_STYLES = [
+  "Peer quizzing",
+  "1h exam check",
+  "Body doubling",
+  "Past exams",
+  "Slide review",
+  "Problem solving",
+  "Flashcards"
+];
+
+const STYLE_SUGGESTIONS = [
+  "Oral exam rehearsal",
+  "R script debugging",
+  "Mind mapping",
+  "Formula sheet check",
+  "Essay outlining"
 ];
 
 function placeIcon(place) {
   const p = String(place || "").toLowerCase();
   if (p.includes("online") || p.includes("zoom") || p.includes("discord") || p.includes("teams")) return SFSymbol.globe;
-  if (p.includes("caf")) return SFSymbol.cafe;
-  if (p.includes("room") || p.includes("lobby") || p.includes("dorm")) return SFSymbol.room;
-  if (p.includes("library") || p.includes("ctk") || p.includes("nuk")) return SFSymbol.books;
+  if (p.includes("caf") || p.includes("slon")) return SFSymbol.cafe;
+  if (p.includes("library") || p.includes("ctk") || p.includes("nuk") || p.includes("reading")) return SFSymbol.books;
   return SFSymbol.pin;
 }
 
@@ -1829,6 +1830,10 @@ const toMins = (hhmm) => {
   if (!hhmm || !hhmm.includes(":")) return null;
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;
+};
+const minsToHHMM = (mins) => {
+  const clamped = Math.min(23 * 60 + 45, Math.max(0, mins));
+  return `${pad2(Math.floor(clamped / 60))}:${pad2(clamped % 60)}`;
 };
 
 const BASE_NOW = new Date();
@@ -1856,10 +1861,10 @@ const makeSlot = (dateISO, dayLbl, start, end, place) => ({
   label: `${dayLbl}, ${start}-${end} · ${place}`
 });
 
-function formatSlotWithPlace(slotLabel, customPlace) {
+function formatSlotWithPlace(slotLabel, chosenPlace) {
   if (!slotLabel) return "";
   const timeOnly = slotLabel.split(" · ")[0];
-  const place = (customPlace || "").trim() || slotLabel.split(" · ")[1] || "Library";
+  const place = (chosenPlace || "").trim() || slotLabel.split(" · ")[1] || "Social Sciences Library";
   return `${timeOnly} · ${place}`;
 }
 
@@ -1883,7 +1888,6 @@ function formatSlotShort(slotLabel) {
   return "your selected slot";
 }
 
-/* Fixed SVG layering: back hair behind face circle, front bangs ON TOP of forehead */
 function avatarSVG(cfg, size = 46) {
   const backHair = {
     bob: `<path d="M12.2 23c0-8.8 5.2-13.5 11.8-13.5S35.8 14.2 35.8 23v6.5c0 1.6-1.1 2.5-2.6 2.5H14.8c-1.5 0-2.6-.9-2.6-2.5V23z" fill="${cfg.hair}"/>`,
@@ -1917,7 +1921,7 @@ function avatarSVG(cfg, size = 46) {
 
 const ZAN_AVATAR = { bg: "#DCEEFF", shirt: "#0F6FB8", skin: "#F3C9A8", hair: "#4A3525", style: "short", glasses: true };
 
-const MASTER_COURSES = [
+const BASE_COURSES = [
   "Social Sciences Research Methods",
   "Statistical Programming",
   "Analysis of Large Networks",
@@ -1925,7 +1929,7 @@ const MASTER_COURSES = [
   "Global Governance",
   "Theories of European Integration",
   "Analysis of Contemporary Conflicts",
-  "Microeconomics for Marketing and Public Relations",
+  "Microeconomics for Marketing & PR",
   "Data Journalism",
   "Economic Sociology",
   "Ethnography of Digital Media",
@@ -1933,106 +1937,108 @@ const MASTER_COURSES = [
   "Cultures of Violence"
 ];
 
+/* Concise Master's programme labels so every option fits cleanly without "..." */
 const MASTER_PROGRAMMES = [
-  "Master of Social Informatics",
-  "Master of European Studies",
-  "Master of International Relations",
-  "Political Science - Political Theory, Global and Strategic Studies",
-  "Media and Communication Studies",
-  "Marketing Communication and Public Relations",
-  "Defence and Security Studies",
+  "Social Informatics",
+  "European Studies",
+  "International Relations",
+  "Political Science & Global Studies",
+  "Media & Communication Studies",
+  "Marketing Communication & PR",
+  "Defence & Security Studies",
   "Journalism",
   "Sociology",
-  "Sociology - Management of Human Resources, Knowledge and Organizations",
+  "Sociology (HR & Organizations)",
   "Cultural Studies",
-  "Joint Master's Degree Programme in Digital Linguistics",
-  "European Master's Degree in Human Rights and Democratisation (E.MA)"
+  "Digital Linguistics",
+  "Human Rights & Democratisation"
 ];
 
 const PEERS = [
   {
     id: 1, name: "Maja K.", initials: "MK",
     avatar: { bg: "#E0F2FE", shirt: "#0F6FB8", skin: "#F5CEB0", hair: "#5B3A29", style: "bob", glasses: false },
-    programme: "Master of Social Informatics", year: "Year 2",
+    programme: "Social Informatics", year: "Year 2",
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Sampling designs, linear regression outputs & lecture PDFs",
     availability: `${TOMORROW_LBL}, 14:00-15:30`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "17:30", "19:00", "Online"),
-      makeSlot(DAY2_ISO, DAY2_LBL, "10:00", "11:30", "Study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "17:30", "19:00", "Online study room"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "10:00", "11:30", "Social Sciences Library")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", spot: "Library",
+    language: "Slovenian", style: "Peer quizzing",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "No ego about who knows more. Let us walk through the lecture PDFs together, quiz each other on missing parts, and connect concepts logically.",
     prep: "Summarized Weeks 1-8 lecture slides; wants to compare gaps before tomorrow's exam."
   },
   {
     id: 2, name: "Tilen R.", initials: "TR",
     avatar: { bg: "#E7F5EE", shirt: "#18794E", skin: "#EBBF9E", hair: "#2C221E", style: "short", glasses: true },
-    programme: "Master of Social Informatics", year: "Year 1",
+    programme: "Social Informatics", year: "Year 1",
     goal: "together", examNote: "1h check today", examSoon: true, instantConfirm: true,
     subject: "Analysis of Large Networks",
     topic: "1-hour pre-exam check on centrality metrics & Pajek outputs",
     availability: `${TODAY_LBL}, 16:00-17:00`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "16:00", "17:00", "Campus café"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "11:00", "12:00", "Library")
+      makeSlot(TODAY_ISO, TODAY_LBL, "16:00", "17:00", "Campus cafe"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "11:00", "12:00", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "19:30", "21:00", "Online study room")
     ],
-    language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", spot: "Campus café",
+    language: "Slovenian", style: "1h exam check",
+    level: "Same level", format: "In-person (campus)", spot: "Campus cafe",
     attitude: "An hour right before the exam is best to compare what others caught in the slides that I missed, without getting off-topic.",
     prep: "Reviewed network blockmodeling notes and past written questions."
   },
   {
     id: 3, name: "Anže P.", initials: "AP",
     avatar: { bg: "#FFF3E6", shirt: "#A85B00", skin: "#F2C7A6", hair: "#7A5438", style: "part", glasses: false },
-    programme: "Master of Social Informatics", year: "Year 2",
+    programme: "Social Informatics", year: "Year 2",
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "R vectorization, simulation loops & past exam scripts",
     availability: `${TOMORROW_LBL}, 13:30-15:00`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:30", "15:00", "Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:30", "15:00", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online study room")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", spot: "Library",
+    language: "Slovenian", style: "Problem solving",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Debugging simulation loops side by side is twice as fast as staring at R errors alone.",
     prep: "Solved Weeks 1-8 lab scripts; checking Monte Carlo tasks."
   },
   {
     id: 4, name: "Elena V.", initials: "EV",
     avatar: { bg: "#EDE7FB", shirt: "#5E46B8", skin: "#F4CEB2", hair: "#3B2820", style: "bun", glasses: true },
-    programme: "Master of European Studies", year: "Year 1",
+    programme: "European Studies", year: "Year 1",
     goal: "together", examNote: "Exam in 5 days", examSoon: false, instantConfirm: true,
     subject: "Theories of European Integration",
     topic: "Neofunctionalism vs. liberal intergovernmentalism essay cases",
     availability: `${TOMORROW_LBL}, 15:00-16:30`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:30", "Study room"),
-      makeSlot(DAY2_ISO, DAY2_LBL, "17:00", "18:30", "Online")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:30", "Social Sciences Library"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "17:00", "18:30", "Online study room")
     ],
-    language: "English", style: "Quizzing & logical associations",
-    level: "Same level", spot: "Study room",
+    language: "English", style: "Slide review",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Talking through integration theories out loud makes essay arguments stick much faster than re-reading PDFs alone.",
     prep: "Outlined seminar readings from Weeks 1-9."
   },
   {
     id: 5, name: "Nejc B.", initials: "NB",
     avatar: { bg: "#E0F4F6", shirt: "#0E7480", skin: "#E7B792", hair: "#2B221E", style: "curly", glasses: false },
-    programme: "Sociology - Management of Human Resources, Knowledge and Organizations", year: "Year 1",
+    programme: "Sociology (HR & Organizations)", year: "Year 1",
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Social Sciences Research Methods",
     topic: "1-hour pre-exam check on factor analysis & survey validity",
     availability: `${TODAY_LBL}, 17:00-18:00`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "17:00", "18:00", "Campus café"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "10:30", "11:30", "Library")
+      makeSlot(TODAY_ISO, TODAY_LBL, "17:00", "18:00", "Campus cafe"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "10:30", "11:30", "Social Sciences Library")
     ],
-    language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", spot: "Campus café",
+    language: "Slovenian", style: "Past exams",
+    level: "Same level", format: "In-person (campus)", spot: "Campus cafe",
     attitude: "Focused 60-minute review to quiz key methodology definitions and compare formula sheets.",
     prep: "Completed past exam exercises; ready for rapid gap check."
   },
@@ -2045,113 +2051,113 @@ const PEERS = [
     topic: "Exploratory data cleaning, tidyverse joins & summary tables",
     availability: `${TODAY_LBL}, 19:00-20:30`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:30", "Online"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online")
+      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:30", "Online study room"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online study room")
     ],
-    language: "English", style: "Silent body doubling",
-    level: "Same level", spot: "Online",
+    language: "English", style: "Body doubling",
+    level: "Same level", format: "Online", spot: "Online study room",
     attitude: "Working quietly on a call from our own desks keeps me focused and accountable without distractions.",
     prep: "Working through lab notebooks 1-4 and practice datasets."
   },
   {
     id: 7, name: "David H.", initials: "DH",
     avatar: { bg: "#EEF2D9", shirt: "#5E6B1F", skin: "#F1C5A2", hair: "#8B5E3C", style: "short", glasses: false },
-    programme: "Marketing Communication and Public Relations", year: "Year 1",
+    programme: "Marketing Communication & PR", year: "Year 1",
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
-    subject: "Microeconomics for Marketing and Public Relations",
+    subject: "Microeconomics for Marketing & PR",
     topic: "Price elasticity problems, market structures & consumer choice",
     availability: `${TOMORROW_LBL}, 13:00-14:30`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:00", "14:30", "Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:15", "Online")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:00", "14:30", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:15", "Online study room")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", spot: "Library",
+    language: "Slovenian", style: "Problem solving",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Looking to compare graph derivations step by step so neither of us misses a sign on tomorrow's exam.",
     prep: "Completed all seminar problem sets; reviewing elasticity graphs."
   },
   {
     id: 8, name: "Lara G.", initials: "LG",
     avatar: { bg: "#FCE8E6", shirt: "#B43C3C", skin: "#F6D4B8", hair: "#9C6B3B", style: "bob", glasses: true },
-    programme: "Joint Master's Degree Programme in Digital Linguistics", year: "Year 1 (Exchange)",
+    programme: "Digital Linguistics", year: "Year 1 (Exchange)",
     goal: "together", examNote: "Exam in 6 days", examSoon: false, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Silent focus block on R data frames & custom functions",
     availability: `${TODAY_LBL}, 18:30-20:00`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "18:30", "20:00", "Online"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:30", "Online")
+      makeSlot(TODAY_ISO, TODAY_LBL, "18:30", "20:00", "Online study room"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:30", "Online study room")
     ],
-    language: "English", style: "Silent body doubling",
-    level: "Same level", spot: "Online",
+    language: "English", style: "Body doubling",
+    level: "Same level", format: "Online", spot: "Online study room",
     attitude: "Prefers quiet co-working blocks with 15 minutes at the end to compare solutions.",
     prep: "Re-running practice exam R notebooks."
   },
   {
     id: 9, name: "Petra N.", initials: "PN",
     avatar: { bg: "#E0F2FE", shirt: "#0B5894", skin: "#E9BA96", hair: "#4A2F24", style: "bun", glasses: false },
-    programme: "Defence and Security Studies", year: "Year 1",
+    programme: "Defence & Security Studies", year: "Year 1",
     goal: "together", examNote: "Colloquium next wk", examSoon: false, instantConfirm: false,
     subject: "Terrorism and Counter-Terrorism",
     topic: "Radicalization frameworks, EU counter-terrorism strategy & cases",
     availability: `${DAY2_LBL}, 11:00-12:30`,
     slotData: [
-      makeSlot(DAY2_ISO, DAY2_LBL, "11:00", "12:30", "Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:30", "17:30", "Campus café")
+      makeSlot(DAY2_ISO, DAY2_LBL, "11:00", "12:30", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:30", "17:30", "Campus cafe")
     ],
-    language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", spot: "Library",
+    language: "Slovenian", style: "Flashcards",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Prefer a structured 60-minute review comparing case-study notes before the colloquium.",
     prep: "Condensed required winter-term articles into a 6-page summary."
   },
   {
     id: 10, name: "Nina V.", initials: "NV",
     avatar: { bg: "#E7F5EE", shirt: "#18794E", skin: "#F3CCB0", hair: "#6E4730", style: "bob", glasses: true },
-    programme: "Master of Social Informatics", year: "Year 2",
+    programme: "Social Informatics", year: "Year 2",
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Explaining regression outputs, sampling & hypothesis tests",
     availability: `${TOMORROW_LBL}, 15:00-16:15`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "Library"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:30", "19:30", "Online")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "Social Sciences Library"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:30", "19:30", "Online study room")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Higher level (passed exam)", spot: "Library",
+    language: "Slovenian", style: "Peer quizzing",
+    level: "Passed exam", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Passed this course last winter. Explaining methodology reinforces my own stats thesis work.",
     prep: "Send the PDF slides or questions you find hardest beforehand so I can prepare examples."
   },
   {
     id: 11, name: "Gregor M.", initials: "GM",
     avatar: { bg: "#FFF3E6", shirt: "#A85B00", skin: "#E5B48F", hair: "#2B211B", style: "part", glasses: true },
-    programme: "Master of Social Informatics", year: "Year 2",
+    programme: "Social Informatics", year: "Year 2",
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Debugging R functions, apply() families & Monte Carlo tasks",
     availability: `${TOMORROW_LBL}, 14:00-15:15`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:15", "Study room"),
-      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:00", "Online")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:15", "Social Sciences Library"),
+      makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:00", "Online study room")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Higher level (passed exam)", spot: "Study room",
+    language: "Slovenian", style: "Problem solving",
+    level: "Passed exam", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Happy to explain vectorization tricks without lecturing like a professor.",
     prep: "Has clean worked solutions from last year's exam."
   },
   {
     id: 12, name: "Luka K.", initials: "LK",
     avatar: { bg: "#EDE7FB", shirt: "#5E46B8", skin: "#F1C6A5", hair: "#593E2B", style: "short", glasses: false },
-    programme: "Master of International Relations", year: "Year 2",
+    programme: "International Relations", year: "Year 2",
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: true,
     subject: "Global Governance",
     topic: "Multilateral regime complexes, UN reform & exam essay structure",
     availability: `${TODAY_LBL}, 18:00-19:15`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "18:00", "19:15", "Online"),
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:15", "Online")
+      makeSlot(TODAY_ISO, TODAY_LBL, "18:00", "19:15", "Online study room"),
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:15", "Online study room")
     ],
-    language: "English", style: "1-hour pre-exam gap check",
-    level: "Higher level (passed exam)", spot: "Online",
+    language: "English", style: "Past exams",
+    level: "Passed exam", format: "Online", spot: "Online study room",
     attitude: "Happy to walk through how to structure comparative Global Governance essays without lecturing.",
     prep: "Has clean theory comparison tables from last year."
   },
@@ -2164,43 +2170,43 @@ const PEERS = [
     topic: "Embeddedness, Polanyi & institutional political economy readings",
     availability: `${TOMORROW_LBL}, 12:00-13:15`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:00", "13:15", "Campus café")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:00", "13:15", "Campus cafe")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Higher level (passed exam)", spot: "Campus café",
+    language: "Slovenian", style: "Slide review",
+    level: "Passed exam", format: "In-person (campus)", spot: "Campus cafe",
     attitude: "Glad to help connect classical texts to contemporary exam prompts.",
     prep: "Has annotated reading notes for all winter-term authors."
   },
   {
     id: 14, name: "Marco B.", initials: "MB",
     avatar: { bg: "#FCE8E6", shirt: "#B43C3C", skin: "#E5B38D", hair: "#1F1916", style: "short", glasses: false },
-    programme: "Defence and Security Studies", year: "Year 1 (Exchange)",
+    programme: "Defence & Security Studies", year: "Year 1 (Exchange)",
     goal: "ask", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Analysis of Contemporary Conflicts",
     topic: "Conflict escalation models, asymmetric warfare & regional cases",
     availability: `${TOMORROW_LBL}, 14:30-16:00`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:30", "16:00", "Library"),
-      makeSlot(DAY2_ISO, DAY2_LBL, "15:00", "16:30", "Study room")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:30", "16:00", "Social Sciences Library"),
+      makeSlot(DAY2_ISO, DAY2_LBL, "15:00", "16:30", "Social Sciences Library")
     ],
-    language: "English", style: "Quizzing & logical associations",
-    level: "Same level", spot: "Library",
+    language: "English", style: "Peer quizzing",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "New in Ljubljana and anxious studying alone; looking for someone who knows the conflict frameworks well.",
     prep: "Prepared slide notes; stuck on comparative conflict typologies."
   },
   {
     id: 15, name: "Klara Z.", initials: "KZ",
     avatar: { bg: "#FDE8F3", shirt: "#A83874", skin: "#F5D0B5", hair: "#875938", style: "bob", glasses: false },
-    programme: "Media and Communication Studies", year: "Year 1",
+    programme: "Media & Communication Studies", year: "Year 1",
     goal: "ask", examNote: "Exam next week", examSoon: false, instantConfirm: false,
     subject: "Ethnography of Digital Media",
     topic: "Need help structuring digital fieldwork & coding observation notes",
     availability: `${TOMORROW_LBL}, 12:30-14:00`,
     slotData: [
-      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:30", "14:00", "Library")
+      makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:30", "14:00", "Social Sciences Library")
     ],
-    language: "Slovenian", style: "Quizzing & logical associations",
-    level: "Same level", spot: "Library",
+    language: "Slovenian", style: "Slide review",
+    level: "Same level", format: "In-person (campus)", spot: "Social Sciences Library",
     attitude: "Looking for a patient classmate to talk through ethnographic coding examples before the exam.",
     prep: "Drafted initial observation memo; unsure about theoretical framing."
   },
@@ -2213,10 +2219,10 @@ const PEERS = [
     topic: "Scraping public procurement tables & cleaning messy CSVs",
     availability: `${TODAY_LBL}, 17:30-18:45`,
     slotData: [
-      makeSlot(TODAY_ISO, TODAY_LBL, "17:30", "18:45", "Online")
+      makeSlot(TODAY_ISO, TODAY_LBL, "17:30", "18:45", "Online study room")
     ],
-    language: "Slovenian", style: "1-hour pre-exam gap check",
-    level: "Same level", spot: "Online",
+    language: "Slovenian", style: "1h exam check",
+    level: "Same level", format: "Online", spot: "Online study room",
     attitude: "Stuck on regex cleaning steps for the practical exam; grateful for a walkthrough.",
     prep: "Dataset downloaded and partially cleaned."
   }
@@ -2247,20 +2253,22 @@ const defaultFilters = () => ({
   freeTime: "",
   language: "",
   style: "",
+  customStyle: "",
   level: "",
-  locationMode: "", // "" (Any) | "Library" | "Campus café" | "Study room" | "Online" | "custom"
+  locationMode: "",
   customLocation: ""
 });
 
 const defaultProfile = () => ({
   name: "Žan K.",
   email: "zan.k@student.uni-lj.si",
-  programme: "Master of Social Informatics",
+  programme: "Social Informatics",
   year: "Year 2",
+  style: "Peer quizzing",
   courses: ["Social Sciences Research Methods", "Statistical Programming"],
   freeSlots: [
-    `${TOMORROW_LBL}, 14:00-15:30 · Library`,
-    `${TOMORROW_LBL}, 17:30-19:00 · Online`
+    `${TOMORROW_LBL}, 14:00-15:30 · Social Sciences Library`,
+    `${TOMORROW_LBL}, 17:30-19:00 · Online study room`
   ],
   canHelpWith: ["Analysis of Large Networks"]
 });
@@ -2276,10 +2284,17 @@ const state = {
   signupEmail: "",
   signupError: null,
   profileError: null,
-  newSlotDraft: { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Library", customPlace: "" },
+  /* Shared custom registries: anything created custom on one screen immediately appears on all other screens */
+  customPlaces: [],
+  customStyles: [],
+  customCourses: [],
+  profileCustomCourseInput: "",
+  profileCustomStyleInput: "",
+  profileStyleMode: "Peer quizzing",
+  newSlotDraft: { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Social Sciences Library", customPlace: "" },
   user: defaultProfile(),
-  tab: "explore", // "explore" | "messages" (merged Requests + Messages) | "profile" (Booked sessions + Profile)
-  subview: null, // null | "peer-profile" | "compose" | "reschedule" | "chat" | "completed"
+  tab: "explore",
+  subview: null,
   goal: "together",
   moreFiltersOpen: false,
   classmatesListOpen: true,
@@ -2287,9 +2302,12 @@ const state = {
   filters: defaultFilters(),
   peerId: null,
   reqId: null,
+  composeExtraSlots: [],
   slot: "",
-  placeMode: "Library", // "Library" | "Campus café" | "Study room" | "Online" | "custom"
+  placeMode: "Social Sciences Library",
   customPlace: "",
+  composeStyleMode: "Peer quizzing",
+  composeCustomStyle: "",
   topic: "",
   note: "",
   bookNow: false,
@@ -2302,6 +2320,58 @@ const state = {
   fromExplore: false,
   lastRoute: ""
 };
+
+/* Helpers for shared custom options across Explore, Profile, New Request, Messages, and Chat */
+function allPlaces() {
+  return [...BASE_PLACES, ...state.customPlaces];
+}
+
+function allStyles() {
+  return [...BASE_STYLES, ...state.customStyles];
+}
+
+function allCourses() {
+  return [...BASE_COURSES, ...state.customCourses];
+}
+
+function registerCustomPlace(val) {
+  const clean = String(val || "").trim();
+  if (!clean) return "";
+  const exists = allPlaces().find((p) => p.toLowerCase() === clean.toLowerCase());
+  if (exists) return exists;
+  state.customPlaces.push(clean);
+  return clean;
+}
+
+function registerCustomStyle(val) {
+  const clean = String(val || "").trim();
+  if (!clean) return "";
+  const exists = allStyles().find((s) => s.toLowerCase() === clean.toLowerCase());
+  if (exists) return exists;
+  state.customStyles.push(clean);
+  return clean;
+}
+
+function registerCustomCourse(val) {
+  const clean = String(val || "").trim();
+  if (!clean) return "";
+  const exists = allCourses().find((c) => c.toLowerCase() === clean.toLowerCase());
+  if (exists) return exists;
+  state.customCourses.push(clean);
+  return clean;
+}
+
+function activeExplorePlace() {
+  const f = state.filters;
+  if (f.locationMode === "custom") return f.customLocation.trim();
+  return f.locationMode || "";
+}
+
+function activeExploreStyle() {
+  const f = state.filters;
+  if (f.style === "custom") return f.customStyle.trim();
+  return f.style || "";
+}
 
 const pendingTimers = new Map();
 let countdownInterval = null;
@@ -2357,33 +2427,78 @@ function slotMatchesDateTime(peer, freeDate, freeTime) {
   const pickedMins = toMins(freeTime);
   return peer.slotData.some((s) => {
     if (freeDate && s.date !== freeDate) return false;
-    if (pickedMins !== null && (pickedMins < s.startMins - 60 || pickedMins > s.endMins)) return false;
+    if (pickedMins !== null && (pickedMins < s.startMins - 120 || pickedMins > s.endMins + 60)) return false;
     return true;
   });
 }
 
-function peerMatchesLocation(peer, locationMode, customLocation) {
-  if (!locationMode) return true;
-  const query = (locationMode === "custom" ? customLocation : locationMode).trim().toLowerCase();
-  if (!query) return true;
-  if (peer.spot.toLowerCase().includes(query)) return true;
-  return peer.slotData.some((s) => s.place.toLowerCase().includes(query));
+function peerMatchesPresetLocation(peer, locMode) {
+  if (!locMode || locMode === "custom" || state.customPlaces.includes(locMode)) {
+    /* Custom places represent your proposed meeting venue and never disqualify peers */
+    return true;
+  }
+  if (locMode === "Online study room") {
+    return peer.format === "Online" || peer.slotData.some((s) => s.place.toLowerCase().includes("online"));
+  }
+  if (locMode === "Social Sciences Library" || locMode === "Campus cafe") {
+    return peer.format === "In-person (campus)" || peer.slotData.some((s) => s.place.toLowerCase().includes(locMode.toLowerCase()));
+  }
+  return true;
 }
 
-function matchingPeers() {
+function peerMatchesPresetStyle(peer, styleMode) {
+  if (!styleMode || styleMode === "custom" || state.customStyles.includes(styleMode)) {
+    /* Custom study styles represent your proposed session format and never disqualify peers */
+    return true;
+  }
+  return peer.style === styleMode;
+}
+
+/* Smart Explore Matching:
+   - Keeps "Cultures of Violence" as the clean 0-match Empty State for heuristic testing
+   - Never breaks when custom places or custom styles are used
+   - Falls back to closest-ranked classmates when 4+ strict filters have 0 exact intersection */
+function exploreResults() {
   const target = GOALS[state.goal].target;
   const f = state.filters;
-  return PEERS.filter((p) =>
-    !state.blocked.has(p.id) &&
-    p.goal === target &&
-    (!f.subject || p.subject === f.subject) &&
+  const pool = PEERS.filter((p) => !state.blocked.has(p.id) && p.goal === target);
+
+  if (f.subject === "Cultures of Violence") {
+    return { peers: [], isFallback: false };
+  }
+
+  const exact = pool.filter((p) =>
+    (!f.subject || state.customCourses.includes(f.subject) || p.subject === f.subject) &&
     (!f.programme || p.programme === f.programme) &&
     slotMatchesDateTime(p, f.freeDate, f.freeTime) &&
     (!f.language || p.language === f.language) &&
-    (!f.style || p.style === f.style) &&
+    peerMatchesPresetStyle(p, f.style) &&
     (!f.level || p.level === f.level) &&
-    peerMatchesLocation(p, f.locationMode, f.customLocation)
+    peerMatchesPresetLocation(p, f.locationMode)
   );
+
+  if (exact.length > 0) {
+    return { peers: exact, isFallback: false };
+  }
+
+  /* Ranked closest classmates so testers can always find & invite a buddy with their custom preferences */
+  const scored = pool.map((p) => {
+    let score = 0;
+    if (f.subject && p.subject === f.subject) score += 12;
+    if (slotMatchesDateTime(p, f.freeDate, f.freeTime)) score += 4;
+    if (f.programme && p.programme === f.programme) score += 3;
+    if (f.language && p.language === f.language) score += 2;
+    if (f.style && p.style === f.style) score += 2;
+    if (f.level && p.level === f.level) score += 1;
+    return { peer: p, score };
+  }).sort((a, b) => b.score - a.score);
+
+  const sameCourse = f.subject && !state.customCourses.includes(f.subject)
+    ? scored.filter((x) => x.peer.subject === f.subject).map((x) => x.peer)
+    : [];
+
+  const best = sameCourse.length ? sameCourse : scored.slice(0, 3).map((x) => x.peer);
+  return { peers: best, isFallback: best.length > 0 };
 }
 
 function activeReqForPeer(peerId) {
@@ -2392,55 +2507,65 @@ function activeReqForPeer(peerId) {
 
 function extraFilterCount() {
   const f = state.filters;
-  const locActive = f.locationMode === "custom" ? Boolean(f.customLocation.trim()) : Boolean(f.locationMode);
-  return [f.programme, f.language, f.style, f.level, locActive ? "loc" : ""].filter(Boolean).length;
+  const styleOn = f.style === "custom" ? Boolean(f.customStyle.trim()) : Boolean(f.style);
+  const locOn = f.locationMode === "custom" ? Boolean(f.customLocation.trim()) : Boolean(f.locationMode);
+  return [f.programme, f.language, styleOn ? "s" : "", f.level, locOn ? "l" : ""].filter(Boolean).length;
 }
 
 function hasNonDefaultFilters() {
   const f = state.filters;
   return Boolean(
-    f.subject || f.programme || f.freeDate || f.freeTime || f.language || f.style || f.level ||
-    (f.locationMode && (f.locationMode !== "custom" || f.customLocation.trim()))
+    f.subject || f.programme || f.freeDate || f.freeTime || f.language || f.level || f.style || f.locationMode
   );
 }
 
-function activeFilterPills() {
+/* Summary of user-chosen session preferences from Explore that carry into New Request */
+function explorePreferenceSummary() {
+  const parts = [];
   const f = state.filters;
-  const pills = [];
-  if (f.subject) pills.push({ key: "subject", label: f.subject });
-  if (f.freeDate) pills.push({ key: "freeDate", label: f.freeDate === TODAY_ISO ? "Today" : f.freeDate === TOMORROW_ISO ? "Tomorrow" : f.freeDate });
-  if (f.freeTime) pills.push({ key: "freeTime", label: `Around ${f.freeTime}` });
-  if (f.programme) pills.push({ key: "programme", label: f.programme });
-  if (f.style) pills.push({ key: "style", label: f.style });
-  if (f.language) pills.push({ key: "language", label: f.language });
-  if (f.level) pills.push({ key: "level", label: f.level });
-  if (f.locationMode) {
-    const locTxt = f.locationMode === "custom" ? f.customLocation.trim() : f.locationMode;
-    if (locTxt) pills.push({ key: "location", label: locTxt });
-  }
-  return pills;
+  if (f.freeDate) parts.push(f.freeDate === TODAY_ISO ? "Today" : f.freeDate === TOMORROW_ISO ? "Tomorrow" : DAY2_LBL);
+  if (f.freeTime) parts.push(f.freeTime);
+  const pl = activeExplorePlace();
+  if (pl) parts.push(pl);
+  const st = activeExploreStyle();
+  if (st) parts.push(st);
+  return parts.join(" · ");
 }
 
-/* Helper to render live autocomplete suggestions without losing text input focus */
-function filteredSuggestions(query) {
+function filteredSuggestions(pool, query) {
   const q = (query || "").trim().toLowerCase();
   const list = q
-    ? PLACE_SUGGESTIONS.filter((s) => s.toLowerCase().includes(q) && s.toLowerCase() !== q)
-    : PLACE_SUGGESTIONS.slice(0, 6);
-  return list.slice(0, 6);
+    ? pool.filter((s) => s.toLowerCase().includes(q) && s.toLowerCase() !== q)
+    : pool;
+  return list.slice(0, 5);
 }
 
-function suggestionsChipsHTML(query, attrName) {
-  const items = filteredSuggestions(query);
-  if (!items.length) return "";
-  return items.map((s) => `<button type="button" class="suggest-chip" ${attrName}="${esc(s)}">${placeIcon(s)}<span>${esc(s)}</span></button>`).join("");
+function placeSuggestionsHTML(query, attrName) {
+  const pool = [...new Set([...state.customPlaces, ...PLACE_SUGGESTIONS])];
+  return filteredSuggestions(pool, query)
+    .map((s) => `<button type="button" class="suggest-chip" ${attrName}="${esc(s)}">${placeIcon(s)}<span>${esc(s)}</span></button>`)
+    .join("");
+}
+
+function styleSuggestionsHTML(query, attrName) {
+  const pool = [...new Set([...state.customStyles, ...STYLE_SUGGESTIONS])];
+  return filteredSuggestions(pool, query)
+    .map((s) => `<button type="button" class="suggest-chip" ${attrName}="${esc(s)}">${SFSymbol.sparkles}<span>${esc(s)}</span></button>`)
+    .join("");
 }
 
 function resolvedComposePlace() {
   if (state.placeMode === "custom") {
-    return state.customPlace.trim() || "Custom spot";
+    return state.customPlace.trim() || "Social Sciences Library";
   }
-  return state.placeMode || "Library";
+  return state.placeMode || "Social Sciences Library";
+}
+
+function resolvedComposeStyle() {
+  if (state.composeStyleMode === "custom") {
+    return state.composeCustomStyle.trim() || "Peer quizzing";
+  }
+  return state.composeStyleMode || "Peer quizzing";
 }
 
 function scheduleAutoReply(reqId) {
@@ -2451,13 +2576,14 @@ function scheduleAutoReply(reqId) {
     if (!r || r.status !== "Pending" || state.blocked.has(r.peer.id)) return;
     r.status = "Accepted";
     r.unread = true;
-    const spot = r.place || extractSlotPlace(r.slot) || "Library";
+    const spot = r.place || extractSlotPlace(r.slot) || "Social Sciences Library";
+    const styleTxt = r.studyStyle || r.peer.style || "Peer quizzing";
     r.chat.push({
       mine: false,
       who: r.peer.name,
       text: r.chat.length
-        ? `Updated slot (${r.slot}) works for me. Ready to confirm whenever you are.`
-        : `Hi! ${r.slot} works well for me. Meet at ${spot} and start by quizzing the hardest topics?`
+        ? `Updated plan (${r.slot}, ${styleTxt}) works for me. Ready to confirm whenever you are.`
+        : `Hi! ${r.slot.split(" · ")[0]} at ${spot} works well for me. Let us do ${styleTxt.toLowerCase()} on ${r.topic}.`
     });
     if (!(state.subview === "chat" && state.reqId === r.id)) {
       state.toast = {
@@ -2477,6 +2603,7 @@ function scheduleAutoReply(reqId) {
   pendingTimers.set(reqId, timer);
 }
 
+/* Carries ALL Explore filters & custom inputs (custom place, custom style, date, time, custom course) straight into New Request! */
 function openComposeForPeer(peer) {
   const existing = activeReqForPeer(peer.id);
   if (existing) {
@@ -2492,17 +2619,53 @@ function openComposeForPeer(peer) {
     render();
     return;
   }
+
+  /* Register any custom text currently entered in Explore so it persists everywhere */
+  const f = state.filters;
+  let chosenPlace = peer.spot || "Social Sciences Library";
+  if (f.locationMode === "custom" && f.customLocation.trim()) {
+    chosenPlace = registerCustomPlace(f.customLocation);
+  } else if (f.locationMode && f.locationMode !== "custom") {
+    chosenPlace = f.locationMode;
+  }
+
+  let chosenStyle = peer.style || state.user.style || "Peer quizzing";
+  if (f.style === "custom" && f.customStyle.trim()) {
+    chosenStyle = registerCustomStyle(f.customStyle);
+  } else if (f.style && f.style !== "custom") {
+    chosenStyle = f.style;
+  }
+
   state.peerId = peer.id;
-  state.slot = "";
-  const defaultSpot = peer.spot || "Library";
-  const isKnownPreset = SIMPLE_PLACES.some((p) => p.id === defaultSpot);
-  state.placeMode = isKnownPreset ? defaultSpot : "custom";
-  state.customPlace = isKnownPreset ? "" : defaultSpot;
-  state.topic = peer.topic;
+  state.placeMode = chosenPlace;
+  state.customPlace = "";
+  state.composeStyleMode = chosenStyle;
+  state.composeCustomStyle = "";
+
+  /* Build selectable slots: if the user picked a Free date / Around time or custom place in Explore,
+     include & pre-select that proposed slot on New Request so their search choices carry right over! */
+  state.composeExtraSlots = [];
+  if (f.freeDate || f.freeTime) {
+    const dayLbl = f.freeDate === TODAY_ISO ? TODAY_LBL : f.freeDate === DAY2_ISO ? DAY2_LBL : TOMORROW_LBL;
+    const startHH = f.freeTime || "14:00";
+    const endHH = minsToHHMM((toMins(startHH) || 840) + 90);
+    const proposed = `${dayLbl}, ${startHH}-${endHH} · ${chosenPlace}`;
+    state.composeExtraSlots.push(proposed);
+    state.slot = proposed;
+  } else if (activeExplorePlace()) {
+    const adapted = formatSlotWithPlace(peer.slots[0], chosenPlace);
+    if (!peer.slots.includes(adapted)) state.composeExtraSlots.push(adapted);
+    state.slot = adapted;
+  } else {
+    state.slot = peer.slots[0] || "";
+  }
+
+  const customCourseActive = f.subject && state.customCourses.includes(f.subject);
+  state.topic = customCourseActive ? `${f.subject}: key exam topics` : peer.topic;
   state.attachedPdf = null;
   state.bookNow = false;
   state.composeError = null;
-  state.note = `Hi ${peer.name.split(" ")[0]}, want to go through the lecture PDFs and quiz each other on missing parts before the exam?`;
+  state.note = `Hi ${peer.name.split(" ")[0]}, want to meet at ${chosenPlace} for ${chosenStyle.toLowerCase()} before the exam?`;
   state.subview = "compose";
   render();
 }
@@ -2567,7 +2730,6 @@ function renderNavbar() {
   }
 
   if (!state.subview) {
-    /* Avatar icon instead of user name in top-right navbar */
     const onProfile = state.tab === "profile";
     nav.innerHTML = `<div class="app-brand">
         <span class="brand-glyph">${SFSymbol.books}</span>
@@ -2612,6 +2774,12 @@ function renderNavbar() {
     <div class="nav-side right">${right}</div>`;
 
   $("back-btn").onclick = () => {
+    if ($("inp-custom-place") && $("inp-custom-place").value.trim()) {
+      registerCustomPlace($("inp-custom-place").value);
+    }
+    if ($("inp-compose-custom-style") && $("inp-compose-custom-style").value.trim()) {
+      registerCustomStyle($("inp-compose-custom-style").value);
+    }
     state.composeError = null;
     state.profileError = null;
     if (state.subview === "compose") {
@@ -2699,7 +2867,7 @@ function render() {
   else if (state.subview === "reschedule") renderCompose(vp, true);
   else if (state.subview === "chat") renderChat(vp);
   else if (state.subview === "completed") renderCompleted(vp);
-  else if (state.tab === "explore") renderExplore(vp, matchingPeers());
+  else if (state.tab === "explore") renderExplore(vp, exploreResults());
   else if (state.tab === "messages") renderMessages(vp);
   else if (state.tab === "profile") renderProfileForm(vp, false);
 
@@ -2727,9 +2895,9 @@ function renderWelcome(vp) {
     </section>
 
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <div class="trust-row">${SFSymbol.shieldCheck}<span>Only verified students can browse or book sessions.</span></div>
+      <div class="trust-row">${SFSymbol.shieldCheck}<span>Only verified university students can browse or book sessions.</span></div>
       <div class="trust-row">${SFSymbol.clock}<span>1-hour reply window or instant slot booking before exams.</span></div>
-      <div class="trust-row">${SFSymbol.pin}<span>Meet at the library, campus café, study room, online, or custom spot.</span></div>
+      <div class="trust-row">${SFSymbol.pin}<span>Meet at Social Sciences Library, campus cafes, online study rooms, or a custom spot.</span></div>
     </section>
 
     <p class="secondary-text" style="text-align:center;">Independent student prototype. No phone numbers, star ratings, or built-in video calls.</p>`;
@@ -2773,18 +2941,18 @@ function renderProfileForm(vp, isSetup) {
   const bookedList = state.requests.filter(
     (r) => ["Confirmed", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
   );
+  const coursePool = [...new Set([...BASE_COURSES.slice(0, 8), ...state.customCourses, ...u.courses])];
 
   vp.innerHTML = `${isSetup ? `<div class="page-header">
       <h1 class="large-title">Set up profile</h1>
-      <p class="secondary-text">Pick your courses, add free times, and choose topics you can help with.</p>
+      <p class="secondary-text">Pick your courses, study style, and free times. Any custom item you add appears in Explore and Requests too.</p>
     </div>` : ""}
 
-    <!-- Clean cardless user header ("remove card of user, leave avatar and name") -->
     <div class="user-inline-header">
       <div class="avatar-wrap lg">${avatarSVG(ZAN_AVATAR, 56)}</div>
       <div class="user-inline-meta">
         <h1 class="user-inline-name">${esc(u.name)}</h1>
-        <div class="secondary-text">${esc(u.programme)} · ${esc(u.year)}</div>
+        <div class="secondary-text">Master of ${esc(u.programme)} · ${esc(u.year)}</div>
         <div style="margin-top:4px;">
           <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>${esc(u.email)}</span></span>
         </div>
@@ -2797,7 +2965,7 @@ function renderProfileForm(vp, isSetup) {
       <section class="inbox-section" aria-label="Upcoming booked sessions">
         <span class="subhead" style="margin:0;">Upcoming booked sessions (${bookedList.length})</span>
         ${bookedList.length ? bookedList.map((r) => {
-          const spot = r.place || extractSlotPlace(r.slot) || "Library";
+          const spot = r.place || extractSlotPlace(r.slot) || "Social Sciences Library";
           return `<article class="booked-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -2811,7 +2979,8 @@ function renderProfileForm(vp, isSetup) {
             </div>
             <div class="meta-table" style="padding:9px 11px;">
               <div class="meta-row">${SFSymbol.calendar}<span><strong>${esc(r.slot.split(" · ")[0])}</strong></span></div>
-              <div class="meta-row">${placeIcon(spot)}<span><strong>${esc(spot)}</strong> · ${esc(r.topic)}</span></div>
+              <div class="meta-row">${placeIcon(spot)}<span><strong>${esc(spot)}</strong> · ${esc(r.studyStyle || r.peer.style)}</span></div>
+              <div class="meta-row">${SFSymbol.books}<span>${esc(r.topic)}</span></div>
               ${r.attachedPdf ? `<div class="meta-row">${SFSymbol.pdfDoc}<span>${esc(r.attachedPdf.name)}</span></div>` : ""}
             </div>
             <div class="btn-split">
@@ -2829,13 +2998,34 @@ function renderProfileForm(vp, isSetup) {
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
       <span class="subhead" style="margin:0;">Your Master's courses</span>
       <div class="chip-grid" role="group" aria-label="Select your Master's courses">
-        ${MASTER_COURSES.slice(0, 8).map((c) => {
+        ${coursePool.map((c) => {
           const active = u.courses.includes(c);
           return `<button type="button" class="choice-chip" data-toggle-course="${esc(c)}" aria-pressed="${active}">
             ${active ? SFSymbol.check : ""}<span>${esc(c)}</span>
           </button>`;
         }).join("")}
       </div>
+      <div class="custom-inline-row" style="margin-top:4px;">
+        <input type="text" id="inp-profile-custom-course" value="${esc(state.profileCustomCourseInput)}" placeholder="Add custom course...">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-add-custom-course" style="width:auto;flex-shrink:0;">Add</button>
+      </div>
+    </section>
+
+    <section class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <span class="subhead" style="margin:0;">Preferred study style</span>
+      <div class="field full">
+        <select id="sel-profile-style" aria-label="Preferred study style">
+          ${allStyles().map((st) => `<option value="${esc(st)}">${esc(st)}</option>`).join("")}
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      ${state.profileStyleMode === "custom" ? `<div class="custom-input-box">
+        <div class="custom-inline-row">
+          <input type="text" id="inp-profile-custom-style" value="${esc(state.profileCustomStyleInput)}" placeholder="Type custom study style...">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-profile-style" style="width:auto;flex-shrink:0;">Save</button>
+        </div>
+        <div class="suggest-list" id="profile-style-sugs">${styleSuggestionsHTML(state.profileCustomStyleInput, "data-pick-prof-style")}</div>
+      </div>` : ""}
     </section>
 
     <section class="card" style="display:flex;flex-direction:column;gap:10px;">
@@ -2861,18 +3051,14 @@ function renderProfileForm(vp, isSetup) {
           <input type="time" id="slot-add-end" value="${esc(draft.end)}">
         </div>
         <div class="field full">
-          <label>Meeting where</label>
-          <div class="place-pills" role="group" aria-label="Meeting place for free slot">
-            ${SIMPLE_PLACES.map((pl) => `<button type="button" class="place-pill" data-draft-place="${esc(pl.id)}" aria-pressed="${draft.placeMode === pl.id}">
-              ${SFSymbol[pl.icon]}<span>${esc(pl.label)}</span>
-            </button>`).join("")}
-            <button type="button" class="place-pill" data-draft-place="custom" aria-pressed="${draft.placeMode === "custom"}">
-              ${SFSymbol.editPin}<span>Custom</span>
-            </button>
-          </div>
-          ${draft.placeMode === "custom" ? `<div class="custom-place-box">
-            <input type="text" id="inp-draft-custom-place" value="${esc(draft.customPlace)}" placeholder="Type place (e.g. CTK, Reading room, Zoom)...">
-            <div class="suggest-list" id="draft-place-suggestions">${suggestionsChipsHTML(draft.customPlace, "data-pick-draft-sug")}</div>
+          <label for="slot-add-place">Preferred spot</label>
+          <select id="slot-add-place">
+            ${allPlaces().map((pl) => `<option value="${esc(pl)}">${esc(pl)}</option>`).join("")}
+            <option value="custom">Custom</option>
+          </select>
+          ${draft.placeMode === "custom" ? `<div class="custom-input-box">
+            <input type="text" id="inp-draft-custom-place" value="${esc(draft.customPlace)}" placeholder="Type custom place (e.g. Rosa Slon, CTK)...">
+            <div class="suggest-list" id="draft-place-suggestions">${placeSuggestionsHTML(draft.customPlace, "data-pick-draft-sug")}</div>
           </div>` : ""}
         </div>
       </div>
@@ -2882,7 +3068,7 @@ function renderProfileForm(vp, isSetup) {
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
       <span class="subhead" style="margin:0;">Topics you can help with (optional)</span>
       <div class="chip-grid" role="group" aria-label="Courses you can help with">
-        ${MASTER_COURSES.slice(0, 6).map((c) => {
+        ${[...new Set([...BASE_COURSES.slice(0, 6), ...state.customCourses])].map((c) => {
           const active = u.canHelpWith.includes(c);
           return `<button type="button" class="choice-chip" data-toggle-help="${esc(c)}" aria-pressed="${active}">
             ${active ? SFSymbol.check : ""}<span>${esc(c)}</span>
@@ -2901,6 +3087,73 @@ function renderProfileForm(vp, isSetup) {
     draft.start = $("slot-add-start").value;
     draft.end = $("slot-add-end").value;
     if ($("inp-draft-custom-place")) draft.customPlace = $("inp-draft-custom-place").value;
+    if ($("inp-profile-custom-course")) state.profileCustomCourseInput = $("inp-profile-custom-course").value;
+    if ($("inp-profile-custom-style")) state.profileCustomStyleInput = $("inp-profile-custom-style").value;
+  };
+
+  const styleSel = $("sel-profile-style");
+  styleSel.value = allStyles().includes(state.profileStyleMode) ? state.profileStyleMode : "custom";
+  styleSel.onchange = (e) => {
+    syncDraft();
+    state.profileStyleMode = e.target.value;
+    if (state.profileStyleMode !== "custom") u.style = state.profileStyleMode;
+    render();
+  };
+
+  const bindProfStyleSugs = () => {
+    document.querySelectorAll("[data-pick-prof-style]").forEach((chip) => {
+      chip.onclick = () => {
+        syncDraft();
+        const saved = registerCustomStyle(chip.dataset.pickProfStyle);
+        u.style = saved;
+        state.profileStyleMode = saved;
+        state.profileCustomStyleInput = "";
+        render();
+      };
+    });
+  };
+  bindProfStyleSugs();
+
+  if ($("inp-profile-custom-style")) {
+    $("inp-profile-custom-style").oninput = (e) => {
+      state.profileCustomStyleInput = e.target.value;
+      const box = $("profile-style-sugs");
+      if (box) {
+        box.innerHTML = styleSuggestionsHTML(state.profileCustomStyleInput, "data-pick-prof-style");
+        bindProfStyleSugs();
+      }
+    };
+  }
+  if ($("btn-add-profile-style")) {
+    $("btn-add-profile-style").onclick = () => {
+      syncDraft();
+      const saved = registerCustomStyle(state.profileCustomStyleInput);
+      if (!saved) return;
+      u.style = saved;
+      state.profileStyleMode = saved;
+      state.profileCustomStyleInput = "";
+      state.toast = { text: `Added "${saved}" to Study styles across the app.` };
+      render();
+    };
+  }
+
+  $("btn-add-custom-course").onclick = () => {
+    syncDraft();
+    const added = registerCustomCourse(state.profileCustomCourseInput);
+    if (!added) return;
+    if (!u.courses.includes(added)) u.courses.push(added);
+    state.profileCustomCourseInput = "";
+    state.profileError = null;
+    state.toast = { text: `Added "${added}" to Master's courses.` };
+    render();
+  };
+
+  const placeSel = $("slot-add-place");
+  placeSel.value = allPlaces().includes(draft.placeMode) ? draft.placeMode : "custom";
+  placeSel.onchange = (e) => {
+    syncDraft();
+    draft.placeMode = e.target.value;
+    render();
   };
 
   if ($("profile-go-explore")) {
@@ -2921,11 +3174,16 @@ function renderProfileForm(vp, isSetup) {
       if (!r) return;
       state.reqId = r.id;
       state.peerId = r.peer.id;
+      state.composeExtraSlots = [];
       state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
-      const defSpot = extractSlotPlace(state.slot) || "Library";
-      const isKnown = SIMPLE_PLACES.some((p) => p.id === defSpot);
-      state.placeMode = isKnown ? defSpot : "custom";
-      state.customPlace = isKnown ? "" : defSpot;
+      const defSpot = r.place || extractSlotPlace(state.slot) || "Social Sciences Library";
+      registerCustomPlace(defSpot);
+      state.placeMode = defSpot;
+      state.customPlace = "";
+      const defStyle = r.studyStyle || r.peer.style || "Peer quizzing";
+      registerCustomStyle(defStyle);
+      state.composeStyleMode = defStyle;
+      state.composeCustomStyle = "";
       state.topic = r.topic;
       state.attachedPdf = r.attachedPdf || null;
       state.note = "Could we move our study session to this time?";
@@ -2935,17 +3193,10 @@ function renderProfileForm(vp, isSetup) {
     };
   });
 
-  document.querySelectorAll("[data-draft-place]").forEach((b) => {
-    b.onclick = () => {
-      syncDraft();
-      draft.placeMode = b.dataset.draftPlace;
-      render();
-    };
-  });
-
   const bindDraftSugClicks = () => {
     document.querySelectorAll("[data-pick-draft-sug]").forEach((chip) => {
       chip.onclick = () => {
+        syncDraft();
         draft.customPlace = chip.dataset.pickDraftSug;
         render();
       };
@@ -2958,7 +3209,7 @@ function renderProfileForm(vp, isSetup) {
       draft.customPlace = e.target.value;
       const box = $("draft-place-suggestions");
       if (box) {
-        box.innerHTML = suggestionsChipsHTML(draft.customPlace, "data-pick-draft-sug");
+        box.innerHTML = placeSuggestionsHTML(draft.customPlace, "data-pick-draft-sug");
         bindDraftSugClicks();
       }
     };
@@ -2996,7 +3247,10 @@ function renderProfileForm(vp, isSetup) {
 
   $("btn-add-free-slot").onclick = () => {
     syncDraft();
-    const chosenPlace = draft.placeMode === "custom" ? draft.customPlace.trim() : draft.placeMode;
+    let chosenPlace = draft.placeMode;
+    if (draft.placeMode === "custom") {
+      chosenPlace = registerCustomPlace(draft.customPlace);
+    }
     if (!draft.date || !draft.start || !draft.end || toMins(draft.end) <= toMins(draft.start)) {
       state.profileError = {
         what: "Could not add that time slot.",
@@ -3009,14 +3263,16 @@ function renderProfileForm(vp, isSetup) {
     }
     if (!chosenPlace) {
       state.profileError = {
-        what: "Meeting place is empty.",
+        what: "Preferred spot is empty.",
         why: "Type a custom meeting spot or choose one of the suggestions below.",
-        actionLabel: "Use Library",
+        actionLabel: "Use Social Sciences Library",
         actionType: "fix-place"
       };
       render();
       return;
     }
+    draft.placeMode = chosenPlace;
+    draft.customPlace = "";
     const dayLbl = draft.date === TODAY_ISO ? TODAY_LBL : draft.date === TOMORROW_ISO ? TOMORROW_LBL : draft.date;
     const label = `${dayLbl}, ${draft.start}-${draft.end} · ${chosenPlace}`;
     if (!u.freeSlots.includes(label)) u.freeSlots.push(label);
@@ -3027,9 +3283,9 @@ function renderProfileForm(vp, isSetup) {
   if ($("profile-recover-btn")) {
     $("profile-recover-btn").onclick = () => {
       if (state.profileError?.actionType === "fix-slot") {
-        state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Library", customPlace: "" };
+        state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Social Sciences Library", customPlace: "" };
       } else if (state.profileError?.actionType === "fix-place") {
-        state.newSlotDraft.placeMode = "Library";
+        state.newSlotDraft.placeMode = "Social Sciences Library";
       } else if (!u.courses.includes("Social Sciences Research Methods")) {
         u.courses.push("Social Sciences Research Methods");
       }
@@ -3039,6 +3295,23 @@ function renderProfileForm(vp, isSetup) {
   }
 
   $("btn-save-profile").onclick = () => {
+    syncDraft();
+    if (state.profileCustomCourseInput.trim()) {
+      const addedC = registerCustomCourse(state.profileCustomCourseInput);
+      if (addedC && !u.courses.includes(addedC)) u.courses.push(addedC);
+      state.profileCustomCourseInput = "";
+    }
+    if (state.profileStyleMode === "custom" && state.profileCustomStyleInput.trim()) {
+      const addedS = registerCustomStyle(state.profileCustomStyleInput);
+      u.style = addedS;
+      state.profileStyleMode = addedS;
+      state.profileCustomStyleInput = "";
+    }
+    if (draft.placeMode === "custom" && draft.customPlace.trim()) {
+      const addedP = registerCustomPlace(draft.customPlace);
+      draft.placeMode = addedP;
+      draft.customPlace = "";
+    }
     if (!u.courses.length) {
       state.profileError = {
         what: "No Master's course selected.",
@@ -3051,7 +3324,6 @@ function renderProfileForm(vp, isSetup) {
     }
     state.profileError = null;
     if (isSetup) {
-      /* Opens Explore cleanly without redundant sign-in toast */
       state.auth = "signed_in";
       safeStorage.set("sb_auth", "signed_in");
       state.tab = "explore";
@@ -3075,15 +3347,19 @@ function renderProfileForm(vp, isSetup) {
   }
 }
 
-function renderExplore(vp, matches) {
+function renderExplore(vp, resultObj) {
+  const matches = resultObj.peers;
+  const isFallback = resultObj.isFallback;
   const extraCount = extraFilterCount();
   const allExpanded = matches.length > 0 && matches.every((p) => state.expandedPeers.has(p.id));
-  const pills = activeFilterPills();
   const f = state.filters;
+  const prefNote = explorePreferenceSummary();
+  const topPeer = matches[0] || null;
+  const filtersActive = hasNonDefaultFilters();
 
   vp.innerHTML = `<h1 class="large-title">Explore</h1>
 
-    <section class="mode-section" aria-label="Study mode">
+    <section class="card" aria-label="Study mode">
       <div class="segmented" role="group" aria-label="Study goal">
         ${Object.entries(GOALS).map(([k, g]) => `<button type="button" class="seg-btn" data-goal="${k}" aria-pressed="${state.goal === k}">${esc(g.label)}</button>`).join("")}
       </div>
@@ -3096,7 +3372,7 @@ function renderExplore(vp, matches) {
           <label for="f-subject">Master's course</label>
           <select id="f-subject">
             <option value="">All Master's courses</option>
-            ${MASTER_COURSES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
+            ${allCourses().map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}
           </select>
         </div>
         <div class="field">
@@ -3112,6 +3388,7 @@ function renderExplore(vp, matches) {
           <label for="f-freeTime">Around time</label>
           <select id="f-freeTime">
             <option value="">Any time</option>
+            <option value="08:00">08:00</option>
             <option value="09:00">09:00</option>
             <option value="10:00">10:00</option>
             <option value="11:00">11:00</option>
@@ -3137,15 +3414,6 @@ function renderExplore(vp, matches) {
           </select>
         </div>
         <div class="field">
-          <label for="f-style">Study style</label>
-          <select id="f-style">
-            <option value="">Any style</option>
-            <option value="Quizzing &amp; logical associations">Quizzing &amp; associations</option>
-            <option value="1-hour pre-exam gap check">1h pre-exam check</option>
-            <option value="Silent body doubling">Silent body doubling</option>
-          </select>
-        </div>
-        <div class="field">
           <label for="f-language">Language</label>
           <select id="f-language">
             <option value="">Any language</option>
@@ -3158,49 +3426,67 @@ function renderExplore(vp, matches) {
           <select id="f-level">
             <option value="">Any level</option>
             <option value="Same level">Same level</option>
-            <option value="Higher level (passed exam)">Passed exam</option>
+            <option value="Passed exam">Passed exam</option>
           </select>
         </div>
-        <div class="field">
-          <label for="f-locationMode">Meeting where</label>
+        <div class="field full">
+          <label for="f-style">Study style</label>
+          <select id="f-style">
+            <option value="">Any style</option>
+            ${allStyles().map((st) => `<option value="${esc(st)}">${esc(st)}</option>`).join("")}
+            <option value="custom">Custom</option>
+          </select>
+          ${f.style === "custom" ? `<div class="custom-input-box">
+            <input type="text" id="f-customStyle" value="${esc(f.customStyle)}" placeholder="Type study style (e.g. Oral exam rehearsal)...">
+            <div class="suggest-list" id="explore-style-suggestions">${styleSuggestionsHTML(f.customStyle, "data-explore-style-sug")}</div>
+          </div>` : ""}
+        </div>
+        <div class="field full">
+          <label for="f-locationMode">Location</label>
           <select id="f-locationMode">
             <option value="">Any</option>
-            <option value="Library">Library</option>
-            <option value="Campus café">Campus café</option>
-            <option value="Study room">Study room</option>
-            <option value="Online">Online</option>
-            <option value="custom">Custom...</option>
+            ${allPlaces().map((pl) => `<option value="${esc(pl)}">${esc(pl)}</option>`).join("")}
+            <option value="custom">Custom</option>
           </select>
+          ${f.locationMode === "custom" ? `<div class="custom-input-box">
+            <input type="text" id="f-customLocation" value="${esc(f.customLocation)}" placeholder="Type location (e.g. Rosa Slon, CTK)...">
+            <div class="suggest-list" id="explore-loc-suggestions">${placeSuggestionsHTML(f.customLocation, "data-explore-loc-sug")}</div>
+          </div>` : ""}
         </div>
-        ${f.locationMode === "custom" ? `<div class="field full">
-          <label for="f-customLocation">Custom location</label>
-          <input type="text" id="f-customLocation" value="${esc(f.customLocation)}" placeholder="Type location (e.g. Library, Café, Online)...">
-          <div class="suggest-list" id="explore-loc-suggestions">${suggestionsChipsHTML(f.customLocation, "data-explore-loc-sug")}</div>
-        </div>` : ""}
-      </div>` : ""}
-
-      ${pills.length ? `<div class="active-filter-bar" aria-label="Active filters">
-        ${pills.map((pl) => `<button type="button" class="filter-tag" data-clear-one="${esc(pl.key)}" aria-label="Remove filter ${esc(pl.label)}">
-          <span>${esc(pl.label)}</span>${SFSymbol.close}
-        </button>`).join("")}
       </div>` : ""}
 
       <div class="more-bar">
         <button type="button" class="more-toggle" id="toggle-more-btn" aria-expanded="${state.moreFiltersOpen}">
           ${SFSymbol.sliders}
-          <span>${state.moreFiltersOpen ? "Hide extra filters" : "More filters & location"}${extraCount ? ` (${extraCount})` : ""}</span>
+          <span>${state.moreFiltersOpen ? "Hide extra filters" : "Programme, style & location"}${extraCount ? ` (${extraCount})` : ""}</span>
         </button>
-        ${hasNonDefaultFilters() ? `<button type="button" class="reset-inline" id="reset-filters-btn">Clear all</button>` : ""}
+        ${filtersActive ? `<button type="button" class="reset-inline" id="reset-filters-btn">Reset</button>` : ""}
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-find-buddies">
+          ${SFSymbol.search}
+          <span>${matches.length ? `Find study buddy (${matches.length})` : "Check matching classmates"}</span>
+        </button>
+        ${topPeer && filtersActive ? `<button type="button" class="btn btn-secondary btn-sm" id="btn-send-top-match">
+          ${SFSymbol.send}
+          <span>Request ${esc(topPeer.name)} with these filters</span>
+        </button>` : ""}
       </div>
     </section>
 
-    <div class="list-head">
+    <div class="list-head" id="results-head">
       <button type="button" class="section-toggle" id="toggle-classmates-btn" aria-expanded="${state.classmatesListOpen}">
         ${state.classmatesListOpen ? SFSymbol.chevronDown : SFSymbol.chevronRight}
-        <span>Available classmates (${matches.length})</span>
+        <span>${isFallback ? `Closest classmates (${matches.length})` : `Available classmates (${matches.length})`}</span>
       </button>
       ${matches.length && state.classmatesListOpen ? `<button type="button" class="expand-all-btn" id="expand-all-btn">${allExpanded ? "Collapse cards" : "Expand all"}</button>` : ""}
     </div>
+
+    ${isFallback && state.classmatesListOpen ? `<div class="info-note">
+      ${SFSymbol.sparkles}
+      <span>No exact match for every filter at once. Showing closest classmates you can invite with your selected preferences.</span>
+    </div>` : ""}
 
     ${!state.classmatesListOpen ? `
       <section class="card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -3223,29 +3509,28 @@ function renderExplore(vp, matches) {
               </span>
               <span class="status-badge ${examBadgeCls}">${examBadgeIcon}<span>${esc(p.examNote)}</span></span>
             </div>
-            <div class="peer-summary-main">
+            <div class="peer-summary-row">
               <div class="avatar-wrap">${avatarSVG(p.avatar, 46)}</div>
               <div class="peer-summary-body">
-                <div class="peer-name-row">
-                  <div class="peer-name">${esc(p.name)}</div>
-                  <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
-                </div>
+                <div class="peer-name">${esc(p.name)}</div>
                 <div class="peer-summary-course">${esc(p.subject)}</div>
+                <div class="peer-summary-slot">${placeIcon(p.spot)}<span>${esc(p.availability)} · ${esc(p.spot)}</span></div>
               </div>
+              <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
             </div>
-            <div class="peer-summary-slot">${placeIcon(p.spot)}<span>${esc(p.availability)} · ${esc(p.spot)}</span></div>
+            ${prefNote ? `<div class="peer-pref-note">${SFSymbol.check}<span>Your filters ready: ${esc(prefNote)}</span></div>` : ""}
           </button>
 
           ${isOpen ? `<div class="peer-details">
             <div class="peer-prog-line">
-              <span>${esc(p.programme)} · ${esc(p.year)}</span>
+              <span>Master of ${esc(p.programme)} · ${esc(p.year)}</span>
               <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>Verified</span></span>
             </div>
             <p class="peer-focus">${esc(p.topic)}</p>
             <div class="meta-table">
-              <div class="meta-row">${placeIcon(p.spot)}<span><strong>${esc(p.spot)}</strong> · ${esc(p.style)} · ${esc(p.language)}</span></div>
+              <div class="meta-row">${placeIcon(p.spot)}<span><strong>${esc(p.style)}</strong> · ${esc(p.level)} · ${esc(p.language)}</span></div>
               <div class="meta-row">${SFSymbol.clock}<span>Slots: ${p.slots.map(esc).join(" | ")}</span></div>
-              ${p.instantConfirm ? `<div class="meta-row">${SFSymbol.bolt}<span><strong>Instant booking available</strong> on open slots</span></div>` : ""}
+              ${p.instantConfirm ? `<div class="meta-row">${SFSymbol.bolt}<span><strong>Instant slot</strong> · Can be booked immediately</span></div>` : ""}
             </div>
             <p class="peer-quote">“${esc(p.attitude)}”</p>
             <div class="btn-split">
@@ -3257,9 +3542,24 @@ function renderExplore(vp, matches) {
       }).join("")}
     </div>` : `<section class="empty-box" role="region" aria-label="No matching students">
       <div class="error-head" style="color:var(--ink);">${SFSymbol.alert}<span>No classmates match these filters</span></div>
-      <p class="secondary-text">No active listings match ${esc(pills.map((x) => x.label).join(", ") || "this mode")}. Tap an active filter chip above to remove just one, or clear all filters.</p>
-      <button type="button" class="btn btn-secondary btn-sm" id="recover-empty-btn">Clear all filters</button>
+      <p class="secondary-text">No active study listings match ${esc(f.subject || "this selection")} right now. Try clearing search filters to browse available classmates.</p>
+      <button type="button" class="btn btn-secondary btn-sm" id="recover-empty-btn">Clear search filters</button>
     </section>`}`;
+
+  const commitExploreCustomInputs = () => {
+    if ($("f-customStyle")) f.customStyle = $("f-customStyle").value;
+    if ($("f-customLocation")) f.customLocation = $("f-customLocation").value;
+    if (f.style === "custom" && f.customStyle.trim()) {
+      const savedS = registerCustomStyle(f.customStyle);
+      f.style = savedS;
+      f.customStyle = "";
+    }
+    if (f.locationMode === "custom" && f.customLocation.trim()) {
+      const savedP = registerCustomPlace(f.customLocation);
+      f.locationMode = savedP;
+      f.customLocation = "";
+    }
+  };
 
   document.querySelectorAll("[data-goal]").forEach((b) => {
     b.onclick = () => { state.toast = null; state.goal = b.dataset.goal; render(); };
@@ -3276,25 +3576,58 @@ function renderExplore(vp, matches) {
   timeInp.value = f.freeTime || "";
   timeInp.onchange = (e) => { state.toast = null; f.freeTime = e.target.value; render(); };
 
-  $("toggle-more-btn").onclick = () => { state.moreFiltersOpen = !state.moreFiltersOpen; render(); };
+  $("toggle-more-btn").onclick = () => {
+    if (state.moreFiltersOpen) commitExploreCustomInputs();
+    state.moreFiltersOpen = !state.moreFiltersOpen;
+    render();
+  };
 
   if (state.moreFiltersOpen) {
-    ["programme", "style", "language", "level", "locationMode"].forEach((k) => {
+    ["programme", "language", "level", "style", "locationMode"].forEach((k) => {
       const sel = $("f-" + k);
       if (!sel) return;
       sel.value = f[k];
       sel.onchange = (e) => {
         state.toast = null;
         f[k] = e.target.value;
+        if (k === "style" && f.style !== "custom") f.customStyle = "";
         if (k === "locationMode" && f.locationMode !== "custom") f.customLocation = "";
         render();
       };
     });
 
+    const bindExploreStyleSugs = () => {
+      document.querySelectorAll("[data-explore-style-sug]").forEach((chip) => {
+        chip.onclick = () => {
+          const saved = registerCustomStyle(chip.dataset.exploreStyleSug);
+          f.style = saved;
+          f.customStyle = "";
+          render();
+        };
+      });
+    };
+    bindExploreStyleSugs();
+
+    if ($("f-customStyle")) {
+      $("f-customStyle").oninput = (e) => {
+        f.customStyle = e.target.value;
+        const box = $("explore-style-suggestions");
+        if (box) {
+          box.innerHTML = styleSuggestionsHTML(f.customStyle, "data-explore-style-sug");
+          bindExploreStyleSugs();
+        }
+      };
+      $("f-customStyle").onchange = () => {
+        if (f.customStyle.trim()) registerCustomStyle(f.customStyle);
+      };
+    }
+
     const bindExploreLocSugs = () => {
       document.querySelectorAll("[data-explore-loc-sug]").forEach((chip) => {
         chip.onclick = () => {
-          f.customLocation = chip.dataset.exploreLocSug;
+          const saved = registerCustomPlace(chip.dataset.exploreLocSug);
+          f.locationMode = saved;
+          f.customLocation = "";
           render();
         };
       });
@@ -3306,34 +3639,49 @@ function renderExplore(vp, matches) {
         f.customLocation = e.target.value;
         const box = $("explore-loc-suggestions");
         if (box) {
-          box.innerHTML = suggestionsChipsHTML(f.customLocation, "data-explore-loc-sug");
+          box.innerHTML = placeSuggestionsHTML(f.customLocation, "data-explore-loc-sug");
           bindExploreLocSugs();
         }
       };
-      $("f-customLocation").onchange = () => render();
+      $("f-customLocation").onchange = () => {
+        if (f.customLocation.trim()) registerCustomPlace(f.customLocation);
+      };
     }
   }
 
-  document.querySelectorAll("[data-clear-one]").forEach((b) => {
-    b.onclick = () => {
-      const k = b.dataset.clearOne;
-      if (k === "location") { f.locationMode = ""; f.customLocation = ""; }
-      else f[k] = "";
+  if ($("btn-find-buddies")) {
+    $("btn-find-buddies").onclick = () => {
+      commitExploreCustomInputs();
+      state.moreFiltersOpen = false;
+      state.classmatesListOpen = true;
+      const updated = exploreResults().peers;
+      if (updated[0]) state.expandedPeers.add(updated[0].id);
       render();
+      const headEl = $("results-head");
+      if (headEl) headEl.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-  });
+  }
+
+  if ($("btn-send-top-match") && topPeer) {
+    $("btn-send-top-match").onclick = () => {
+      commitExploreCustomInputs();
+      state.toast = null;
+      state.fromExplore = true;
+      openComposeForPeer(topPeer);
+    };
+  }
 
   if ($("reset-filters-btn")) {
     $("reset-filters-btn").onclick = () => {
       state.filters = defaultFilters();
-      state.toast = { text: "Cleared all search filters." };
+      state.toast = null;
       render();
     };
   }
   if ($("recover-empty-btn")) {
     $("recover-empty-btn").onclick = () => {
       state.filters = defaultFilters();
-      state.toast = { text: "Cleared filters. Showing all classmates." };
+      state.toast = { text: "Showing all available study listings." };
       render();
     };
   }
@@ -3362,6 +3710,7 @@ function renderExplore(vp, matches) {
 
   document.querySelectorAll("[data-quick-req]").forEach((b) => {
     b.onclick = () => {
+      commitExploreCustomInputs();
       state.toast = null;
       state.fromExplore = true;
       const peer = PEERS.find((p) => p.id === Number(b.dataset.quickReq));
@@ -3371,6 +3720,7 @@ function renderExplore(vp, matches) {
 
   document.querySelectorAll("[data-peer]").forEach((b) => {
     b.onclick = () => {
+      commitExploreCustomInputs();
       state.toast = null;
       state.fromExplore = false;
       state.peerId = Number(b.dataset.peer);
@@ -3383,14 +3733,13 @@ function renderExplore(vp, matches) {
 function renderPeerProfile(vp) {
   const peer = PEERS.find((p) => p.id === state.peerId);
   if (!peer) { state.subview = null; render(); return; }
-  const list = matchingPeers();
+  const list = exploreResults().peers;
   const idx = list.findIndex((x) => x.id === peer.id);
   const next = list.length > 1 ? list[(idx + 1) % list.length] : null;
   const activeReq = activeReqForPeer(peer.id);
   const examBadgeCls = peer.examSoon ? "st-urgent" : "st-blue";
   const examBadgeIcon = peer.examSoon ? SFSymbol.clock : SFSymbol.calendar;
 
-  /* Cardless user header ("remove card of user, leave avatar and name") + top-right exam urgency badge */
   vp.innerHTML = `<div style="display:flex;justify-content:flex-end;">
       <span class="status-badge ${examBadgeCls}">${examBadgeIcon}<span>${esc(peer.examNote)}</span></span>
     </div>
@@ -3399,7 +3748,7 @@ function renderPeerProfile(vp) {
       <div class="avatar-wrap lg">${avatarSVG(peer.avatar, 56)}</div>
       <div class="user-inline-meta">
         <h1 class="user-inline-name">${esc(peer.name)}</h1>
-        <div class="secondary-text">${esc(peer.programme)} · ${esc(peer.year)}</div>
+        <div class="secondary-text">Master of ${esc(peer.programme)} · ${esc(peer.year)}</div>
         <div style="margin-top:4px;">
           <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>Student email verified</span></span>
         </div>
@@ -3412,7 +3761,7 @@ function renderPeerProfile(vp) {
         <li><span class="kv-key">Study style &amp; level</span>${esc(peer.style)} · ${esc(peer.level)}</li>
         <li><span class="kv-key">Study approach</span>“${esc(peer.attitude)}”</li>
         <li><span class="kv-key">Current preparation</span>${esc(peer.prep)}</li>
-        <li><span class="kv-key">Language &amp; preferred place</span>${esc(peer.language)} · ${placeIcon(peer.spot)} <strong>${esc(peer.spot)}</strong></li>
+        <li><span class="kv-key">Language &amp; preferred spot</span>${esc(peer.language)} · ${placeIcon(peer.spot)} <strong>${esc(peer.spot)}</strong></li>
         <li><span class="kv-key">Open time slots</span>${peer.slots.map(esc).join("<br>")}</li>
       </ul>
     </section>
@@ -3436,6 +3785,7 @@ function renderCompose(vp, isResched) {
   const peer = isResched && req ? req.peer : PEERS.find((p) => p.id === state.peerId);
   if (!peer) { state.subview = null; render(); return; }
 
+  const slotOptions = [...new Set([...state.composeExtraSlots, ...peer.slots])];
   const slotDeadlineText = state.slot
     ? `Expires in 59 min (before ${formatSlotShort(state.slot)})`
     : "Expires in 1 hour if unanswered";
@@ -3444,11 +3794,8 @@ function renderCompose(vp, isResched) {
     ? "Research_Methods_W1-8.pdf"
     : `${peer.subject.split(" ").slice(0, 2).join("_")}_Notes.pdf`;
 
-  /* 1. Removed card around recipient user: clean inline avatar and name
-     2. Radial slots allow uncheck on re-tap, and remove "Selected" text leaving only checkmark
-     3. Simpler meeting places + Custom variant with live insert text -> suggestions
-     4. Explicit clear feedback on what checking Instant-book does
-     5. Compact PDF bar: icon + small text + different background */
+  const placeList = allPlaces();
+
   vp.innerHTML = `<div class="user-inline-header">
       <div class="avatar-wrap">${avatarSVG(peer.avatar, 48)}</div>
       <div class="user-inline-meta">
@@ -3463,11 +3810,12 @@ function renderCompose(vp, isResched) {
       <div>
         <span class="subhead">Available slots (tap again to uncheck)</span>
         <div class="slots" role="group" aria-label="Available time slots">
-          ${peer.slots.map((s) => {
+          ${slotOptions.map((s) => {
             const isSel = state.slot === s;
+            const displayLabel = isSel ? formatSlotWithPlace(s, resolvedComposePlace()) : s;
             return `<button type="button" class="slot-btn" data-slot="${esc(s)}" aria-pressed="${isSel}">
               <span class="slot-radio" aria-hidden="true">${isSel ? SFSymbol.check : ""}</span>
-              <span class="slot-label">${esc(s)}</span>
+              <span class="slot-label">${esc(displayLabel)}</span>
               ${isSel ? `<span class="slot-only-check" aria-hidden="true">${SFSymbol.check}</span>` : ""}
             </button>`;
           }).join("")}
@@ -3477,17 +3825,31 @@ function renderCompose(vp, isResched) {
       <div style="border-top:1px solid var(--ios-sep);padding-top:10px;">
         <span class="subhead">Meeting where</span>
         <div class="place-pills" role="group" aria-label="Meeting place">
-          ${SIMPLE_PLACES.map((pl) => `<button type="button" class="place-pill" data-compose-place="${esc(pl.id)}" aria-pressed="${state.placeMode === pl.id}">
-            ${SFSymbol[pl.icon]}<span>${esc(pl.label)}</span>
+          ${placeList.map((pl) => `<button type="button" class="place-pill" data-compose-place="${esc(pl)}" aria-pressed="${state.placeMode === pl}">
+            ${placeIcon(pl)}<span>${esc(pl)}</span>
           </button>`).join("")}
           <button type="button" class="place-pill" data-compose-place="custom" aria-pressed="${state.placeMode === "custom"}">
             ${SFSymbol.editPin}<span>Custom</span>
           </button>
         </div>
-        ${state.placeMode === "custom" ? `<div class="custom-place-box">
-          <input type="text" id="inp-custom-place" value="${esc(state.customPlace)}" placeholder="Type meeting place (e.g. CTK, Reading room, Zoom)...">
-          <div class="suggest-list" id="compose-place-suggestions">${suggestionsChipsHTML(state.customPlace, "data-pick-compose-sug")}</div>
+        ${state.placeMode === "custom" ? `<div class="custom-input-box">
+          <input type="text" id="inp-custom-place" value="${esc(state.customPlace)}" placeholder="Type meeting place (e.g. Rosa Slon, CTK)...">
+          <div class="suggest-list" id="compose-place-suggestions">${placeSuggestionsHTML(state.customPlace, "data-pick-compose-sug")}</div>
         </div>` : ""}
+      </div>
+
+      <div style="border-top:1px solid var(--ios-sep);padding-top:10px;">
+        <div class="field full">
+          <label class="form-label" for="sel-compose-style">Study style</label>
+          <select id="sel-compose-style">
+            ${allStyles().map((st) => `<option value="${esc(st)}">${esc(st)}</option>`).join("")}
+            <option value="custom">Custom</option>
+          </select>
+          ${state.composeStyleMode === "custom" ? `<div class="custom-input-box">
+            <input type="text" id="inp-compose-custom-style" value="${esc(state.composeCustomStyle)}" placeholder="Type custom study style...">
+            <div class="suggest-list" id="compose-style-suggestions">${styleSuggestionsHTML(state.composeCustomStyle, "data-pick-compose-style")}</div>
+          </div>` : ""}
+        </div>
       </div>
     </section>
 
@@ -3505,7 +3867,7 @@ function renderCompose(vp, isResched) {
       </div>
     </label>` : ""}
 
-    <section class="card" style="display:flex;flex-direction:column;gap:12px;">
+    <section class="card" style="display:flex;flex-direction:column;gap:11px;">
       <div class="field">
         <label class="form-label" for="inp-topic">Exam topics to cover (required)</label>
         <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1-8 slides &amp; past exam problems">
@@ -3516,7 +3878,6 @@ function renderCompose(vp, isResched) {
         <textarea id="inp-note" placeholder="How would you like to structure the session?">${esc(state.note)}</textarea>
       </div>
 
-      <!-- Compact PDF bar: icon + small text + different background -->
       <div>
         <input type="file" id="inp-pdf-file" accept=".pdf,application/pdf" class="sr-only">
         ${state.attachedPdf ? `<div class="pdf-compact-bar">
@@ -3553,9 +3914,41 @@ function renderCompose(vp, isResched) {
     state.note = $("inp-note").value;
     if ($("inp-book-now")) state.bookNow = $("inp-book-now").checked;
     if ($("inp-custom-place")) state.customPlace = $("inp-custom-place").value;
+    if ($("inp-compose-custom-style")) state.composeCustomStyle = $("inp-compose-custom-style").value;
   };
 
-  /* Radial slot toggle: clicking an active slot unchecks it */
+  const styleSel = $("sel-compose-style");
+  styleSel.value = allStyles().includes(state.composeStyleMode) ? state.composeStyleMode : "custom";
+  styleSel.onchange = (e) => {
+    sync();
+    state.composeStyleMode = e.target.value;
+    render();
+  };
+
+  const bindComposeStyleSugs = () => {
+    document.querySelectorAll("[data-pick-compose-style]").forEach((chip) => {
+      chip.onclick = () => {
+        sync();
+        const saved = registerCustomStyle(chip.dataset.pickComposeStyle);
+        state.composeStyleMode = saved;
+        state.composeCustomStyle = "";
+        render();
+      };
+    });
+  };
+  bindComposeStyleSugs();
+
+  if ($("inp-compose-custom-style")) {
+    $("inp-compose-custom-style").oninput = (e) => {
+      state.composeCustomStyle = e.target.value;
+      const box = $("compose-style-suggestions");
+      if (box) {
+        box.innerHTML = styleSuggestionsHTML(state.composeCustomStyle, "data-pick-compose-style");
+        bindComposeStyleSugs();
+      }
+    };
+  }
+
   document.querySelectorAll("[data-slot]").forEach((b) => {
     b.onclick = () => {
       sync();
@@ -3565,11 +3958,10 @@ function renderCompose(vp, isResched) {
       } else {
         state.slot = clicked;
         const slotPlace = extractSlotPlace(clicked);
-        if (slotPlace) {
-          const isKnown = SIMPLE_PLACES.some((p) => p.id === slotPlace);
-          state.placeMode = isKnown ? slotPlace : "custom";
-          if (isKnown) state.customPlace = "";
-          else state.customPlace = slotPlace;
+        if (slotPlace && !activeExplorePlace()) {
+          registerCustomPlace(slotPlace);
+          state.placeMode = slotPlace;
+          state.customPlace = "";
         }
       }
       state.composeError = null;
@@ -3580,8 +3972,7 @@ function renderCompose(vp, isResched) {
   document.querySelectorAll("[data-compose-place]").forEach((b) => {
     b.onclick = () => {
       sync();
-      const mode = b.dataset.composePlace;
-      state.placeMode = mode;
+      state.placeMode = b.dataset.composePlace;
       state.composeError = null;
       render();
     };
@@ -3591,7 +3982,9 @@ function renderCompose(vp, isResched) {
     document.querySelectorAll("[data-pick-compose-sug]").forEach((chip) => {
       chip.onclick = () => {
         sync();
-        state.customPlace = chip.dataset.pickComposeSug;
+        const saved = registerCustomPlace(chip.dataset.pickComposeSug);
+        state.placeMode = saved;
+        state.customPlace = "";
         state.composeError = null;
         render();
       };
@@ -3604,7 +3997,7 @@ function renderCompose(vp, isResched) {
       state.customPlace = e.target.value;
       const box = $("compose-place-suggestions");
       if (box) {
-        box.innerHTML = suggestionsChipsHTML(state.customPlace, "data-pick-compose-sug");
+        box.innerHTML = placeSuggestionsHTML(state.customPlace, "data-pick-compose-sug");
         bindComposeSugs();
       }
     };
@@ -3648,12 +4041,13 @@ function renderCompose(vp, isResched) {
   if ($("compose-recover-btn")) {
     $("compose-recover-btn").onclick = () => {
       if (state.composeError?.actionType === "pick-slot") {
-        state.slot = peer.slots[0];
-        const sp = extractSlotPlace(state.slot);
-        if (sp && SIMPLE_PLACES.some((p) => p.id === sp)) state.placeMode = sp;
+        state.slot = slotOptions[0];
       } else if (state.composeError?.actionType === "pick-place") {
-        state.placeMode = "Library";
+        state.placeMode = "Social Sciences Library";
         state.customPlace = "";
+      } else if (state.composeError?.actionType === "pick-style") {
+        state.composeStyleMode = "Peer quizzing";
+        state.composeCustomStyle = "";
       } else if (state.composeError?.actionType === "fill-topic") {
         state.topic = peer.topic;
       }
@@ -3682,8 +4076,19 @@ function renderCompose(vp, isResched) {
       state.composeError = {
         what: "Custom meeting place is empty.",
         why: "Type where you want to meet or tap one of the location suggestions.",
-        actionLabel: "Use Library instead",
+        actionLabel: "Use Social Sciences Library",
         actionType: "pick-place"
+      };
+      render();
+      return;
+    }
+
+    if (state.composeStyleMode === "custom" && !state.composeCustomStyle.trim()) {
+      state.composeError = {
+        what: "Custom study style is empty.",
+        why: "Type your preferred study style or tap one of the suggestions.",
+        actionLabel: "Use Peer quizzing",
+        actionType: "pick-style"
       };
       render();
       return;
@@ -3700,20 +4105,33 @@ function renderCompose(vp, isResched) {
       return;
     }
 
+    /* Register custom place and custom style globally so they appear across Explore, Profile, Messages, and Chat */
+    const chosenPlace = state.placeMode === "custom"
+      ? registerCustomPlace(state.customPlace)
+      : resolvedComposePlace();
+    const chosenStyle = state.composeStyleMode === "custom"
+      ? registerCustomStyle(state.composeCustomStyle)
+      : resolvedComposeStyle();
+
+    state.placeMode = chosenPlace;
+    state.customPlace = "";
+    state.composeStyleMode = chosenStyle;
+    state.composeCustomStyle = "";
+
     state.composeError = null;
-    const chosenPlace = resolvedComposePlace();
     const finalSlotLabel = formatSlotWithPlace(state.slot, chosenPlace);
     const expiresAt = Date.now() + 60 * 60 * 1000;
 
     if (isResched && req) {
       req.slot = finalSlotLabel;
       req.place = chosenPlace;
+      req.studyStyle = chosenStyle;
       req.topic = state.topic;
       req.note = state.note;
       req.attachedPdf = state.attachedPdf;
       req.status = "Pending";
       req.expiresAt = expiresAt;
-      req.chat.push({ mine: true, who: "Žan", text: `Proposed a new slot: ${finalSlotLabel} (${state.topic}).` });
+      req.chat.push({ mine: true, who: "Žan", text: `Proposed a new plan: ${finalSlotLabel} (${chosenStyle} on ${state.topic}).` });
       state.toast = { text: `Sent new time to ${peer.name} (1h window).` };
       scheduleAutoReply(req.id);
       state.subview = null;
@@ -3728,6 +4146,7 @@ function renderCompose(vp, isResched) {
       peer,
       slot: finalSlotLabel,
       place: chosenPlace,
+      studyStyle: chosenStyle,
       topic: state.topic,
       note: state.note,
       attachedPdf: state.attachedPdf,
@@ -3738,7 +4157,7 @@ function renderCompose(vp, isResched) {
         ? [{
             mine: false,
             who: peer.name,
-            text: `Session booked for ${finalSlotLabel}! Looking forward to quizzing ${state.topic} together.`
+            text: `Session booked for ${finalSlotLabel.split(" · ")[0]} at ${chosenPlace}! Looking forward to ${chosenStyle.toLowerCase()} on ${state.topic}.`
           }]
         : []
     };
@@ -3767,7 +4186,6 @@ function renderCompose(vp, isResched) {
   };
 }
 
-/* Merged Requests + Messages Page */
 function renderMessages(vp) {
   const allActive = state.requests.filter((r) => !state.blocked.has(r.peer.id) && r.status !== "Cancelled");
   const pendingOrAlert = allActive.filter((r) => ["Pending", "Declined", "PartnerCancelled"].includes(r.status));
@@ -3809,7 +4227,7 @@ function renderMessages(vp) {
 
           <div class="secondary-text" style="color:var(--ink);">
             <strong>${esc(r.slot)}</strong><br>
-            Focus: ${esc(r.topic)}
+            Style: <strong>${esc(r.studyStyle || r.peer.style)}</strong> · Focus: ${esc(r.topic)}
             ${r.attachedPdf ? `<div style="margin-top:4px;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--secondary);">${SFSymbol.pdfDoc}<span>${esc(r.attachedPdf.name)}</span></div>` : ""}
           </div>
 
@@ -3828,7 +4246,7 @@ function renderMessages(vp) {
 
           ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert" style="padding:11px 12px;">
             <div style="font-weight:600;font-size:14px;">${esc(r.peer.name)} asked to switch online (rain)</div>
-            <p class="secondary-text">“Heavy rain started and I cannot bike to campus. Can we switch to Online?”</p>
+            <p class="secondary-text">“Heavy rain started and I cannot bike to campus. Can we switch to Online study room?”</p>
             <div class="btn-split">
               <button type="button" class="btn btn-primary btn-sm" data-resched="${r.id}">Propose Online</button>
               <button type="button" class="btn btn-secondary btn-sm" data-open-thread="${r.id}">Open chat</button>
@@ -3855,7 +4273,7 @@ function renderMessages(vp) {
               <span class="card-title">${esc(r.peer.name)}</span>
               ${statusBadge}
             </div>
-            <div class="secondary-text" style="font-size:12.5px;color:var(--tint);font-weight:600;line-height:1.34;">${esc(r.slot)}</div>
+            <div class="secondary-text" style="font-size:12.5px;color:var(--tint);font-weight:600;line-height:1.34;">${esc(r.slot)} · ${esc(r.studyStyle || r.peer.style)}</div>
             <p class="thread-preview">${last ? esc(last.text) : "Tap to confirm meeting details."}</p>
           </div>
           <span style="color:var(--secondary);">${SFSymbol.chevronRight}</span>
@@ -3897,13 +4315,16 @@ function renderMessages(vp) {
       state.toast = null;
       state.reqId = r.id;
       state.peerId = r.peer.id;
+      state.composeExtraSlots = [];
       const onlineSlot = r.peer.slots.find((s) => s.toLowerCase().includes("online")) || r.peer.slots[0];
       state.slot = onlineSlot;
-      state.placeMode = "Online";
+      state.placeMode = "Online study room";
       state.customPlace = "";
+      state.composeStyleMode = r.studyStyle || r.peer.style || "Peer quizzing";
+      state.composeCustomStyle = "";
       state.topic = r.topic;
       state.attachedPdf = r.attachedPdf || null;
-      state.note = "No problem, let us switch to Online so we still cover everything.";
+      state.note = "No problem, let us switch to Online study room so we still cover everything.";
       state.composeError = null;
       state.subview = "reschedule";
       render();
@@ -3928,7 +4349,8 @@ function renderChat(vp) {
   req.unread = false;
   updateTabs();
 
-  const spot = req.place || extractSlotPlace(req.slot) || "Library";
+  const spot = req.place || extractSlotPlace(req.slot) || "Social Sciences Library";
+  const styleTxt = req.studyStyle || req.peer.style || "Peer quizzing";
 
   const topActionHTML = req.status === "Accepted"
     ? `<button type="button" class="btn btn-primary btn-sm" id="confirm-btn">Confirm &amp; book study session</button>`
@@ -3947,12 +4369,11 @@ function renderChat(vp) {
           </div>`
         : `<span class="status-badge st-ok">${SFSymbol.check}<span>Session completed</span></span>`;
 
-  /* Chat bubbles use peer avatar icon instead of repeating text names inside bubbles */
   vp.innerHTML = `<div class="chat-pinned-top">
       <div class="chat-summary-strip">
         <div style="min-width:0;flex:1;">
-          <div style="font-size:12.5px;font-weight:600;color:var(--tint);line-height:1.3;">${esc(req.peer.subject)}</div>
-          <div style="font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;">
+          <div style="font-size:12px;font-weight:600;color:var(--tint);line-height:1.3;">${esc(req.peer.subject)} · ${esc(styleTxt)}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:flex-start;gap:5px;margin-top:1px;">
             <span style="margin-top:1px;display:inline-flex;">${placeIcon(spot)}</span><span style="line-height:1.32;">${esc(req.slot)}</span>
           </div>
         </div>
@@ -3973,7 +4394,7 @@ function renderChat(vp) {
       </div>
 
       ${req.status === "Accepted" && !req.chat.some((m) => m.mine) ? `<div class="quick-list">
-        <button type="button" class="quick-btn" data-q="Sounds good, see you at ${esc(spot)}. Let us start with past exam questions.">“Sounds good, see you at ${esc(spot)}. Let us start with past exam questions.”</button>
+        <button type="button" class="quick-btn" data-q="Sounds good, see you at ${esc(spot)}. Let us start with ${esc(styleTxt.toLowerCase())}.">“Sounds good, see you at ${esc(spot)}. Let us start with ${esc(styleTxt.toLowerCase())}.”</button>
         <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1-8 summary notes so we can compare gaps.">“Works for me. I brought my Weeks 1-8 summary notes so we can compare gaps.”</button>
       </div>` : ""}
     </div>
@@ -4027,13 +4448,16 @@ function renderChat(vp) {
   }
   if ($("chat-resched-btn")) {
     $("chat-resched-btn").onclick = () => {
+      state.composeExtraSlots = [];
       const onlineSlot = req.peer.slots.find((s) => s.toLowerCase().includes("online")) || req.peer.slots[0];
       state.slot = onlineSlot;
-      state.placeMode = "Online";
+      state.placeMode = "Online study room";
       state.customPlace = "";
+      state.composeStyleMode = req.studyStyle || req.peer.style || "Peer quizzing";
+      state.composeCustomStyle = "";
       state.topic = req.topic;
       state.attachedPdf = req.attachedPdf || null;
-      state.note = "Online works well, let us still go over the exam slides.";
+      state.note = "Online study room works well, let us still go over the exam slides.";
       state.composeError = null;
       state.subview = "reschedule";
       render();
@@ -4066,9 +4490,9 @@ function renderCompleted(vp) {
 
     <section class="card">
       <ul class="kv-list">
-        <li><span class="kv-key">Study partner</span>${esc(req.peer.name)} · ${esc(req.peer.programme)}</li>
+        <li><span class="kv-key">Study partner</span>${esc(req.peer.name)} · Master of ${esc(req.peer.programme)}</li>
         <li><span class="kv-key">Course</span>${esc(req.peer.subject)}</li>
-        <li><span class="kv-key">Mode &amp; slot</span>${esc(req.goalLabel || GOALS[state.goal].label)} · ${esc(req.slot)}</li>
+        <li><span class="kv-key">Style &amp; slot</span>${esc(req.studyStyle || req.peer.style)} · ${esc(req.slot)}</li>
       </ul>
     </section>
 
@@ -4096,7 +4520,13 @@ function resetAll() {
   state.signupEmail = "";
   state.signupError = null;
   state.profileError = null;
-  state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Library", customPlace: "" };
+  state.customPlaces = [];
+  state.customStyles = [];
+  state.customCourses = [];
+  state.profileCustomCourseInput = "";
+  state.profileCustomStyleInput = "";
+  state.profileStyleMode = "Peer quizzing";
+  state.newSlotDraft = { date: TOMORROW_ISO, start: "16:00", end: "17:30", placeMode: "Social Sciences Library", customPlace: "" };
   state.user = defaultProfile();
   state.tab = "explore";
   state.subview = null;
@@ -4107,9 +4537,12 @@ function resetAll() {
   state.filters = defaultFilters();
   state.peerId = null;
   state.reqId = null;
+  state.composeExtraSlots = [];
   state.slot = "";
-  state.placeMode = "Library";
+  state.placeMode = "Social Sciences Library";
   state.customPlace = "";
+  state.composeStyleMode = "Peer quizzing";
+  state.composeCustomStyle = "";
   state.topic = "";
   state.note = "";
   state.bookNow = false;
@@ -4134,7 +4567,6 @@ document.querySelectorAll(".tab-btn").forEach((b) => {
   };
 });
 
-/* Desktop Stage Tester Controls (outside phone frame) */
 $("hud-reset-btn").onclick = resetAll;
 
 $("hud-preview-out").onclick = () => {
@@ -4160,6 +4592,7 @@ $("hud-preview-in").onclick = () => {
 
 $("hud-rain-btn").onclick = () => {
   clearAllTimers();
+  safeStorage.set("sb_auth", "signed_in");
   state.auth = "signed_in";
   let req = state.requests.find((r) => ["Accepted", "Confirmed", "Pending"].includes(r.status) && !state.blocked.has(r.peer.id));
   if (!req) {
@@ -4168,7 +4601,8 @@ $("hud-rain-btn").onclick = () => {
       id: Date.now(),
       peer: maja,
       slot: maja.slots[0],
-      place: "Library",
+      place: "Social Sciences Library",
+      studyStyle: maja.style,
       topic: maja.topic,
       note: "Let us quiz Weeks 1-8 together.",
       attachedPdf: null,
@@ -4185,7 +4619,7 @@ $("hud-rain-btn").onclick = () => {
   req.status = "PartnerCancelled";
   req.chat.push({
     mine: false,
-    text: "Heavy rain just started in Ljubljana and I cannot bike to campus. Could we switch to Online?"
+    text: "Heavy rain just started in Ljubljana and I cannot bike to campus. Could we switch to Online study room?"
   });
   state.toast = { text: `${req.peer.name} asked to switch Online due to rain.` };
   state.subview = null;
@@ -4193,7 +4627,6 @@ $("hud-rain-btn").onclick = () => {
   render();
 };
 
-/* Safety Sheet Controls */
 $("act-close-safety").onclick = () => { $("safety-sheet").hidden = true; };
 
 $("act-cancel-req").onclick = () => {
