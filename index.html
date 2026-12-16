@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F2F7">
-<title>Study Buddy — Student Prototype</title>
+<title>Study Buddy | Student Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -351,6 +351,19 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   display: flex;
   flex-direction: column;
   gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 67, 0.22) transparent;
+}
+
+.viewport::-webkit-scrollbar,
+.chat-scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.viewport::-webkit-scrollbar-thumb,
+.chat-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(60, 60, 67, 0.22);
+  border-radius: 999px;
 }
 
 .viewport:not(.chat-mode) > * { flex-shrink: 0; }
@@ -478,41 +491,51 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   margin-top: 2px;
 }
 
-/* Segmented Control (Fixed single-line layout, zero wrapping) */
+/* Segmented Control (Full-width proportional sizing with >=44px tap targets) */
+.mode-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
 .segmented {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
-  background: var(--ios-fill);
-  padding: 3px;
-  border-radius: 11px;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  background: rgba(118, 118, 128, 0.15);
+  padding: 4px;
+  border-radius: 13px;
 }
 
 .seg-btn {
-  min-height: 38px;
+  flex: 1 1 auto;
+  min-height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink);
-  padding: 6px 4px;
+  padding: 8px 10px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .seg-btn[aria-pressed="true"] {
   background: var(--ios-card);
   color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
 }
 
 .mode-hint {
-  margin: 8px 0 0;
+  margin: 0;
+  padding: 0 2px;
   font-size: 13.5px;
+  line-height: 1.38;
   color: var(--secondary);
 }
 
@@ -541,24 +564,29 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 select, input[type="text"], input[type="email"], input[type="date"], input[type="time"], textarea {
   width: 100%;
   min-height: 46px;
-  padding: 8px 12px;
+  padding: 8px 11px;
   border: 1px solid rgba(60, 60, 67, 0.22);
   border-radius: 11px;
   background-color: var(--ios-bg);
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--ink);
+}
+
+input[type="date"], input[type="time"] {
+  padding: 8px 10px;
+  font-size: 14px;
 }
 
 select {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 34px;
+  padding-right: 30px;
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23515158' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 11px center;
+  background-position: right 10px center;
 }
 
 textarea {
@@ -885,8 +913,16 @@ textarea {
 .peer-summary-main {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
+}
+
+.peer-name-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .avatar-wrap {
@@ -915,7 +951,7 @@ textarea {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .peer-name {
@@ -924,30 +960,35 @@ textarea {
   font-size: 16.5px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .peer-summary-course {
   font-size: 13.5px;
   font-weight: 600;
+  line-height: 1.32;
   color: var(--tint);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: break-word;
 }
 
 .peer-summary-slot {
-  font-size: 12.5px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--ios-bg);
+  font-size: 13px;
+  line-height: 1.35;
   color: var(--secondary);
   display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.peer-summary-slot .sf-icon {
+  margin-top: 2px;
+  color: var(--tint);
 }
 
 .chevron-pill {
@@ -1811,8 +1852,8 @@ const makeSlot = (dateISO, dayLbl, start, end, place) => ({
   place,
   startMins: toMins(start),
   endMins: toMins(end),
-  timeLabel: `${dayLbl}, ${start}–${end}`,
-  label: `${dayLbl}, ${start}–${end} · ${place}`
+  timeLabel: `${dayLbl}, ${start}-${end}`,
+  label: `${dayLbl}, ${start}-${end} · ${place}`
 });
 
 function formatSlotWithPlace(slotLabel, customPlace) {
@@ -1831,12 +1872,12 @@ function formatSlotShort(slotLabel) {
   if (!slotLabel) return "";
   if (slotLabel.startsWith("Tomorrow")) {
     const timePart = slotLabel.split(", ")[1]?.split(" · ")[0] || "";
-    const startTime = timePart.split("–")[0] || "14:00";
+    const startTime = timePart.split("-")[0] || "14:00";
     return `tomorrow's ${startTime} slot`;
   }
   if (slotLabel.startsWith("Today")) {
     const timePart = slotLabel.split(", ")[1]?.split(" · ")[0] || "";
-    const startTime = timePart.split("–")[0] || "today";
+    const startTime = timePart.split("-")[0] || "today";
     return `today's ${startTime} slot`;
   }
   return "your selected slot";
@@ -1896,13 +1937,13 @@ const MASTER_PROGRAMMES = [
   "Master of Social Informatics",
   "Master of European Studies",
   "Master of International Relations",
-  "Political Science – Political Theory, Global and Strategic Studies",
+  "Political Science - Political Theory, Global and Strategic Studies",
   "Media and Communication Studies",
   "Marketing Communication and Public Relations",
   "Defence and Security Studies",
   "Journalism",
   "Sociology",
-  "Sociology – Management of Human Resources, Knowledge and Organizations",
+  "Sociology - Management of Human Resources, Knowledge and Organizations",
   "Cultural Studies",
   "Joint Master's Degree Programme in Digital Linguistics",
   "European Master's Degree in Human Rights and Democratisation (E.MA)"
@@ -1916,7 +1957,7 @@ const PEERS = [
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Sampling designs, linear regression outputs & lecture PDFs",
-    availability: `${TOMORROW_LBL}, 14:00–15:30`,
+    availability: `${TOMORROW_LBL}, 14:00-15:30`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:30", "Library"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "17:30", "19:00", "Online"),
@@ -1924,8 +1965,8 @@ const PEERS = [
     ],
     language: "Slovenian", style: "Quizzing & logical associations",
     level: "Same level", spot: "Library",
-    attitude: "No ego about who knows more — let us walk through the lecture PDFs together, quiz each other on missing parts, and connect concepts logically.",
-    prep: "Summarized Weeks 1–8 lecture slides; wants to compare gaps before tomorrow's exam."
+    attitude: "No ego about who knows more. Let us walk through the lecture PDFs together, quiz each other on missing parts, and connect concepts logically.",
+    prep: "Summarized Weeks 1-8 lecture slides; wants to compare gaps before tomorrow's exam."
   },
   {
     id: 2, name: "Tilen R.", initials: "TR",
@@ -1934,7 +1975,7 @@ const PEERS = [
     goal: "together", examNote: "1h check today", examSoon: true, instantConfirm: true,
     subject: "Analysis of Large Networks",
     topic: "1-hour pre-exam check on centrality metrics & Pajek outputs",
-    availability: `${TODAY_LBL}, 16:00–17:00`,
+    availability: `${TODAY_LBL}, 16:00-17:00`,
     slotData: [
       makeSlot(TODAY_ISO, TODAY_LBL, "16:00", "17:00", "Campus café"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "11:00", "12:00", "Library")
@@ -1951,7 +1992,7 @@ const PEERS = [
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "R vectorization, simulation loops & past exam scripts",
-    availability: `${TOMORROW_LBL}, 13:30–15:00`,
+    availability: `${TOMORROW_LBL}, 13:30-15:00`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:30", "15:00", "Library"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online")
@@ -1959,7 +2000,7 @@ const PEERS = [
     language: "Slovenian", style: "Quizzing & logical associations",
     level: "Same level", spot: "Library",
     attitude: "Debugging simulation loops side by side is twice as fast as staring at R errors alone.",
-    prep: "Solved Weeks 1–8 lab scripts; checking Monte Carlo tasks."
+    prep: "Solved Weeks 1-8 lab scripts; checking Monte Carlo tasks."
   },
   {
     id: 4, name: "Elena V.", initials: "EV",
@@ -1968,7 +2009,7 @@ const PEERS = [
     goal: "together", examNote: "Exam in 5 days", examSoon: false, instantConfirm: true,
     subject: "Theories of European Integration",
     topic: "Neofunctionalism vs. liberal intergovernmentalism essay cases",
-    availability: `${TOMORROW_LBL}, 15:00–16:30`,
+    availability: `${TOMORROW_LBL}, 15:00-16:30`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:30", "Study room"),
       makeSlot(DAY2_ISO, DAY2_LBL, "17:00", "18:30", "Online")
@@ -1976,16 +2017,16 @@ const PEERS = [
     language: "English", style: "Quizzing & logical associations",
     level: "Same level", spot: "Study room",
     attitude: "Talking through integration theories out loud makes essay arguments stick much faster than re-reading PDFs alone.",
-    prep: "Outlined seminar readings from Weeks 1–9."
+    prep: "Outlined seminar readings from Weeks 1-9."
   },
   {
     id: 5, name: "Nejc B.", initials: "NB",
     avatar: { bg: "#E0F4F6", shirt: "#0E7480", skin: "#E7B792", hair: "#2B221E", style: "curly", glasses: false },
-    programme: "Sociology – Management of Human Resources, Knowledge and Organizations", year: "Year 1",
+    programme: "Sociology - Management of Human Resources, Knowledge and Organizations", year: "Year 1",
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Social Sciences Research Methods",
     topic: "1-hour pre-exam check on factor analysis & survey validity",
-    availability: `${TODAY_LBL}, 17:00–18:00`,
+    availability: `${TODAY_LBL}, 17:00-18:00`,
     slotData: [
       makeSlot(TODAY_ISO, TODAY_LBL, "17:00", "18:00", "Campus café"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "10:30", "11:30", "Library")
@@ -2002,7 +2043,7 @@ const PEERS = [
     goal: "together", examNote: "Exam next week", examSoon: false, instantConfirm: true,
     subject: "Foundations of Data Analytics",
     topic: "Exploratory data cleaning, tidyverse joins & summary tables",
-    availability: `${TODAY_LBL}, 19:00–20:30`,
+    availability: `${TODAY_LBL}, 19:00-20:30`,
     slotData: [
       makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:30", "Online"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:30", "Online")
@@ -2010,7 +2051,7 @@ const PEERS = [
     language: "English", style: "Silent body doubling",
     level: "Same level", spot: "Online",
     attitude: "Working quietly on a call from our own desks keeps me focused and accountable without distractions.",
-    prep: "Working through lab notebooks 1–4 and practice datasets."
+    prep: "Working through lab notebooks 1-4 and practice datasets."
   },
   {
     id: 7, name: "David H.", initials: "DH",
@@ -2019,7 +2060,7 @@ const PEERS = [
     goal: "together", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Microeconomics for Marketing and Public Relations",
     topic: "Price elasticity problems, market structures & consumer choice",
-    availability: `${TOMORROW_LBL}, 13:00–14:30`,
+    availability: `${TOMORROW_LBL}, 13:00-14:30`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "13:00", "14:30", "Library"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:00", "19:15", "Online")
@@ -2036,7 +2077,7 @@ const PEERS = [
     goal: "together", examNote: "Exam in 6 days", examSoon: false, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Silent focus block on R data frames & custom functions",
-    availability: `${TODAY_LBL}, 18:30–20:00`,
+    availability: `${TODAY_LBL}, 18:30-20:00`,
     slotData: [
       makeSlot(TODAY_ISO, TODAY_LBL, "18:30", "20:00", "Online"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:30", "Online")
@@ -2053,7 +2094,7 @@ const PEERS = [
     goal: "together", examNote: "Colloquium next wk", examSoon: false, instantConfirm: false,
     subject: "Terrorism and Counter-Terrorism",
     topic: "Radicalization frameworks, EU counter-terrorism strategy & cases",
-    availability: `${DAY2_LBL}, 11:00–12:30`,
+    availability: `${DAY2_LBL}, 11:00-12:30`,
     slotData: [
       makeSlot(DAY2_ISO, DAY2_LBL, "11:00", "12:30", "Library"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:30", "17:30", "Campus café")
@@ -2070,7 +2111,7 @@ const PEERS = [
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: true,
     subject: "Social Sciences Research Methods",
     topic: "Explaining regression outputs, sampling & hypothesis tests",
-    availability: `${TOMORROW_LBL}, 15:00–16:15`,
+    availability: `${TOMORROW_LBL}, 15:00-16:15`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "15:00", "16:15", "Library"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "18:30", "19:30", "Online")
@@ -2087,7 +2128,7 @@ const PEERS = [
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: false,
     subject: "Statistical Programming",
     topic: "Debugging R functions, apply() families & Monte Carlo tasks",
-    availability: `${TOMORROW_LBL}, 14:00–15:15`,
+    availability: `${TOMORROW_LBL}, 14:00-15:15`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:00", "15:15", "Study room"),
       makeSlot(TODAY_ISO, TODAY_LBL, "19:00", "20:00", "Online")
@@ -2104,7 +2145,7 @@ const PEERS = [
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: true,
     subject: "Global Governance",
     topic: "Multilateral regime complexes, UN reform & exam essay structure",
-    availability: `${TODAY_LBL}, 18:00–19:15`,
+    availability: `${TODAY_LBL}, 18:00-19:15`,
     slotData: [
       makeSlot(TODAY_ISO, TODAY_LBL, "18:00", "19:15", "Online"),
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "16:00", "17:15", "Online")
@@ -2121,7 +2162,7 @@ const PEERS = [
     goal: "offer", examNote: "Passed course", examSoon: false, instantConfirm: false,
     subject: "Economic Sociology",
     topic: "Embeddedness, Polanyi & institutional political economy readings",
-    availability: `${TOMORROW_LBL}, 12:00–13:15`,
+    availability: `${TOMORROW_LBL}, 12:00-13:15`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:00", "13:15", "Campus café")
     ],
@@ -2137,7 +2178,7 @@ const PEERS = [
     goal: "ask", examNote: "Exam tomorrow", examSoon: true, instantConfirm: false,
     subject: "Analysis of Contemporary Conflicts",
     topic: "Conflict escalation models, asymmetric warfare & regional cases",
-    availability: `${TOMORROW_LBL}, 14:30–16:00`,
+    availability: `${TOMORROW_LBL}, 14:30-16:00`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "14:30", "16:00", "Library"),
       makeSlot(DAY2_ISO, DAY2_LBL, "15:00", "16:30", "Study room")
@@ -2154,7 +2195,7 @@ const PEERS = [
     goal: "ask", examNote: "Exam next week", examSoon: false, instantConfirm: false,
     subject: "Ethnography of Digital Media",
     topic: "Need help structuring digital fieldwork & coding observation notes",
-    availability: `${TOMORROW_LBL}, 12:30–14:00`,
+    availability: `${TOMORROW_LBL}, 12:30-14:00`,
     slotData: [
       makeSlot(TOMORROW_ISO, TOMORROW_LBL, "12:30", "14:00", "Library")
     ],
@@ -2170,7 +2211,7 @@ const PEERS = [
     goal: "ask", examNote: "Practical today", examSoon: true, instantConfirm: false,
     subject: "Data Journalism",
     topic: "Scraping public procurement tables & cleaning messy CSVs",
-    availability: `${TODAY_LBL}, 17:30–18:45`,
+    availability: `${TODAY_LBL}, 17:30-18:45`,
     slotData: [
       makeSlot(TODAY_ISO, TODAY_LBL, "17:30", "18:45", "Online")
     ],
@@ -2218,8 +2259,8 @@ const defaultProfile = () => ({
   year: "Year 2",
   courses: ["Social Sciences Research Methods", "Statistical Programming"],
   freeSlots: [
-    `${TOMORROW_LBL}, 14:00–15:30 · Library`,
-    `${TOMORROW_LBL}, 17:30–19:00 · Online`
+    `${TOMORROW_LBL}, 14:00-15:30 · Library`,
+    `${TOMORROW_LBL}, 17:30-19:00 · Online`
   ],
   canHelpWith: ["Analysis of Large Networks"]
 });
@@ -2691,7 +2732,7 @@ function renderWelcome(vp) {
       <div class="trust-row">${SFSymbol.pin}<span>Meet at the library, campus café, study room, online, or custom spot.</span></div>
     </section>
 
-    <p class="secondary-text" style="text-align:center;">Independent student prototype — no phone numbers, star ratings, or built-in video calls.</p>`;
+    <p class="secondary-text" style="text-align:center;">Independent student prototype. No phone numbers, star ratings, or built-in video calls.</p>`;
 
   const emailInp = $("inp-signup-email");
   emailInp.oninput = (e) => {
@@ -2763,7 +2804,7 @@ function renderProfileForm(vp, isSetup) {
                 <div class="avatar-wrap" style="width:40px;height:40px;">${avatarSVG(r.peer.avatar, 40)}</div>
                 <div style="min-width:0;">
                   <div class="card-title">${esc(r.peer.name)}</div>
-                  <div class="secondary-text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.peer.subject)}</div>
+                  <div class="secondary-text" style="line-height:1.32;">${esc(r.peer.subject)}</div>
                 </div>
               </div>
               <span class="status-badge st-ok">${SFSymbol.check}<span>${r.status === "Completed" ? "Completed" : "Booked"}</span></span>
@@ -2801,7 +2842,7 @@ function renderProfileForm(vp, isSetup) {
       <span class="subhead" style="margin:0;">Your free study times</span>
       ${u.freeSlots.length ? `<div class="free-slot-list">
         ${u.freeSlots.map((slot, i) => `<div class="free-slot-item">
-          <span style="display:flex;align-items:center;gap:6px;min-width:0;">${placeIcon(slot)}<span style="overflow:hidden;text-overflow:ellipsis;">${esc(slot)}</span></span>
+          <span style="display:flex;align-items:flex-start;gap:6px;min-width:0;line-height:1.35;"><span style="margin-top:2px;display:inline-flex;">${placeIcon(slot)}</span><span>${esc(slot)}</span></span>
           <button type="button" class="icon-btn-remove" data-remove-free-slot="${i}" aria-label="Remove slot ${esc(slot)}">${SFSymbol.close}</button>
         </div>`).join("")}
       </div>` : `<p class="secondary-text">No free study times added yet.</p>`}
@@ -2960,7 +3001,7 @@ function renderProfileForm(vp, isSetup) {
       state.profileError = {
         what: "Could not add that time slot.",
         why: "A free study slot needs a valid date and an end time later than the start time.",
-        actionLabel: "Use tomorrow 16:00–17:30",
+        actionLabel: "Use tomorrow 16:00-17:30",
         actionType: "fix-slot"
       };
       render();
@@ -2977,7 +3018,7 @@ function renderProfileForm(vp, isSetup) {
       return;
     }
     const dayLbl = draft.date === TODAY_ISO ? TODAY_LBL : draft.date === TOMORROW_ISO ? TOMORROW_LBL : draft.date;
-    const label = `${dayLbl}, ${draft.start}–${draft.end} · ${chosenPlace}`;
+    const label = `${dayLbl}, ${draft.start}-${draft.end} · ${chosenPlace}`;
     if (!u.freeSlots.includes(label)) u.freeSlots.push(label);
     state.profileError = null;
     render();
@@ -3042,7 +3083,7 @@ function renderExplore(vp, matches) {
 
   vp.innerHTML = `<h1 class="large-title">Explore</h1>
 
-    <section class="card" aria-label="Study mode">
+    <section class="mode-section" aria-label="Study mode">
       <div class="segmented" role="group" aria-label="Study goal">
         ${Object.entries(GOALS).map(([k, g]) => `<button type="button" class="seg-btn" data-goal="${k}" aria-pressed="${state.goal === k}">${esc(g.label)}</button>`).join("")}
       </div>
@@ -3064,6 +3105,7 @@ function renderExplore(vp, matches) {
             <option value="">Any day</option>
             <option value="${TODAY_ISO}">Today</option>
             <option value="${TOMORROW_ISO}">Tomorrow</option>
+            <option value="${DAY2_ISO}">${esc(DAY2_LBL)}</option>
           </select>
         </div>
         <div class="field">
@@ -3184,12 +3226,14 @@ function renderExplore(vp, matches) {
             <div class="peer-summary-main">
               <div class="avatar-wrap">${avatarSVG(p.avatar, 46)}</div>
               <div class="peer-summary-body">
-                <div class="peer-name">${esc(p.name)}</div>
+                <div class="peer-name-row">
+                  <div class="peer-name">${esc(p.name)}</div>
+                  <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
+                </div>
                 <div class="peer-summary-course">${esc(p.subject)}</div>
-                <div class="peer-summary-slot">${placeIcon(p.spot)}<span>${esc(p.availability)} · ${esc(p.spot)}</span></div>
               </div>
-              <span class="chevron-pill" aria-hidden="true">${SFSymbol.chevronDown}</span>
             </div>
+            <div class="peer-summary-slot">${placeIcon(p.spot)}<span>${esc(p.availability)} · ${esc(p.spot)}</span></div>
           </button>
 
           ${isOpen ? `<div class="peer-details">
@@ -3289,7 +3333,7 @@ function renderExplore(vp, matches) {
   if ($("recover-empty-btn")) {
     $("recover-empty-btn").onclick = () => {
       state.filters = defaultFilters();
-      state.toast = { text: "Cleared filters — showing all classmates." };
+      state.toast = { text: "Cleared filters. Showing all classmates." };
       render();
     };
   }
@@ -3393,14 +3437,14 @@ function renderCompose(vp, isResched) {
   if (!peer) { state.subview = null; render(); return; }
 
   const slotDeadlineText = state.slot
-    ? `Expires in 59 min — before ${formatSlotShort(state.slot)}`
+    ? `Expires in 59 min (before ${formatSlotShort(state.slot)})`
     : "Expires in 1 hour if unanswered";
 
   const samplePdfName = peer.subject === "Social Sciences Research Methods"
     ? "Research_Methods_W1-8.pdf"
     : `${peer.subject.split(" ").slice(0, 2).join("_")}_Notes.pdf`;
 
-  /* 1. Removed card around recipient user — clean inline avatar and name
+  /* 1. Removed card around recipient user: clean inline avatar and name
      2. Radial slots allow uncheck on re-tap, and remove "Selected" text leaving only checkmark
      3. Simpler meeting places + Custom variant with live insert text -> suggestions
      4. Explicit clear feedback on what checking Instant-book does
@@ -3457,14 +3501,14 @@ function renderCompose(vp, isResched) {
       <div class="instant-effect">
         ${state.bookNow
           ? `${SFSymbol.check}<span>Checked: Confirms this session immediately, skips the 1-hour wait, and adds it directly to Upcoming booked sessions.</span>`
-          : `${SFSymbol.clock}<span>Unchecked: Sends a normal request — ${esc(peer.name.split(" ")[0])} has 1 hour to accept (${esc(slotDeadlineText)}).</span>`}
+          : `${SFSymbol.clock}<span>Unchecked: Sends a normal request. ${esc(peer.name.split(" ")[0])} has 1 hour to accept (${esc(slotDeadlineText)}).</span>`}
       </div>
     </label>` : ""}
 
     <section class="card" style="display:flex;flex-direction:column;gap:12px;">
       <div class="field">
         <label class="form-label" for="inp-topic">Exam topics to cover (required)</label>
-        <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1–8 slides &amp; past exam problems">
+        <input type="text" id="inp-topic" value="${esc(state.topic)}" placeholder="e.g. Weeks 1-8 slides &amp; past exam problems">
       </div>
 
       <div class="field">
@@ -3704,7 +3748,7 @@ function renderCompose(vp, isResched) {
 
     if (isInstant) {
       state.toast = {
-        text: `Booked with ${peer.name} — added to Sessions.`,
+        text: `Booked with ${peer.name}. Added to Sessions.`,
         actionLabel: "View booked",
         actionFn: () => {
           state.subview = null;
@@ -3757,7 +3801,7 @@ function renderMessages(vp) {
               <div class="avatar-wrap" style="width:42px;height:42px;">${avatarSVG(r.peer.avatar, 42)}</div>
               <div style="min-width:0;">
                 <h2 class="card-title">${esc(r.peer.name)}</h2>
-                <div class="secondary-text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.peer.subject)}</div>
+                <div class="secondary-text" style="line-height:1.32;">${esc(r.peer.subject)}</div>
               </div>
             </div>
             ${badgeHTML}
@@ -3772,7 +3816,7 @@ function renderMessages(vp) {
           ${r.status === "Pending" ? `
             <div class="info-note" data-countdown-id="${r.id}" style="padding:9px 11px;font-size:12.5px;">
               ${SFSymbol.clock}
-              <span>Waiting for reply — expires in <span data-mins-left>${rem.mins}</span> min (before ${esc(slotShort)}).</span>
+              <span>Waiting for reply. Expires in <span data-mins-left>${rem.mins}</span> min (before ${esc(slotShort)}).</span>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" data-withdraw="${r.id}">Withdraw request</button>
           ` : ""}
@@ -3784,7 +3828,7 @@ function renderMessages(vp) {
 
           ${r.status === "PartnerCancelled" ? `<div class="banner banner-warn" role="alert" style="padding:11px 12px;">
             <div style="font-weight:600;font-size:14px;">${esc(r.peer.name)} asked to switch online (rain)</div>
-            <p class="secondary-text">“Heavy rain started and I cannot bike to campus — can we switch to Online?”</p>
+            <p class="secondary-text">“Heavy rain started and I cannot bike to campus. Can we switch to Online?”</p>
             <div class="btn-split">
               <button type="button" class="btn btn-primary btn-sm" data-resched="${r.id}">Propose Online</button>
               <button type="button" class="btn btn-secondary btn-sm" data-open-thread="${r.id}">Open chat</button>
@@ -3811,7 +3855,7 @@ function renderMessages(vp) {
               <span class="card-title">${esc(r.peer.name)}</span>
               ${statusBadge}
             </div>
-            <div class="secondary-text" style="font-size:12.5px;color:var(--tint);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.slot)}</div>
+            <div class="secondary-text" style="font-size:12.5px;color:var(--tint);font-weight:600;line-height:1.34;">${esc(r.slot)}</div>
             <p class="thread-preview">${last ? esc(last.text) : "Tap to confirm meeting details."}</p>
           </div>
           <span style="color:var(--secondary);">${SFSymbol.chevronRight}</span>
@@ -3907,9 +3951,9 @@ function renderChat(vp) {
   vp.innerHTML = `<div class="chat-pinned-top">
       <div class="chat-summary-strip">
         <div style="min-width:0;flex:1;">
-          <div style="font-size:12.5px;font-weight:600;color:var(--tint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(req.peer.subject)}</div>
+          <div style="font-size:12.5px;font-weight:600;color:var(--tint);line-height:1.3;">${esc(req.peer.subject)}</div>
           <div style="font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;">
-            ${placeIcon(spot)}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(req.slot)}</span>
+            <span style="margin-top:1px;display:inline-flex;">${placeIcon(spot)}</span><span style="line-height:1.32;">${esc(req.slot)}</span>
           </div>
         </div>
         ${req.attachedPdf ? `<span class="pdf-badge-icon" title="${esc(req.attachedPdf.name)}">${SFSymbol.pdfDoc}</span>` : ""}
@@ -3929,8 +3973,8 @@ function renderChat(vp) {
       </div>
 
       ${req.status === "Accepted" && !req.chat.some((m) => m.mine) ? `<div class="quick-list">
-        <button type="button" class="quick-btn" data-q="Sounds good — see you at ${esc(spot)}, let us start with past exam questions.">“Sounds good — see you at ${esc(spot)}, let us start with past exam questions.”</button>
-        <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1–8 summary notes so we can compare gaps.">“Works for me. I brought my Weeks 1–8 summary notes so we can compare gaps.”</button>
+        <button type="button" class="quick-btn" data-q="Sounds good, see you at ${esc(spot)}. Let us start with past exam questions.">“Sounds good, see you at ${esc(spot)}. Let us start with past exam questions.”</button>
+        <button type="button" class="quick-btn" data-q="Works for me. I brought my Weeks 1-8 summary notes so we can compare gaps.">“Works for me. I brought my Weeks 1-8 summary notes so we can compare gaps.”</button>
       </div>` : ""}
     </div>
 
@@ -3968,7 +4012,7 @@ function renderChat(vp) {
     $("confirm-btn").onclick = () => {
       req.status = "Confirmed";
       state.toast = {
-        text: "Session booked — added to Upcoming sessions.",
+        text: "Session booked and added to Upcoming sessions.",
         actionLabel: "View booked",
         actionFn: () => {
           state.subview = null;
@@ -3989,7 +4033,7 @@ function renderChat(vp) {
       state.customPlace = "";
       state.topic = req.topic;
       state.attachedPdf = req.attachedPdf || null;
-      state.note = "Online works well — let us still go over the exam slides.";
+      state.note = "Online works well, let us still go over the exam slides.";
       state.composeError = null;
       state.subview = "reschedule";
       render();
@@ -4126,7 +4170,7 @@ $("hud-rain-btn").onclick = () => {
       slot: maja.slots[0],
       place: "Library",
       topic: maja.topic,
-      note: "Let us quiz Weeks 1–8 together.",
+      note: "Let us quiz Weeks 1-8 together.",
       attachedPdf: null,
       goalLabel: GOALS.together.label,
       status: "Confirmed",
