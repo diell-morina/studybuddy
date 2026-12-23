@@ -1593,7 +1593,7 @@ textarea {
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-top: 1px solid var(--ios-sep);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   flex-shrink: 0;
   position: relative;
@@ -1729,10 +1729,14 @@ select, input:not([type=checkbox]):not([type=radio]):not([type=file]) { min-heig
         <span>Messages</span>
         <span class="tab-badge" id="badge-messages" hidden>0</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="profile">
+      <button type="button" class="tab-btn" data-tab="sessions">
         <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.8"/><line x1="8" y1="2.8" x2="8" y2="6.2"/><line x1="16" y1="2.8" x2="16" y2="6.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><polyline points="9 14.5 11.2 16.7 15.2 12.7"/></svg>
-        <span>Profile</span>
+        <span>Sessions</span>
         <span class="tab-badge ok" id="badge-sessions" hidden>0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="profile">
+        <svg class="sf-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.2c.9-3.6 3.9-5.4 7.5-5.4s6.6 1.8 7.5 5.4"/></svg>
+        <span>Profile</span>
       </button>
     </nav>
 
@@ -2712,6 +2716,10 @@ function updateTabs() {
   bSes.hidden = bookedCount === 0;
   bSes.textContent = String(bookedCount);
 
+  const mt = document.querySelector('[data-tab="messages"]');
+  const st = document.querySelector('[data-tab="sessions"]');
+  mt.setAttribute("aria-label", inboxCount ? `Messages, ${inboxCount} need${inboxCount === 1 ? "s" : ""} attention` : "Messages");
+  st.setAttribute("aria-label", bookedCount ? `Sessions, ${bookedCount} booked` : "Sessions");
   document.querySelectorAll(".tab-btn").forEach((b) => {
     if (!state.subview && b.dataset.tab === state.tab) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -2749,7 +2757,7 @@ function renderNavbar() {
         <span class="brand-glyph">${SFSymbol.books}</span>
         <span>Study Buddy</span>
       </div>
-      <button type="button" class="avatar-nav-btn ${onProfile ? "is-current" : ""}" id="open-my-profile-btn" aria-label="Booked sessions and profile" title="Booked sessions and profile">
+      <button type="button" class="avatar-nav-btn ${onProfile ? "is-current" : ""}" id="open-my-profile-btn" aria-label="Your profile" title="Your profile">
         <span class="avatar-ring">${avatarSVG(ZAN_AVATAR, 36)}</span>
       </button>`;
     $("open-my-profile-btn").onclick = () => {
@@ -2769,11 +2777,11 @@ function renderNavbar() {
     back = state.fromExplore ? "Explore" : "Profile";
     title = "New Request";
   } else if (state.subview === "reschedule") {
-    back = state.tab === "profile" ? "Sessions" : "Messages";
+    back = state.tab === "sessions" ? "Sessions" : "Messages";
     title = "Reschedule";
   } else if (state.subview === "chat") {
     const req = state.requests.find((r) => r.id === state.reqId);
-    back = state.tab === "profile" ? "Sessions" : "Messages";
+    back = state.tab === "sessions" ? "Sessions" : "Messages";
     title = req ? req.peer.name : "Chat";
     right = `<button type="button" class="ios-nav-btn right-icon danger" id="open-safety-btn" aria-label="Session options">${SFSymbol.ellipsis}</button>`;
   } else if (state.subview === "completed") {
@@ -2813,7 +2821,7 @@ function renderNavbar() {
   };
 
   if ($("open-safety-btn")) {
-    $("open-safety-btn").onclick = () => { $("safety-sheet").hidden = false; };
+    $("open-safety-btn").onclick = () => openSafety();
   }
 }
 
@@ -2841,6 +2849,35 @@ function focusKey(el) {
   return a ? { sel: `[${a.name}="${CSS.escape(a.value)}"]`, el } : null;
 }
 
+let safetyOpener = null;
+const SAFETY_BEHIND = ["navbar", "viewport", "tabbar", "toast-layer"];
+function openSafety() {
+  safetyOpener = document.activeElement;
+  $("safety-sheet").hidden = false;
+  SAFETY_BEHIND.forEach((id) => { const e = $(id); if (e) e.inert = true; });
+  $("act-close-safety").focus();
+}
+function closeSafety() {
+  const sheet = $("safety-sheet");
+  if (sheet.hidden) return;
+  sheet.hidden = true;
+  SAFETY_BEHIND.forEach((id) => { const e = $(id); if (e) e.inert = false; });
+  const back = safetyOpener && document.contains(safetyOpener) ? safetyOpener : $("open-safety-btn");
+  if (back) back.focus();
+  safetyOpener = null;
+}
+document.addEventListener("keydown", (e) => {
+  const sheet = $("safety-sheet");
+  if (!sheet || sheet.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); closeSafety(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...sheet.querySelectorAll("button")];
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+});
+
 function renderToast() {
   const layer = $("toast-layer");
   if (!layer) return;
@@ -2855,11 +2892,13 @@ function renderToast() {
 
   const shown = state.toast;
   if (!shown.timer) {
-    shown.timer = setTimeout(() => {
+    const tick = () => {
       if (state.toast !== shown) return;
+      if (layer.matches(":hover, :focus-within")) { shown.timer = setTimeout(tick, 5000); return; }
       state.toast = null;
       renderToast();
-    }, shown.actionFn ? 5500 : 2600);
+    };
+    shown.timer = setTimeout(tick, shown.actionFn ? 20000 : 5000);
   }
 
   const toastBtn = $("toast-action-btn");
@@ -2910,6 +2949,7 @@ function render() {
   else if (state.subview === "completed") renderCompleted(vp);
   else if (state.tab === "explore") renderExplore(vp, exploreResults());
   else if (state.tab === "messages") renderMessages(vp);
+  else if (state.tab === "sessions") renderSessions(vp);
   else if (state.tab === "profile") renderProfileForm(vp, false);
 
   if (!isChat) {
@@ -2990,12 +3030,92 @@ function renderWelcome(vp) {
   };
 }
 
+function sessionCardHTML(r, past) {
+  const spot = r.place || extractSlotPlace(r.slot) || "Social Sciences Library";
+  return `<article class="booked-card" aria-label="Session with ${esc(r.peer.name)}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <div class="avatar-wrap" style="width:40px;height:40px;">${avatarSVG(r.peer.avatar, 40)}</div>
+                <div style="min-width:0;">
+                  <div class="card-title">${esc(r.peer.name)}</div>
+                  <div class="secondary-text" style="line-height:1.32;">${esc(r.peer.subject)}</div>
+                </div>
+              </div>
+              <span class="status-badge st-ok">${SFSymbol.check}<span>${past ? "Completed" : "Booked"}</span></span>
+            </div>
+            <div class="meta-table" style="padding:8px 8px;">
+              <div class="meta-row">${SFSymbol.calendar}<span><strong>${esc(r.slot.split(" · ")[0])}</strong></span></div>
+              <div class="meta-row">${placeIcon(spot)}<span><strong>${esc(spot)}</strong> · ${esc(r.studyStyle || r.peer.style)}</span></div>
+              <div class="meta-row">${SFSymbol.books}<span>${esc(r.topic)}</span></div>
+              ${r.attachedPdf ? `<div class="meta-row">${SFSymbol.pdfDoc}<span>${esc(r.attachedPdf.name)}</span></div>` : ""}
+            </div>
+            ${past ? `<button type="button" class="btn btn-secondary btn-sm" data-booked-chat="${r.id}" aria-label="Open chat with ${esc(r.peer.name)}">Open chat</button>` : `<div class="btn-split">
+              <button type="button" class="btn btn-primary btn-sm" data-booked-chat="${r.id}" aria-label="Open chat with ${esc(r.peer.name)}">Open chat</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-booked-resched="${r.id}" aria-label="Reschedule session with ${esc(r.peer.name)}">Reschedule</button>
+            </div>`}
+          </article>`;
+}
+
+function renderSessions(vp) {
+  const ok = (r) => !state.blocked.has(r.peer.id);
+  const upcoming = state.requests.filter((r) => r.status === "Confirmed" && ok(r));
+  const past = state.requests.filter((r) => r.status === "Completed" && ok(r));
+  vp.innerHTML = `
+    <h1 class="large-title">Sessions</h1>
+    <section class="inbox-section" aria-label="Upcoming booked sessions">
+      <h2 class="card-title">Upcoming (${upcoming.length})</h2>
+      ${upcoming.length ? upcoming.map((r) => sessionCardHTML(r, false)).join("") : `<div class="empty-box">
+        <div class="secondary-text">No booked sessions yet. Book an open slot or confirm a request in Messages and it will appear here.</div>
+        <button type="button" class="btn btn-secondary btn-sm" id="profile-go-explore">Find a classmate</button>
+      </div>`}
+    </section>
+    <button type="button" class="btn btn-secondary" id="toggle-past-btn" aria-expanded="${!!state.showPast}" aria-controls="past-sessions">${state.showPast ? "Hide past sessions" : "Show past sessions"}</button>
+    ${state.showPast ? `<section class="inbox-section" id="past-sessions" aria-label="Past sessions">
+      <h2 class="card-title">Past (${past.length})</h2>
+      ${past.length ? past.map((r) => sessionCardHTML(r, true)).join("") : `<div class="secondary-text">No past sessions yet. Completed sessions will be listed here.</div>`}
+    </section>` : ""}`;
+  $("toggle-past-btn").onclick = () => { state.showPast = !state.showPast; render(); };
+  if ($("profile-go-explore")) {
+    $("profile-go-explore").onclick = () => { state.tab = "explore"; render(); };
+  }
+
+  document.querySelectorAll("[data-booked-chat]").forEach((b) => {
+    b.onclick = () => {
+      state.reqId = Number(b.dataset.bookedChat);
+      state.subview = "chat";
+      render();
+    };
+  });
+
+  document.querySelectorAll("[data-booked-resched]").forEach((b) => {
+    b.onclick = () => {
+      const r = state.requests.find((x) => x.id === Number(b.dataset.bookedResched));
+      if (!r) return;
+      state.reqId = r.id;
+      state.peerId = r.peer.id;
+      state.composeExtraSlots = [];
+      state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
+      const defSpot = r.place || extractSlotPlace(state.slot) || "Social Sciences Library";
+      registerCustomPlace(defSpot);
+      state.placeMode = defSpot;
+      state.customPlace = "";
+      const defStyle = r.studyStyle || r.peer.style || "Peer quizzing";
+      registerCustomStyle(defStyle);
+      state.composeStyleMode = defStyle;
+      state.composeCustomStyle = "";
+      state.topic = r.topic;
+      state.attachedPdf = r.attachedPdf || null;
+      state.note = "Could we move our study session to this time?";
+      state.composeError = null;
+      state.subview = "reschedule";
+      render();
+    };
+  });
+}
+
 function renderProfileForm(vp, isSetup) {
   const u = state.user;
   const draft = state.newSlotDraft;
-  const bookedList = state.requests.filter(
-    (r) => ["Confirmed", "Completed"].includes(r.status) && !state.blocked.has(r.peer.id)
-  );
   const coursePool = [...new Set([...BASE_COURSES.slice(0, 8), ...state.customCourses, ...u.courses])];
 
   vp.innerHTML = `${isSetup ? `<div class="page-header">
@@ -3016,39 +3136,6 @@ function renderProfileForm(vp, isSetup) {
 
     ${errorBoxHTML(state.profileError, "profile-recover-btn")}
 
-    ${!isSetup ? `
-      <section class="inbox-section" aria-label="Upcoming booked sessions">
-        <span class="subhead" style="margin:0;">Upcoming booked sessions (${bookedList.length})</span>
-        ${bookedList.length ? bookedList.map((r) => {
-          const spot = r.place || extractSlotPlace(r.slot) || "Social Sciences Library";
-          return `<article class="booked-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                <div class="avatar-wrap" style="width:40px;height:40px;">${avatarSVG(r.peer.avatar, 40)}</div>
-                <div style="min-width:0;">
-                  <div class="card-title">${esc(r.peer.name)}</div>
-                  <div class="secondary-text" style="line-height:1.32;">${esc(r.peer.subject)}</div>
-                </div>
-              </div>
-              <span class="status-badge st-ok">${SFSymbol.check}<span>${r.status === "Completed" ? "Completed" : "Booked"}</span></span>
-            </div>
-            <div class="meta-table" style="padding:8px 8px;">
-              <div class="meta-row">${SFSymbol.calendar}<span><strong>${esc(r.slot.split(" · ")[0])}</strong></span></div>
-              <div class="meta-row">${placeIcon(spot)}<span><strong>${esc(spot)}</strong> · ${esc(r.studyStyle || r.peer.style)}</span></div>
-              <div class="meta-row">${SFSymbol.books}<span>${esc(r.topic)}</span></div>
-              ${r.attachedPdf ? `<div class="meta-row">${SFSymbol.pdfDoc}<span>${esc(r.attachedPdf.name)}</span></div>` : ""}
-            </div>
-            <div class="btn-split">
-              <button type="button" class="btn btn-primary btn-sm" data-booked-chat="${r.id}">Open chat</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-booked-resched="${r.id}">Reschedule</button>
-            </div>
-          </article>`;
-        }).join("") : `<div class="empty-box" style="padding:16px 16px;">
-          <div class="secondary-text">No booked study sessions yet. Book an open slot or confirm a request in Messages to see upcoming sessions here.</div>
-          <button type="button" class="btn btn-secondary btn-sm" id="profile-go-explore">Find a classmate</button>
-        </div>`}
-      </section>
-    ` : ""}
 
     <section class="card" style="display:flex;flex-direction:column;gap:8px;">
       <span class="subhead" style="margin:0;">Your Master's courses</span>
@@ -3211,42 +3298,6 @@ function renderProfileForm(vp, isSetup) {
     render();
   };
 
-  if ($("profile-go-explore")) {
-    $("profile-go-explore").onclick = () => { state.tab = "explore"; render(); };
-  }
-
-  document.querySelectorAll("[data-booked-chat]").forEach((b) => {
-    b.onclick = () => {
-      state.reqId = Number(b.dataset.bookedChat);
-      state.subview = "chat";
-      render();
-    };
-  });
-
-  document.querySelectorAll("[data-booked-resched]").forEach((b) => {
-    b.onclick = () => {
-      const r = state.requests.find((x) => x.id === Number(b.dataset.bookedResched));
-      if (!r) return;
-      state.reqId = r.id;
-      state.peerId = r.peer.id;
-      state.composeExtraSlots = [];
-      state.slot = r.peer.slots.find((s) => s !== r.slot) || r.peer.slots[0];
-      const defSpot = r.place || extractSlotPlace(state.slot) || "Social Sciences Library";
-      registerCustomPlace(defSpot);
-      state.placeMode = defSpot;
-      state.customPlace = "";
-      const defStyle = r.studyStyle || r.peer.style || "Peer quizzing";
-      registerCustomStyle(defStyle);
-      state.composeStyleMode = defStyle;
-      state.composeCustomStyle = "";
-      state.topic = r.topic;
-      state.attachedPdf = r.attachedPdf || null;
-      state.note = "Could we move our study session to this time?";
-      state.composeError = null;
-      state.subview = "reschedule";
-      render();
-    };
-  });
 
   const bindDraftSugClicks = () => {
     document.querySelectorAll("[data-pick-draft-sug]").forEach((chip) => {
@@ -4226,7 +4277,7 @@ function renderCompose(vp, isResched) {
         actionLabel: "View booked",
         actionFn: () => {
           state.subview = null;
-          state.tab = "profile";
+          state.tab = "sessions";
         }
       };
       state.subview = "chat";
@@ -4492,7 +4543,7 @@ function renderChat(vp) {
         actionLabel: "View booked",
         actionFn: () => {
           state.subview = null;
-          state.tab = "profile";
+          state.tab = "sessions";
         }
       };
       render();
@@ -4682,13 +4733,13 @@ $("hud-rain-btn").onclick = () => {
   render();
 };
 
-$("act-close-safety").onclick = () => { $("safety-sheet").hidden = true; };
+$("act-close-safety").onclick = () => { closeSafety(); };
 
 $("act-cancel-req").onclick = () => {
   const req = state.requests.find((r) => r.id === state.reqId);
   const prev = req ? req.status : null;
   if (req) req.status = "Cancelled";
-  $("safety-sheet").hidden = true;
+  closeSafety();
   state.toast = {
     text: "Session cancelled.",
     actionLabel: req ? "Undo" : "",
@@ -4705,7 +4756,7 @@ $("act-block-peer").onclick = () => {
   const prev = req ? req.status : null;
   if (peer) state.blocked.add(peer.id);
   if (req) req.status = "Cancelled";
-  $("safety-sheet").hidden = true;
+  closeSafety();
   state.toast = {
     text: `${peer ? peer.name : "Student"} blocked and hidden.`,
     actionLabel: peer ? "Undo" : "",
