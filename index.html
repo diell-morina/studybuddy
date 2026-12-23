@@ -1696,6 +1696,9 @@ select, input:not([type=checkbox]):not([type=radio]):not([type=file]) { min-heig
 .icon-btn-remove { min-width: 44px; }
 .tab-badge { font-size: 13px; min-width: 24px; line-height: 24px; }
 .btn-add-custom-course, #btn-add-custom-course { min-width: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
 <body>
@@ -1712,7 +1715,8 @@ select, input:not([type=checkbox]):not([type=radio]):not([type=file]) { min-heig
     </div>
 
     <header class="ios-navbar" id="navbar"></header>
-    <div class="toast-layer" id="toast-layer"></div>
+    <div class="toast-layer" id="toast-layer" aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" id="sr-live" aria-live="polite"></div>
     <main class="viewport" id="viewport" tabindex="-1"></main>
 
     <nav class="ios-tabs" id="tabbar" aria-label="Primary tabs">
@@ -2421,6 +2425,7 @@ function updateWaitingCountdowns() {
     const req = state.requests.find((r) => r.id === id);
     if (!req || !req.expiresAt) return;
     const { mins, text } = formatRemaining(req.expiresAt);
+    if (text.endsWith(":00") && [30, 10, 5, 1].includes(mins)) announce(`Request to ${req.peer.name}: ${mins} minute${mins === 1 ? "" : "s"} left for a reply.`);
     const timerSpan = el.querySelector(".mono-timer");
     const minsSpan = el.querySelector("[data-mins-left]");
     if (timerSpan) timerSpan.textContent = text;
@@ -2744,7 +2749,7 @@ function renderNavbar() {
         <span class="brand-glyph">${SFSymbol.books}</span>
         <span>Study Buddy</span>
       </div>
-      <button type="button" class="avatar-nav-btn ${onProfile ? "is-current" : ""}" id="open-my-profile-btn" aria-label="Booked sessions and profile">
+      <button type="button" class="avatar-nav-btn ${onProfile ? "is-current" : ""}" id="open-my-profile-btn" aria-label="Booked sessions and profile" title="Booked sessions and profile">
         <span class="avatar-ring">${avatarSVG(ZAN_AVATAR, 36)}</span>
       </button>`;
     $("open-my-profile-btn").onclick = () => {
@@ -2812,6 +2817,30 @@ function renderNavbar() {
   }
 }
 
+function announce(msg) {
+  const el = $("sr-live");
+  if (!el) return;
+  el.textContent = "";
+  setTimeout(() => { el.textContent = msg; }, 50);
+}
+
+const seenPeerMsgs = new Map();
+function announceNewPeerMessages() {
+  state.requests.forEach((r) => {
+    const n = r.chat.filter((m) => !m.mine).length;
+    const prev = seenPeerMsgs.get(r.id);
+    seenPeerMsgs.set(r.id, n);
+    if (prev !== undefined && n > prev) announce(`New message from ${r.peer.name}.`);
+  });
+}
+
+function focusKey(el) {
+  if (!el || el === document.body) return null;
+  if (el.id) return { sel: "#" + el.id, el };
+  const a = [...el.attributes].find((x) => x.name.startsWith("data-"));
+  return a ? { sel: `[${a.name}="${CSS.escape(a.value)}"]`, el } : null;
+}
+
 function renderToast() {
   const layer = $("toast-layer");
   if (!layer) return;
@@ -2819,7 +2848,7 @@ function renderToast() {
     layer.innerHTML = "";
     return;
   }
-  layer.innerHTML = `<div class="toast-bar" role="status">
+  layer.innerHTML = `<div class="toast-bar">
     <span>${esc(state.toast.text)}</span>
     ${state.toast.actionLabel ? `<button type="button" class="toast-action" id="toast-action-btn">${esc(state.toast.actionLabel)}</button>` : ""}
   </div>`;
@@ -2854,6 +2883,9 @@ function errorBoxHTML(err, btnId) {
 }
 
 function render() {
+  const vpEl = $("viewport");
+  const fk = focusKey(document.activeElement);
+  const sel = fk && fk.el.selectionStart != null ? [fk.el.selectionStart, fk.el.selectionEnd] : null;
   updateStageFooterPreview();
   updateTabs();
   renderNavbar();
@@ -2882,6 +2914,20 @@ function render() {
 
   if (!isChat) {
     vp.scrollTop = routeChanged ? 0 : prevScroll;
+  }
+
+  announceNewPeerMessages();
+  if (routeChanged) {
+    const h = vp.querySelector("h1") || vp.querySelector("h2");
+    const t = h || vp;
+    t.setAttribute("tabindex", "-1");
+    t.focus({ preventScroll: true });
+  } else if (fk) {
+    const t = document.querySelector(fk.sel);
+    if (t && t !== document.activeElement) {
+      t.focus({ preventScroll: true });
+      if (sel && t.setSelectionRange) try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {}
+    }
   }
 }
 
@@ -2960,7 +3006,7 @@ function renderProfileForm(vp, isSetup) {
     <div class="user-inline-header">
       <div class="avatar-wrap lg">${avatarSVG(ZAN_AVATAR, 56)}</div>
       <div class="user-inline-meta">
-        <h1 class="user-inline-name">${esc(u.name)}</h1>
+        <h2 class="user-inline-name">${esc(u.name)}</h2>
         <div class="secondary-text">Master of ${esc(u.programme)} · ${esc(u.year)}</div>
         <div style="margin-top:8px;">
           <span class="status-badge st-blue">${SFSymbol.shieldCheck}<span>${esc(u.email)}</span></span>
@@ -4218,7 +4264,7 @@ function renderMessages(vp) {
       ${pendingOrAlert.map((r) => {
         const rem = r.expiresAt ? formatRemaining(r.expiresAt) : { mins: 59, text: "59:59" };
         const slotShort = formatSlotShort(r.slot);
-        let badgeHTML = `<span class="status-badge st-neutral" data-countdown-id="${r.id}">${SFSymbol.clock}<span><span class="mono-timer">${rem.text}</span></span></span>`;
+        let badgeHTML = `<span class="status-badge st-neutral" data-countdown-id="${r.id}">${SFSymbol.clock}<span class="sr-only">Waiting for reply, 1-hour window</span><span><span class="mono-timer" aria-hidden="true">${rem.text}</span></span></span>`;
         if (r.status === "Declined") badgeHTML = `<span class="status-badge st-warn">${SFSymbol.clock}<span>Expired</span></span>`;
         if (r.status === "PartnerCancelled") badgeHTML = `<span class="status-badge st-warn">${SFSymbol.cloudRain}<span>Rain update</span></span>`;
 
@@ -4243,7 +4289,7 @@ function renderMessages(vp) {
           ${r.status === "Pending" ? `
             <div class="info-note" data-countdown-id="${r.id}" style="padding:8px 8px;font-size:13px;">
               ${SFSymbol.clock}
-              <span>Waiting for reply. Expires in <span data-mins-left>${rem.mins}</span> min (before ${esc(slotShort)}).</span>
+              <span>Waiting for reply. Expires in <span data-mins-left>${rem.mins}</span> min (before ${esc(slotShort)}). It will show here if nobody replies.</span>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" data-withdraw="${r.id}">Withdraw request</button>
           ` : ""}
@@ -4391,7 +4437,7 @@ function renderChat(vp) {
       ${topActionHTML}
     </div>
 
-    <div class="chat-scroll-area" id="chat-scroll" aria-live="polite">
+    <div class="chat-scroll-area" id="chat-scroll" role="log" aria-label="Conversation">
       <div class="chat-list">
         ${req.chat.map((m) => m.mine
           ? `<div class="msg-row mine"><div class="bubble mine">${esc(m.text)}</div></div>`
